@@ -246,7 +246,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 <script async src="yb.js" onload="window.dispatchEvent(new Event('yb'))"></script>
 <script>
 /* ---------- Party data: edit here, then rebuild ---------- */
-const PARTY = { date: "2026-12-13", quizMinutes: 25, lostStart: "16:15", lostEnd: "17:10", rehearseMinutes: 10,
+const PARTY = { date: "2026-12-13", quizMinutes: 25, ping: "https://ntfy.sh/bts2026-4c428fb52f362593", lostStart: "16:15", lostEnd: "17:10", rehearseMinutes: 10,
   where: "7th Floor Lounge, 201 Montgomery St, Jersey City",
   map: "https://www.google.com/maps/search/?api=1&query=201+Montgomery+St,+Jersey+City,+NJ+07302" };
 
@@ -1130,13 +1130,15 @@ const PLAYLIST = [
   /* roll call */
   function hostHouse(g) { return H0().move[g.id] || g.house; }
   function staffRoll(el) {
+    if (signed == null && !signedErr) loadSigned();
+    timers.push(setInterval(loadSigned, 30000));
     var h = H0(), count = {}, total = 0;
     HOUSE_IDS.forEach(function (id) { count[id] = 0; });
     GUESTS.forEach(function (g) { if (h.present[g.id]) { count[hostHouse(g)]++; total++; } });
     var mx = HOUSE_IDS.slice().sort(function (a, b) { return count[b] - count[a]; }), big = mx[0], small = mx[3];
     var tip = total === 0 ? "Tick each student as they answer “present, sir”." : count[big] - count[small] >= 2 ? nm(big) + " has " + (count[big] - count[small]) + " more than " + nm(small) + ". Once everyone is ticked, move a student from " + nm(big) + " to " + nm(small) + " and have them tap Switch house on their own phone." : "The houses are even.";
     el.innerHTML = '<section class="board"><h1>Roll call</h1><p>' + total + " of " + GUESTS.length + " present. " + HOUSE_IDS.map(function (id) { return nm(id) + " " + count[id]; }).join(", ") + '.</p><div class="chalkbox">' + tip + "</div></section>" +
-      '<section class="note"><h2>How Chari Sir reads the register</h2><ol class="tight">' + ROLL_RULES.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ol></section>" +
+      signedCard() + '<section class="note"><h2>How Chari Sir reads the register</h2><ol class="tight">' + ROLL_RULES.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ol></section>" +
       '<div class="cols">' + HOUSE_IDS.map(function (id) {
         return '<section class="card"><h2>' + hchip(id) + " " + HOUSES[id].nick + '</h2><p class="muted small">' + HOUSES[id].base + '</p><ul class="plain rc">' + GUESTS.filter(function (g) { return hostHouse(g) === id; }).map(function (g) {
           return '<li><input type="checkbox" id="pr-' + g.id + '" data-ch="present" data-id="' + g.id + '"' + (h.present[g.id] ? " checked" : "") + '><label for="pr-' + g.id + '">' + esc(g.n) + (ROLL[g.n] ? ' <b style="color:var(--red)">“' + esc(ROLL[g.n]) + '”</b>' : "") + ' <span class="muted small">' + JOBS[g.job].t + '</span></label><select aria-label="House for ' + esc(g.n) + '" data-ch="move" data-id="' + g.id + '">' + HOUSE_IDS.map(function (x) { return '<option value="' + x + '"' + (x === id ? " selected" : "") + ">" + nm(x) + "</option>"; }).join("") + "</select></li>";
@@ -1211,6 +1213,31 @@ const PLAYLIST = [
       [["", "By the clock"], ["pre", "Before 4:15"], ["live", "During the game"], ["post", "After 5:10"]].map(function (x) { return '<button type="button" class="btn sm' + ((h.lostForce || "") === x[0] ? "" : " ghost") + '" data-act="lostforce" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '</div><p style="margin-top:10px"><a class="btn sm ghost" href="#lost">Open the Faces tab</a></p></section>';
   }
 
+  /* ---------- sign-in log: each phone posts one line, the Staff room reads the list ---------- */
+  function pingIn() {
+    var m = me(); if (!m || !PARTY.ping || !window.fetch) return;
+    var sig = m.id + "/" + m.house + "/" + m.n; if (S.pinged === sig) return;
+    try { fetch(PARTY.ping, { method: "POST", body: [m.id, m.n, m.house].join("|"), keepalive: true }).then(function (r) { if (r.ok) { S.pinged = sig; save(); } }).catch(function () {}); } catch (e) {}
+  }
+  var signed = null, signedErr = false;
+  function loadSigned() {
+    if (!PARTY.ping || !window.fetch) return;
+    fetch(PARTY.ping + "/json?poll=1&since=12h").then(function (r) { return r.text(); }).then(function (t) {
+      var by = {};
+      t.split("\n").forEach(function (line) { try { var o = JSON.parse(line), p = String(o.message || "").split("|"); if (o.event === "message" && p.length === 3 && HOUSES[p[2]]) by[p[0]] = { n: p[1].slice(0, 24), h: p[2], t: o.time * 1000 }; } catch (e) {} });
+      signed = Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return y.t - x.t; }); signedErr = false;
+      if (cur === "staff" && S.stab === "roll" && dlg.hidden && !(document.activeElement && /SELECT/.test(document.activeElement.tagName))) render(true);
+    }).catch(function () { signedErr = true; });
+  }
+  function signedCard() {
+    var named = GUESTS.filter(function (g) { return !g.guest; }), got = {}; (signed || []).forEach(function (s) { got[s.n] = 1; });
+    var missing = named.filter(function (g) { return !got[g.n]; }).map(function (g) { return esc(g.n); });
+    return '<section class="card"><h2>Signed in on their phones</h2>' + (signed == null ? '<p class="muted small">' + (signedErr ? "Could not load the list. Check the connection and tap Refresh." : "Loading…") + "</p>"
+      : "<p><b>" + signed.length + "</b> signed in.</p>" + (signed.length ? '<ul class="plain rc">' + signed.map(function (s) { return "<li><span>" + esc(s.n) + " " + hchip(s.h, nm(s.h)) + '</span><span class="muted small">' + fmtClock(new Date(s.t)) + "</span></li>"; }).join("") + "</ul>" : "") +
+        (missing.length ? '<p class="muted small" style="margin-top:8px">Not yet: ' + missing.join(", ") + ".</p>" : "")) +
+      '<p style="margin-top:8px"><button type="button" class="btn sm ghost" data-act="signedrefresh">Refresh</button></p><p class="muted small" style="margin-top:6px">A phone shows up here once it has signed in, or reopened the page, after 3:30 PM today. The list refreshes every 30 seconds.</p></section>';
+  }
+
   /* ---------- actions ---------- */
   var actions = {
     pick: function (el) {
@@ -1229,7 +1256,7 @@ const PLAYLIST = [
     join: function (el) {
       var nmEl = $("#nm", dlg), name = nmEl ? nmEl.value.trim() : "";
       if (nmEl && !name) { nmEl.placeholder = "Type your name first"; nmEl.focus(); return; }
-      S.me = el.getAttribute("data-id"); S.myName = name; S.house = el.getAttribute("data-house") || null; save();
+      S.me = el.getAttribute("data-id"); S.myName = name; S.house = el.getAttribute("data-house") || null; save(); pingIn();
       reveal();
     },
     enter: function () { closeDlg(); go("today"); },
@@ -1243,7 +1270,8 @@ const PLAYLIST = [
       openDlg('<h2>Sign out?</h2><p>This phone forgets who you are. A quiz paper started on this phone stays on it.</p><div class="row"><button type="button" class="btn red" data-act="signout2">Sign out</button><button type="button" class="btn ghost" data-act="close">Stay</button></div>');
     },
     signout2: function () { S.me = null; S.myName = ""; S.house = null; S.mission = false; S.shots = {}; S.roll = null; save(); closeDlg(); go("today"); },
-    "switch": function (el) { var h = el.getAttribute("data-house"), g = guestById(S.me); S.house = g && g.house === h ? null : h; save(); render(); },
+    "switch": function (el) { var h = el.getAttribute("data-house"), g = guestById(S.me); S.house = g && g.house === h ? null : h; save(); pingIn(); render(); },
+    signedrefresh: function () { loadSigned(); },
     unlock: function (el) {
       var k = el.getAttribute("data-code"), inp = $("#code"), v = (inp ? inp.value : "").trim().toUpperCase();
       if (v === word(WORDS[k])) { if (k === "staff") S.staff = true; else S.unlock[k] = true; save(); render(); }
@@ -1353,6 +1381,7 @@ const PLAYLIST = [
   load();
   cur = fromHash() || "today";
   render();
+  pingIn();
 })();
 
 </script>
