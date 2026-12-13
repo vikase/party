@@ -96,6 +96,13 @@ div.name{cursor:default}
 .opt.sel .th{border-color:#fff}
 .name.g{background:#f6f8fc;border-style:dashed}
 @media (max-width:339px){.names{grid-template-columns:1fr 1fr}}
+.name.txt{padding:12px 6px;justify-content:center}
+.name .gs{font-size:15px;color:var(--ink2)}
+.name.ok{background:#e4f6ea}.name.no{background:#ffe9e9}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.wall img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:4px;border:1.5px solid var(--ink)}
+.pickl{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:52vh;overflow:auto}
+.pickl .btn.used{opacity:.45}
 
 /* id card */
 .idc{padding:0;overflow:hidden}
@@ -211,7 +218,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <style>
 #tabs{flex:none;display:flex;background:var(--board);border-top:6px solid var(--wood)}
-#tabs a{flex:1;text-align:center;padding:10px 0 12px;color:var(--chalk);text-decoration:none;font-size:16px;border-top:4px solid transparent;margin-top:-1px;min-width:0}
+#tabs a{flex:1;text-align:center;padding:10px 0 12px;color:var(--chalk);text-decoration:none;font-size:15px;border-top:4px solid transparent;margin-top:-1px;min-width:0}
 #tabs a.on{color:var(--sun);border-top-color:var(--sun)}
 .dlg{position:fixed;inset:0;z-index:20;background:rgba(29,41,57,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg .card{width:100%;max-width:440px;max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:12px}
@@ -227,6 +234,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <nav id="tabs" aria-label="Sections" hidden>
   <a href="#today" data-tab="today">Today</a>
+  <a href="#lost" data-tab="lost">Faces</a>
   <a href="#house" data-tab="house">House</a>
   <a href="#photos" data-tab="photos">Photos</a>
   <a href="#quiz" data-tab="quiz">Quiz</a>
@@ -238,7 +246,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 <script async src="yb.js" onload="window.dispatchEvent(new Event('yb'))"></script>
 <script>
 /* ---------- Party data: edit here, then rebuild ---------- */
-const PARTY = { date: "2026-12-13", quizMinutes: 25, rehearseMinutes: 10,
+const PARTY = { date: "2026-12-13", quizMinutes: 25, lostStart: "16:15", lostEnd: "17:10", rehearseMinutes: 10,
   where: "7th Floor Lounge, 201 Montgomery St, Jersey City",
   map: "https://www.google.com/maps/search/?api=1&query=201+Montgomery+St,+Jersey+City,+NJ+07302" };
 
@@ -321,12 +329,13 @@ const REMARKS = [
 /* ---------- Run of show ---------- */
 const BLOCKS = [
   { id: "homeroom", start: "16:30", end: "17:10", name: "Homeroom", where: "Whole lounge",
-    guest: "Sign in here, find your house base, get lunch from the Lunch Lady and study the yearbook wall. It is on the test. Then start Picture day with your house.",
+    guest: "Sign in here, find your house base, get lunch from the Lunch Lady, then play Lost and Found: match every school photo to its owner before the 5:10 bell. Picture day opens with your house too.",
     lead: "Lunch Lady at the island, Chari Sir at the door",
     setup: [
       "Text this page's link to the group and put it on a sign at the door",
       "Colored sign at each base: red on Sofa 1, blue on Sofa 2, green in the nook, yellow on the pool table",
-      "Yearbook wall is up, with names, so people can study it",
+      "Yearbook wall is up on the TV with the names hidden. The names come off every phone and the TV by themselves at 4:15 and return at 5:10",
+      "Keep the name tags in a drawer until Assembly. Lost and Found only works while nobody is labelled",
       "Punch, eggnog and shots at the kitchen island. No drinks on the pool-table felt",
       "Tripod is up and pointed at the stage in front of the sofas",
       "Playlist is on",
@@ -336,14 +345,16 @@ const BLOCKS = [
       "Lunch Lady, to each arrival: “Sign the attendance sheet on your phone, find your house, then come and see me for lunch.”",
       "Chari Sir, to anyone standing still: “Why are you loitering? It is picture day. Go to your house.”"
     ],
-    makes: ["Four houses", "A job and secret homework for everyone", "Faces studied on the yearbook wall", "Picture day photos in the group chat"],
-    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 6 of the 30 quiz marks. Picture day photos come back at report cards." },
+    makes: ["Four houses", "A job and secret homework for everyone", "Everyone has talked to everyone: Lost and Found sheets filled in", "Picture day photos in the group chat"],
+    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The best Lost and Found sheet wins a gold star at Assembly, and the career answers people collect are material for the Career Day skit. Picture day photos come back at report cards." },
 
   { id: "assembly", start: "17:10", end: "17:20", name: "Assembly", where: "In front of the sofas",
     guest: "Chari Sir takes roll call. Sit with your house and answer “present, sir”.",
     lead: "Chari Sir",
     setup: [
       "Class photo first: two minutes on the rooftop (dry tonight, about 50°F, dark by 5) or in front of the windows",
+      "Lost and Found: the phones mark the sheets at 5:10. Ask for the top score, check the screen, and add one gold star for that house on the Scoreboard",
+      "Hand out the name tags now",
       "Open Roll call here and mark who is present",
       "Even up the houses. Anyone you move taps Switch house on their own phone",
       "Check every house has a Captain present. If not, the house votes one"
@@ -488,13 +499,13 @@ const QUIZ = [
     { id: "c4", type: "mc", t: "In the computer game “The Oregon Trail”, which illness famously finishes off your party?", o: ["Scurvy", "Dysentery", "Smallpox", "Malaria"], a: 1 },
     { id: "c5", type: "mc", t: "In “Mean Girls”, what do the Plastics wear on Wednesdays?", o: ["Black", "Pink", "Uniforms", "Sweatpants"], a: 1 }
   ]},
-  { id: "yearbook", name: "Yearbook", sub: "Who is this classmate?", qs: [
-    { id: "y5",  type: "mc", t: "Who is this?", img: "photos/k05.jpg", o: ["Anjuli", "Pooja", "Kavitha", "Anuja"], a: 0 },
-    { id: "y3",  type: "mc", t: "Who is this?", img: "photos/k03.jpg", o: ["Yashas", "Srikant", "Sagar", "Varun"], a: 2 },
-    { id: "y8",  type: "mc", t: "Who is this?", img: "photos/k08.jpg", o: ["Anjuli", "Neha", "Swati", "Pooja"], a: 1 },
-    { id: "y13", type: "mc", t: "Who is this?", img: "photos/k13.jpg", o: ["Aseem", "Pavan", "Varun", "Shreyas"], a: 1 },
-    { id: "y15", type: "mc", t: "Who is this?", img: "photos/k15.jpg", o: ["Kevin", "Yashas", "Shreyas", "Pavan"], a: 2 },
-    { id: "y16", type: "mc", t: "Who is this?", img: "photos/k16.jpg", o: ["Aseem", "Chari Sir", "Varun", "Srikant"], a: 1 }
+  { id: "afterschool", name: "After school", sub: "What you did instead of homework.", qs: [
+    { id: "a1", type: "mc", t: "In “Kuch Kuch Hota Hai”, what does the chain around Rahul's neck say?", o: ["LOVE", "COOL", "KING", "RAHUL"], a: 1 },
+    { id: "a2", type: "mc", t: "Which of these was never a Spice Girl?", o: ["Sporty", "Scary", "Sassy", "Posh"], a: 2 },
+    { id: "a3", type: "mc", t: "Which school did Zack Morris attend in “Saved by the Bell”?", o: ["West Beverly High", "Bayside High", "Rydell High", "Ridgemont High"], a: 1 },
+    { id: "a4", type: "mc", t: "In “3 Idiots”, what does Rancho tell his heart when he is scared?", o: ["Chak de", "Jai ho", "All is well", "Hakuna matata"], a: 2 },
+    { id: "a5", type: "mc", t: "The Sorting Hat nearly put Harry Potter in which house?", o: ["Hufflepuff", "Ravenclaw", "Slytherin", "Durmstrang"], a: 2 },
+    { id: "a6", type: "mc", t: "What did you have to do to a 90s Tamagotchi so it did not die?", o: ["Wind it up", "Feed it and clean up after it", "Keep it in the sun", "Change its SIM card"], a: 1 }
   ]},
   { id: "superlatives", name: "Superlatives", sub: "From the attendance sheet: “In school I was voted most likely to…”", qs: [
     { id: "v1", type: "mc", faces: true, t: "Who was voted most likely to be a hair model?", o: ["Kavitha", "Anjuli", "Neha", "Pooja"], a: 0 },
@@ -586,7 +597,7 @@ const PLAYLIST = [
   function load() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    S = Object.assign({ me: null, myName: "", house: null, unlock: {}, quiz: null, drama: {}, mission: false, shots: {}, staff: false, stab: "run", host: {} }, raw || {});
+    S = Object.assign({ me: null, myName: "", house: null, unlock: {}, quiz: null, drama: {}, mission: false, lost: {}, shots: {}, staff: false, stab: "run", host: {} }, raw || {});
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -636,7 +647,7 @@ const PLAYLIST = [
   function closeDlg() { dlg.hidden = true; dlg.innerHTML = ""; }
 
   /* ---------- routing ---------- */
-  var VIEWS = ["today", "house", "photos", "quiz", "drama", "gym", "staff"], cur = "today", lastView = null, timers = [];
+  var VIEWS = ["today", "lost", "house", "photos", "quiz", "drama", "gym", "staff"], cur = "today", lastView = null, timers = [];
   function fromHash() { var h = ""; try { h = (location.hash || "").replace("#", ""); } catch (e) {} return VIEWS.indexOf(h) >= 0 ? h : null; }
   function setHash(v) { try { if ((location.hash || "") !== "#" + v) location.hash = v; } catch (e) {} }
   function go(v) { cur = v; setHash(v); render(); }
@@ -653,7 +664,7 @@ const PLAYLIST = [
     else if (!m) { tabs.hidden = true; renderSignIn(); }
     else {
       tabs.hidden = false;
-      ({ today: renderToday, house: renderHouse, photos: renderPhotos, quiz: renderQuiz, drama: renderDrama, gym: renderGym })[cur](m);
+      ({ today: renderToday, lost: renderLost, house: renderHouse, photos: renderPhotos, quiz: renderQuiz, drama: renderDrama, gym: renderGym })[cur](m);
     }
     $$("#tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === cur); });
     page.scrollTop = (keepScroll && lastView === cur) ? top : 0;
@@ -686,14 +697,59 @@ const PLAYLIST = [
   }
   var dCount = 0;
   function nameBtn(g) { var i = faceOf(g.n) ? 0 : dCount++; return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + faceCard(g, i) + "</button>"; }
+  function nameBtnTxt(g) { return '<button type="button" class="name txt" data-act="pick" data-id="' + g.id + '"><span>' + esc(g.n) + "</span></button>"; }
+  /* Lost and Found: names stay off the school photos until the bell */
+  function lostPhase() { var n = Date.now(); return n < blockDate(PARTY.lostStart).getTime() ? "pre" : n < blockDate(PARTY.lostEnd).getTime() ? "live" : "post"; }
+  function revealed() { return lostPhase() !== "live"; }
+  var lastPhase = lostPhase();
+  setInterval(function () { var p = lostPhase(); if (p !== lastPhase) { lastPhase = p; if (!dlg.hidden && $("[data-act=lostset]", dlg)) closeDlg(); if (dlg.hidden) render(true); } }, 10000);
+  function hasFace(n) { return FACES.some(function (f) { return f[0] === n; }); }
+  var STAFF_FACES = ["Chari Sir", "Lunch Lady"];
+  function lostSlots() {
+    var f = FACES.filter(function (x) { return STAFF_FACES.indexOf(x[0]) < 0; });
+    return f.map(function (x, i) { return { x: x, k: (i * 7 + 3) % f.length }; }).sort(function (p, q) { return p.k - q.k; }).map(function (p) { return { key: p.x[1].replace(/\D/g, ""), name: p.x[0], img: p.x[1] }; });
+  }
+  function lostAbsent() { return GUESTS.filter(function (g) { return !g.guest && !hasFace(g.n); }); }
+  function lostNames() { return GUESTS.filter(function (g) { return !g.guest; }).sort(byName); }
+  function wall() { return '<div class="wall">' + lostSlots().map(function (s) { var src = photoSrc(s.img); return src ? '<img src="' + src + '" alt="">' : ""; }).join("") + "</div>"; }
+  function lostScore() {
+    var L = S.lost || {}, n = 0;
+    lostSlots().forEach(function (s) { var g = guestById(L[s.key]); if (g && g.n === s.name) n++; });
+    lostAbsent().forEach(function (x, i) { var g = guestById(L["x" + i]); if (g && !hasFace(g.n)) n++; });
+    return n;
+  }
+  function renderLost(m) {
+    var L = S.lost || {}, ph = lostPhase(), rev = ph === "post", slots = lostSlots(), abs = lostAbsent(), total = slots.length + abs.length;
+    if (ph === "pre") {
+      page.innerHTML = '<div class="wrap"><section class="board"><p class="yel">First test of the day</p><h1>Lost and Found</h1><p>At ' + fmtTime(PARTY.lostStart) + " the names come off every school photo. Your job at the party is to match each photo to its owner by asking around.</p><div class=\"chalkbox\"><span class=\"yel\">Opens at " + fmtTime(PARTY.lostStart) + ".</span> Until then, study the Class of 2026 on the Today tab. That is not cheating. Yet.</div></section></div>";
+      return;
+    }
+    var filled = Object.keys(L).filter(function (k) { return guestById(L[k]); }).length;
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="board"><p class="yel">First test of the day</p><h1>Lost and Found</h1>' +
+      (rev ? "<p>The bell has gone and the sheets are marked.</p><div class=\"chalkbox\"><span class=\"yel\">Your sheet: " + lostScore() + " / " + total + ".</span> Think that is the top score? Show this screen to Chari Sir. The best sheet wins a gold star for its house.</div>"
+        : "<p>These school photos lost their name tags. Find each owner in the room and tap the photo to write their name on it.</p><div class=\"chalkbox\"><span class=\"yel\">Sheets are marked at " + fmtTime(PARTY.lostEnd) + ".</span> The best sheet wins a gold star for its house. Filled in: " + filled + " / " + total + ".</div>") + "</section>" +
+      (rev ? "" : '<section class="note"><h2>The rules</h2><ul class="tight"><li>A guess only counts if the owner says yes to your face. No name tags until Assembly.</li><li>While you are there, ask: “What did you want to be when you grew up?” You will need the answers later.</li><li>Your own photo is a free mark.</li></ul></section>') +
+      '<section class="card"><h2>School photos</h2><div class="names">' + slots.map(function (s) {
+        var g = guestById(L[s.key]), src = photoSrc(s.img), ok = g && g.n === s.name;
+        return '<button type="button" class="name' + (rev ? (ok ? " ok" : " no") : "") + '" data-act="lostpick" data-k="' + s.key + '"' + (rev ? " disabled" : "") + ">" + (src ? '<img class="ph" src="' + src + '" alt="School photo">' : doodle(3)) +
+          (rev ? "<span>" + esc(s.name) + "</span><small>" + (ok ? '<span class="tick">Right.</span>' : g ? "You said " + esc(g.n) : "Left blank") + "</small>" : '<span class="' + (g ? "" : "gs") + '">' + (g ? esc(g.n) : "Who?") + "</span>") + "</button>";
+      }).join("") + "</div></section>" +
+      (abs.length ? '<section class="card"><h2>Absent on picture day</h2><p class="muted small" style="margin-bottom:8px">' + abs.length + " classmates never handed in a photo. Find out who, and name them here. Any order.</p><div class=\"names\">" + abs.map(function (x, i) {
+        var g = guestById(L["x" + i]), ok = g && !hasFace(g.n);
+        return '<button type="button" class="name' + (rev ? (ok ? " ok" : " no") : "") + '" data-act="lostpick" data-k="x' + i + '"' + (rev ? " disabled" : "") + ">" + doodle(i) + '<span class="' + (g ? "" : "gs") + '">' + (g ? esc(g.n) : "Who?") + "</span>" + (rev ? "<small>" + (ok ? '<span class="tick">Right.</span>' : g ? "Handed one in" : "Left blank") + "</small>" : "") + "</button>";
+      }).join("") + "</div>" + (rev ? '<p class="muted small" style="margin-top:8px">No photo from: ' + abs.map(function (g) { return esc(g.n); }).join(", ") + ".</p>" : "") + "</section>" : "") +
+      "</div>";
+  }
   function nameBtnOld(g) { return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + thumb(g.n, 40) + "<span>" + esc(g.n) + "</span></button>"; }
   function renderSignIn() {
     dCount = 0;
     var named = GUESTS.filter(function (g) { return !g.guest; }).sort(byName), plus = GUESTS.filter(function (g) { return g.guest; }).sort(byName);
     page.innerHTML = '<div class="wrap">' +
-      '<section class="board"><p class="yel">Class of 2026</p><h1>Sign the attendance sheet</h1><p>Tap your face. The school will sort you into one of four houses. No photo? You get what you deserve.</p>' +
+      '<section class="board"><p class="yel">Class of 2026</p><h1>Sign the attendance sheet</h1><p>' + (revealed() ? 'Tap your face. The school will sort you into one of four houses. No photo? You get what you deserve.' : 'Tap your name. The school will sort you into one of four houses. The school photos have lost their name tags, and finding the owners is your first test.') + "</p>" +
       '<div class="chalkbox"><span class="yel">Sunday, December 13.</span> First bell at 4:30 PM. School is out at 8.<br><a href="' + PARTY.map + '" style="color:var(--chalk)">' + PARTY.where + "</a></div></section>" +
-      '<section class="card"><h2>Students</h2><div class="names">' + named.map(nameBtn).join("") + "</div>" +
+      (revealed() ? "" : '<section class="card"><h2>Lost and Found</h2><p class="muted small" style="margin-bottom:8px">Whose are these? You find out at the party.</p>' + wall() + "</section>") +
+      '<section class="card"><h2>Students</h2><div class="names">' + named.map(revealed() ? nameBtn : nameBtnTxt).join("") + "</div>" +
       "<h3>Came with a classmate?</h3><div class=\"names\">" + plus.map(nameBtn).join("") + "</div>" +
       "<h3>The staff</h3>" + staffCards() +
       '<h3>Not on the list?</h3><button type="button" class="btn ghost" data-act="pick" data-id="new">I am a new student</button><p class="muted small" style="margin-top:10px">Teachers: tap Staff, top right.</p></section></div>';
@@ -735,7 +791,8 @@ const PLAYLIST = [
       '<section class="card"><h2>Timetable</h2><ul class="plain tt">' + BLOCKS.map(function (b, i) {
         return '<li class="' + (i === ci ? "now" : "") + '"><span class="tm">' + fmtTime(b.start).replace(" PM", "") + "</span><span><b>" + b.name + '</b><br><span class="muted small">' + b.guest + "</span></span></li>";
       }).join("") + '</ul><p class="muted small" style="margin-top:6px">Times are the plan. Chari Sir\'s bell is final.</p></section>' +
-      '<section class="card"><h2>Class of 2026</h2><p class="muted small" style="margin-bottom:8px">Still a cartoon? Text Chari Sir a school photo.</p>' + classGrid() + "<h3>The staff</h3>" + staffCards() + "</section>" +
+      (revealed() ? '<section class="card"><h2>Class of 2026</h2><p class="muted small" style="margin-bottom:8px">Still a cartoon? Text Chari Sir a school photo.</p>' + classGrid() + "<h3>The staff</h3>" + staffCards() + "</section>"
+        : '<section class="card"><h2>Lost and Found</h2><p class="muted small" style="margin-bottom:8px">The school photos have lost their name tags. Match each one to its owner before the ' + fmtTime(PARTY.lostEnd) + ' bell.</p>' + wall() + '<p style="margin-top:10px"><a class="btn" href="#lost">Open my sheet</a></p><h3>The staff</h3>' + staffCards() + "</section>") +
       '<section class="card"><h2>The staff</h2><p><b>Chari Sir</b> teaches every subject and trusts nobody. He takes roll call, sets the quiz and hands out detention.</p>' +
       '<p style="margin-top:6px"><b>The Lunch Lady</b> runs the cafeteria at the kitchen island. She takes bribes and referees flip cup.</p>' +
       '<p class="muted small" style="margin-top:6px">School rules: attendance is mandatory, behavior is not. Cheating is allowed. Getting caught costs a gold star.</p></section>' +
@@ -990,7 +1047,7 @@ const PLAYLIST = [
     var h = H0(), a = activeBlock();
     el.innerHTML = '<section class="board"><h1>Run of show</h1><p id="runstat">' + runStatus() + "</p>" +
       '<div class="chalkbox small">Red: sofa 1. Blue: sofa 2. Green: the nook. Yellow: the pool table. Cafeteria and flip cup: the kitchen island. Stage and tripod: in front of the sofas. Class photo: the rooftop.</div></section>' +
-      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. Six of those faces are in the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> sets the dare duels on the roof. The best skit may skip one dare, and the duel winners meet in the flip cup final.</li><li><b>Picture day</b> runs alongside, from arrival to the end of lunch. One pose must appear in each skit, and each scene won at report cards is a gold star, so the photos can still change the final order.</li><li><b>All three, plus gold stars,</b> decide the ten medals and who gets detention.</li></ol></section>' +
+      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses. Lost and Found makes everyone talk to everyone, and the best sheet wins the first gold star at Assembly.</li><li><b>The quiz</b> ranking sets who picks a skit first and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> sets the dare duels on the roof. The best skit may skip one dare, and the duel winners meet in the flip cup final.</li><li><b>Picture day</b> runs alongside, from arrival to the end of lunch. One pose must appear in each skit, and each scene won at report cards is a gold star, so the photos can still change the final order.</li><li><b>All three, plus gold stars,</b> decide the ten medals and who gets detention.</li></ol></section>' +
       '<div class="flow">' + BLOCKS.map(function (b, i) {
         var st = h.started[b.id], ck = h.checks[b.id] || {};
         return '<section class="card blk' + (i === a ? " now" : "") + '"><div class="hd"><div><span class="tm">' + fmtTime(b.start) + " to " + fmtTime(b.end) + "</span><h2>" + b.name + '</h2><p class="muted small">' + b.where + ". Lead: " + b.lead + ".</p></div>" +
@@ -1134,11 +1191,11 @@ const PLAYLIST = [
 
   /* yearbook wall for the TV: every school photo, names on or off */
   function staffYear(el) {
-    var h = H0(), hide = !!h.ybHide, qs = FACES.map(function (f) { return { img: f[1], o: [f[0]], a: 0 }; });
+    var h = H0(), hide = h.ybHide == null ? !revealed() : !!h.ybHide, qs = FACES.map(function (f) { return { img: f[1], o: [f[0]], a: 0 }; });
     el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of 2026</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
       qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") +
       GUESTS.filter(function (g) { return !g.guest && !faceOf(g.n); }).sort(byName).map(function (g, i) { return "<figure>" + doodle(i) + "<figcaption>" + esc(g.n) + "</figcaption></figure>"; }).join("") + "</div></section>" +
-      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Hide the names before the quiz starts, or the Yearbook round is a giveaway.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>";
+      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Only the staff see this tab. The names stay hidden until Lost and Found is marked at 5:10, then show by themselves. The button overrides that.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>";
   }
 
   /* ---------- actions ---------- */
@@ -1225,7 +1282,21 @@ const PLAYLIST = [
     bstop: function () { var b = H0().board; if (b) b.t0 = null; save(); render(true); },
     bword: function () { var b = H0().board || (S.host.board = {}); b.word = !b.word; save(); render(true); },
     bhide: function () { var b = H0().board || (S.host.board = {}); b.hide = !b.hide; save(); render(true); },
-    ybnames: function () { var h = H0(); h.ybHide = !h.ybHide; save(); render(); },
+    ybnames: function () { var h = H0(); h.ybHide = !(h.ybHide == null ? !revealed() : h.ybHide); save(); render(); },
+    lostpick: function (el) {
+      var k = el.getAttribute("data-k"), L = S.lost || {}, used = {};
+      Object.keys(L).forEach(function (x) { if (x !== k) used[L[x]] = 1; });
+      openDlg("<h2>Whose photo is this?</h2><div class=\"pickl\">" + lostNames().map(function (g) {
+        return '<button type="button" class="btn sm ghost' + (used[g.id] ? " used" : "") + (L[k] === g.id ? " on" : "") + '" data-act="lostset" data-k="' + k + '" data-id="' + g.id + '">' + esc(g.n) + (used[g.id] ? " ✓" : "") + "</button>";
+      }).join("") + '</div><div class="row"><button type="button" class="btn sm ghost" data-act="lostset" data-k="' + k + '" data-id="">Clear</button><button type="button" class="btn sm ghost" data-act="close">Cancel</button></div>');
+    },
+    lostset: function (el) {
+      if (lostPhase() !== "live") { closeDlg(); return; }
+      var k = el.getAttribute("data-k"), id = el.getAttribute("data-id"), L = S.lost = S.lost || {};
+      if (id) Object.keys(L).forEach(function (x) { if (L[x] === id) delete L[x]; });
+      if (id) L[k] = id; else delete L[k];
+      save(); closeDlg(); render(true);
+    },
     fullreset: function () {
       openDlg('<h2>Reset this phone?</h2><p>It forgets the sign-in, the quiz paper, the unlock words, the staff password and every score saved on it. Other phones are not touched.</p><div class="row"><button type="button" class="btn red" data-act="fullreset2">Reset this phone</button><button type="button" class="btn ghost" data-act="close">Keep it</button></div>');
     },
