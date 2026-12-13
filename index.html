@@ -87,6 +87,10 @@ details>summary{cursor:pointer}
 /* attendance sheet */
 .names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .name{padding:10px 8px;font-size:19px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.name{display:flex;align-items:center;gap:8px}
+.th{flex:none;object-fit:cover;object-position:50% 25%;border-radius:50%;border:2px solid var(--ink);background:#eee}
+.opt{display:flex;align-items:center;gap:8px}
+.opt.sel .th{border-color:#fff}
 .name.g{background:#f6f8fc;border-style:dashed}
 @media (max-width:359px){.names{grid-template-columns:1fr}}
 
@@ -248,7 +252,7 @@ const JOBS = {
   director: { t: "Director",      d: "You run the skit. Pick the cast, call action, keep it under three minutes." },
   anchor:   { t: "Anchor",        d: "You go last in flip cup. If your house is a player short, you go twice." },
   monitor:  { t: "Hall Monitor",  d: "You keep time for your house and report rival cheating to Chari Sir. A good tip earns a gold star." },
-  clown:    { t: "Class Clown",   d: "You must appear in the skit, and you start the cheer whenever your house scores." },
+  clown:    { t: "Class Clown",   d: "You must appear in the skit, and you take the first dare your house rolls." },
   pet:      { t: "Teacher's Pet", d: "Only you may bribe the Lunch Lady for your house. Three bribes per quiz." },
   cheer:    { t: "Cheerleader",   d: "You lead the noise during the class vote and flip cup." }
 };
@@ -259,14 +263,15 @@ const GUESTS = [
   { id: "yashas",   n: "Yashas",   house: "red", job: "director", hh: 2 },
   { id: "pavan",    n: "Pavan",    house: "red", job: "anchor",   hh: 14 },
   { id: "mussarat", n: "Mussarat", house: "red", job: "monitor",  hh: 8 },
-  { id: "anuja",    n: "Anuja",    house: "red", job: "clown",    hh: 7 },
-  { id: "priya",    n: "Priya",    house: "red", job: "pet",      hh: 6 },
+  { id: "anuja",    n: "Anuja",    house: "red", job: "pet",      hh: 7 },
+  { id: "priya",    n: "Priya",    house: "red", job: "clown",    hh: 6 },
 
   { id: "sagar",    n: "Sagar",    house: "blue", job: "captain",  hh: 7 },
   { id: "pooja",    n: "Pooja",    house: "blue", job: "director", hh: 2 },
   { id: "srikant",  n: "Srikant",  house: "blue", job: "anchor",   hh: 13 },
   { id: "jaimin",   n: "Jaimin",   house: "blue", job: "monitor",  hh: 11 },
   { id: "mussarat-guest-2", n: "Mussarat's guest 2", house: "blue", job: "pet",   hh: 8, guest: true },
+  { id: "manaswini", n: "Manaswini", house: "blue", job: "clown", hh: 22 },
 
   { id: "neha",     n: "Neha",     house: "green", job: "captain",  hh: 12 },
   { id: "aseem",    n: "Aseem",    house: "green", job: "director", hh: 9 },
@@ -276,7 +281,8 @@ const GUESTS = [
 
   { id: "kavitha",  n: "Kavitha",  house: "yellow", job: "captain",  hh: 10 },
   { id: "kevin",    n: "Kevin",    house: "yellow", job: "director", hh: 12 },
-  { id: "arun",     n: "Arun",     house: "yellow", job: "anchor",   hh: 6 },
+  { id: "arun",     n: "Arun",     house: "yellow", job: "clown",    hh: 6 },
+  { id: "moose",    n: "Moose",    house: "yellow", job: "anchor",   hh: 21 },
   { id: "laxmi",    n: "Laxmi T.", house: "yellow", job: "monitor",  hh: 14 },
   { id: "shreyas",  n: "Shreyas",  house: "yellow", job: "pet",      hh: 5 }
 ];
@@ -328,7 +334,7 @@ const BLOCKS = [
       "Chari Sir, to anyone standing still: “Why are you loitering? It is picture day. Go to your house.”"
     ],
     makes: ["Four houses", "A job and secret homework for everyone", "Faces studied on the yearbook wall", "Picture day photos in the group chat"],
-    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 16 of the 50 quiz marks. Picture day photos come back at report cards." },
+    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 6 of the 30 quiz marks. Picture day photos come back at report cards." },
 
   { id: "assembly", start: "17:10", end: "17:20", name: "Assembly", where: "In front of the sofas",
     guest: "Chari Sir takes roll call. Sit with your house and answer “present, sir”.",
@@ -349,23 +355,24 @@ const BLOCKS = [
     feeds: "Captains hold the only answer sheet their house can hand in." },
 
   { id: "quiz", start: "17:20", end: "17:55", name: "Pop quiz", where: "House bases", code: "APPLE",
-    guest: "One paper per house on the Captain's phone. 25 minutes, 50 marks. Cheating is allowed. Getting caught is not.",
+    guest: "One paper per house on the Captain's phone. 25 minutes, 30 marks. Cheating is allowed. Getting caught is not.",
     lead: "Chari Sir invigilates, Lunch Lady takes bribes",
     setup: [
       "Houses are at their bases and each Captain has the Quiz tab open",
       "Say the word APPLE out loud to unlock the paper",
       "Patrol with the ruler. Take a gold star off anyone you catch copying, or give one for style",
       "When papers are in, type the four scores into the Scoreboard",
+      "The first house to hand in gets a gold star",
       "Read the results from fourth place up to first"
     ],
     say: [
-      "“One paper per house, on the Captain's phone. Twenty-five minutes, fifty marks.”",
+      "“One paper per house, on the Captain's phone. Twenty-five minutes, thirty marks.”",
       "“You may cheat. You may not get caught.”",
       "“Each house has three bribes. Send your Teacher's Pet to the Lunch Lady with a shot or a dare, and she will cross out two wrong answers.”",
       "“The word is APPLE. Begin.”"
     ],
     makes: ["A quiz ranking, first to fourth", "Each house's list of wrong answers"],
-    feeds: "Quiz rank is the order houses pick their skit. The winners deal one curveball to each rival. Every paper shows three answers the house got wrong, and those must be said out loud in its skit." },
+    feeds: "Quiz rank is the order houses pick their skit. Every paper shows three answers the house got wrong, and those must be said out loud in its skit." },
 
   { id: "lunch", start: "17:55", end: "18:15", name: "Lunch and rehearsal", where: "Kitchen island, then house bases", code: "RULER",
     guest: "Eat. Your house picks a skit brief in quiz order, then you get 10 minutes to rehearse.",
@@ -374,7 +381,6 @@ const BLOCKS = [
       "Food is out",
       "Say the word RULER to unlock the Drama tab",
       "Call houses up in the pick order shown on the Scoreboard. Each takes one brief",
-      "The quiz winners hand one curveball to each rival house",
       "Start the 10-minute rehearsal clock",
       "Last call for Picture day photos",
       "Check the tripod battery and frame the stage"
@@ -383,62 +389,63 @@ const BLOCKS = [
       "Lunch Lady: “No skit, no seconds.”",
       "“Three minutes, at least three actors, everyone else is crew. It is being filmed, so nothing you would not pin on the yearbook wall.”"
     ],
-    makes: ["One brief per house", "One curveball per rival", "A rehearsed skit, more or less"],
+    makes: ["One brief per house", "A rehearsed skit, more or less"],
     feeds: "Houses perform in reverse quiz order, so the winners close the show. Every skit must freeze once in a Picture day pose." },
 
   { id: "drama", start: "18:15", end: "18:45", name: "Drama class", where: "Stage in front of the sofas",
-    guest: "Four skits, three minutes each, on camera. Then the class votes by cheering.",
+    guest: "Four skits, three minutes each, on camera. Then the class votes by show of hands.",
     lead: "Chari Sir introduces, both of you judge",
     setup: [
       "Press record before each skit and call the slate: “Red House, take one”",
       "Fourth place in the quiz performs first, the quiz winners last",
       "After each skit, both judges enter a mark out of 10 in the Scoreboard",
-      "Class vote at the end: loudest cheer wins 5 extra marks. No cheering for yourself"
+      "Class vote at the end by show of hands, one vote per house, not for yourself. The winner gets 5 extra marks"
     ],
     say: [
       "“Why are you laughing? Share the joke with the whole class.”",
       "After each skit: “Sit down. Marks will be deducted.”"
     ],
     makes: ["A skit ranking", "Four videos"],
-    feeds: "The standings after two exams seed flip cup: first plays fourth, second plays third. The best skit gets a one-cup head start. The weakest skit's first player flips wrong-handed." },
+    feeds: "The standings after two exams set the dare duels: first plays fourth, second plays third. The best skit may skip one dare. The duel winners meet in the flip cup final." },
 
-  { id: "gym", start: "18:45", end: "19:15", name: "Gym period", where: "Kitchen island",
-    guest: "Flip cup. Two semi-finals, a third-place match and a final. Any drink counts, water included.",
+  { id: "gym", start: "18:45", end: "19:15", name: "Gym period", where: "The roof, then the kitchen island",
+    guest: "Dare duels on the roof, then flip cup at the island for the final. Bring a jacket. Any drink counts, water included.",
     lead: "Lunch Lady referees, Chari Sir commentates",
     setup: [
-      "Clear one long side of the island. Seven cups a side, a third full",
-      "Read the two semi-finals off the Scoreboard",
-      "Play semi 1, semi 2, the third-place match, then the final. Tap each winner in the Scoreboard",
-      "Spare time: pool-table shootout, one shot per house at the 8-ball, 3 gold stars for sinking it"
+      "Hopscotch is laid out on the roof: the mat, or tape, or chalk",
+      "Read the two dare duels off the Scoreboard. One of you referees each duel",
+      "Each house does six dares: you pick three from the Gym tab, the rival house writes three in two minutes. The Roll button picks who does each one",
+      "Most dares completed wins the duel. Tap each winner in the Scoreboard",
+      "Back inside: flip cup at the island for third place, then the final. Seven cups a side, a third full"
     ],
     say: [
       "“Captains first, Anchors last. A house that is a player short sends its Anchor twice.”",
       "“Any drink counts. Water counts. Cheating counts double.”"
     ],
-    makes: ["A flip cup ranking", "Final totals"],
-    feeds: "Three exams plus gold stars decide the trophies. Last place gets detention." },
+    makes: ["A gym ranking", "Final totals"],
+    feeds: "Three exams plus gold stars decide the medals. Last place gets detention." },
 
   { id: "reports", start: "19:15", end: "19:40", name: "Report cards", where: "In front of the sofas",
-    guest: "Picture day on the big screen, then awards, trophies and detention. Check your own report card on the Today tab.",
+    guest: "Picture day on the big screen, then medals and detention. Check your own report card on the Today tab.",
     lead: "Both of you",
     setup: [
-      "Trophies lined up on the table",
-      "Picture day first: put the photos on the big screen one scene at a time. Loudest cheer wins the scene. Give that house a gold star on the Scoreboard",
+      "Ten medals laid out on the table",
+      "Picture day first: put the photos on the big screen one scene at a time. Show of hands picks each scene. Give that house a gold star on the Scoreboard",
       "Open Awards here. House winners are filled in for you, add the individual names",
-      "Order: Picture day vote, individual awards, the three exam trophies, the overall winners, then detention",
-      "Detention for the last house: recite “I will not do shots in class” three times, then cross out the “not”"
+      "Order: Picture day vote, the six individual medals, the three exam medals, the Valedictorian medal, then detention",
+      "Detention callout: you two name who is going to detention and for what. The last house recites “I will not do shots in class” three times, then crosses out the “not”"
     ],
     say: [
       "“Bring your parents tomorrow.”",
       "“Some of you have improved. I will not say who.”"
     ],
-    makes: ["Trophies handed out", "One house in detention"],
+    makes: ["Ten medals handed out", "One house in detention"],
     feeds: "" },
 
   { id: "free", start: "19:40", end: "20:00", name: "Free period", where: "Everywhere",
     guest: "Photo booth, dancing and last call at the cafeteria. School is out at 8.",
     lead: "Nobody. You are done",
-    setup: ["Group photo with the trophies", "Stop the tripod recording and check the files saved"],
+    setup: ["Group photo with the medals", "Stop the tripod recording and check the files saved"],
     say: [],
     makes: [],
     feeds: "" }
@@ -448,69 +455,53 @@ const BLOCKS = [
 const QUIZ = [
   { id: "maths", name: "Maths", sub: "Chari Sir's own subject. No calculators.", qs: [
     { id: "m1", type: "num", t: "A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How many cents does the ball cost?", a: 5, unit: "cents", why: "Ball 5¢, bat $1.05." },
-    { id: "m2", type: "num", t: "BODMAS or PEMDAS, the answer is the same: 6 + 4 × 3 − 10 ÷ 2 = ?", a: 13, why: "6 + 12 − 5." },
-    { id: "m3", type: "num", t: "Write out every number from 1 to 100. How many times do you write the digit 9?", a: 20, unit: "times", why: "Ten in the units place, ten more in the nineties." },
-    { id: "m4", type: "mc", t: "It is exactly 3:15. What is the angle between the hour hand and the minute hand?", o: ["0°", "7.5°", "15°", "22.5°"], a: 1, why: "The hour hand has already moved a quarter of the way to 4." },
-    { id: "m5", type: "num", t: "What is the smallest number that every whole number from 1 to 10 divides into exactly?", a: 2520, why: "8 × 9 × 5 × 7." }
+    { id: "m2", type: "num", t: "You have 3 samosas. Chari Sir confiscates 2. How many samosas does Chari Sir have?", a: 2, unit: "samosas", why: "He has the 2 he took. You have 1 and a grudge." },
+    { id: "m3", type: "num", t: "BODMAS or PEMDAS, the answer is the same: 6 + 4 × 3 − 10 ÷ 2 = ?", a: 13, why: "6 + 12 − 5." }
   ]},
-  { id: "english", name: "English", sub: "Spelling, grammar and one dead author.", qs: [
-    { id: "e1", type: "mc", t: "Which one is spelled correctly?", o: ["accomodate", "acommodate", "accommodate", "acomodate"], a: 2, why: "Two Cs, two Ms." },
-    { id: "e2", type: "mc", t: "What is the plural of “passerby”?", o: ["passerbys", "passersby", "passerbies", "passers-bys"], a: 1 },
-    { id: "e3", type: "mc", t: "“I before E, except after C.” Which of these words breaks the rule?", o: ["believe", "receive", "ceiling", "weird"], a: 3 },
-    { id: "e4", type: "mc", t: "“The pen is mightier than the sword” is the textbook example of which figure of speech?", o: ["Simile", "Metonymy", "Hyperbole", "Oxymoron"], a: 1, why: "Pen stands for writing, sword for force." },
-    { id: "e5", type: "mc", t: "Which novel opens with “It was the best of times, it was the worst of times”?", o: ["Great Expectations", "A Tale of Two Cities", "Pride and Prejudice", "Moby-Dick"], a: 1 }
+  { id: "english", name: "English", sub: "Spelling, vocabulary and one trick.", qs: [
+    { id: "e1", type: "mc", t: "Which word is spelled wrong in every dictionary?", o: ["Misspelled", "Wrong", "Incorrectly", "Dictionary"], a: 1 },
+    { id: "e2", type: "mc", t: "“I before E, except after C.” Which of these words breaks the rule?", o: ["believe", "receive", "ceiling", "weird"], a: 3 },
+    { id: "e3", type: "mc", t: "What does it mean to “defenestrate” a classmate?", o: ["Copy their homework", "Throw them out of a window", "Unfriend them", "Tell the teacher on them"], a: 1 }
   ]},
   { id: "science", name: "Science and geography", sub: "Things you swore you would never need again.", qs: [
-    { id: "s1", type: "mc", t: "Which element has the chemical symbol W?", o: ["Tungsten", "Tin", "Titanium", "Zinc"], a: 0, why: "From wolfram, its older name." },
-    { id: "s2", type: "num", t: "How many bones are there in the adult human body?", a: 206, unit: "bones" },
-    { id: "s3", type: "mc", t: "You were taught nine planets. In which year was Pluto demoted to a dwarf planet?", o: ["1999", "2003", "2006", "2010"], a: 2 },
-    { id: "s4", type: "mc", t: "What is the capital of Australia?", o: ["Sydney", "Melbourne", "Canberra", "Perth"], a: 2 },
-    { id: "s5", type: "mc", t: "Which is the only letter that appears in no US state name?", o: ["J", "Q", "X", "Z"], a: 1, why: "J is in New Jersey, X in Texas, Z in Arizona." }
+    { id: "s1", type: "mc", t: "Finish the only sentence anyone remembers from biology: “The mitochondria is the ___ of the cell.”", o: ["Brain", "Powerhouse", "Kitchen", "Principal"], a: 1 },
+    { id: "s2", type: "mc", t: "You were taught nine planets. In which year was Pluto demoted to a dwarf planet?", o: ["1999", "2003", "2006", "2010"], a: 2 },
+    { id: "s3", type: "mc", t: "Which is the only letter that appears in no US state name?", o: ["J", "Q", "X", "Z"], a: 1, why: "J is in New Jersey, X in Texas, Z in Arizona." }
   ]},
   { id: "puzzles", name: "Puzzles", sub: "Read each one twice.", qs: [
-    { id: "p1", type: "mc", t: "What comes next?  O, T, T, F, F, S, S, E, …", o: ["N", "T", "E", "O"], a: 0, why: "One, Two, Three … Eight, Nine." },
-    { id: "p2", type: "num", t: "The school nurse gives you 3 tablets and says to take one every half hour. How many minutes pass before you take the last one?", a: 60, unit: "minutes", why: "Now, 30 minutes, 60 minutes." },
-    { id: "p3", type: "mc", t: "Which phrase is this?", rebus: ["STAND", "I"], o: ["Stand by me", "I understand", "Stand alone", "I stand corrected"], a: 1, why: "I, under STAND." },
-    { id: "p4", type: "num", t: "Multiply together every digit on a phone keypad. What do you get?", a: 0, why: "There is a zero on the keypad." },
-    { id: "p5", type: "num", t: "What is the next number?  1, 11, 21, 1211, 111221, …", a: 312211, why: "Each number describes the one before it: three 1s, two 2s, one 1." }
+    { id: "p1", type: "mc", t: "Mary's father has five daughters: Nana, Nene, Nini, Nono and …?", o: ["Nunu", "Mary", "Nina", "Nyny"], a: 1 },
+    { id: "p2", type: "mc", t: "Which phrase is this?", rebus: ["STAND", "I"], o: ["Stand by me", "I understand", "Stand alone", "I stand corrected"], a: 1, why: "I, under STAND." },
+    { id: "p3", type: "mc", t: "You are running a race and you overtake the person in second place. What place are you in now?", o: ["First", "Second", "Third", "Disqualified"], a: 1 }
   ]},
-  { id: "recess", name: "Recess", sub: "Your own playlist requests, and the schools you watched on screen.", qs: [
+  { id: "schoollife", name: "School life", sub: "Not on any syllabus.", qs: [
+    { id: "l1", type: "mc", t: "In an Indian classroom, what is a “duster”?", o: ["The class bully", "The blackboard eraser", "The cleaning lady", "A long coat"], a: 1 },
+    { id: "l2", type: "mc", t: "What did you need to fill in the bubbles on a Scantron sheet?", o: ["A fountain pen", "A No. 2 pencil", "A highlighter", "Your parent's signature"], a: 1 },
+    { id: "l3", type: "mc", t: "According to every student in history, who ate the homework?", o: ["The teacher", "The dog", "The baby brother", "Nobody, it is in my other bag"], a: 1 }
+  ]},
+  { id: "recess", name: "Recess", sub: "Your playlist, and the schools you watched on screen.", qs: [
     { id: "c1", type: "mc", t: "Two of you asked for 50 Cent's “In Da Club”. Which album is it on?", o: ["The Massacre", "Get Rich or Die Tryin'", "Curtis", "Power of the Dollar"], a: 1 },
-    { id: "c2", type: "mc", t: "In which year did Britney Spears release her first single, “…Baby One More Time”?", o: ["1997", "1998", "1999", "2000"], a: 1, why: "The single came out in 1998, the album in January 1999." },
-    { id: "c3", type: "mc", t: "Sisqó of “Thong Song” was the lead singer of which R&B group?", o: ["Jagged Edge", "112", "Dru Hill", "Blackstreet"], a: 2 },
-    { id: "c4", type: "mc", t: "Which three actors play the friends in “Dil Chahta Hai”?", o: ["Aamir Khan, Saif Ali Khan, Akshaye Khanna", "Aamir Khan, Saif Ali Khan, Akshay Kumar", "Shah Rukh Khan, Saif Ali Khan, Akshaye Khanna", "Aamir Khan, Hrithik Roshan, Abhishek Bachchan"], a: 0 },
-    { id: "c5", type: "mc", t: "Which film is set at Gurukul, the college run by the stern Narayan Shankar?", o: ["Kuch Kuch Hota Hai", "Main Hoon Na", "Mohabbatein", "Student of the Year"], a: 2 },
-    { id: "c6", type: "mc", t: "In “The Breakfast Club”, on which day of the week is detention?", o: ["Friday", "Saturday", "Sunday", "Monday"], a: 1 },
-    { id: "c7", type: "mc", t: "In the computer game “The Oregon Trail”, which illness famously finishes off your party?", o: ["Scurvy", "Dysentery", "Smallpox", "Malaria"], a: 1 },
-    { id: "c8", type: "mc", t: "Which high school do Zack, Kelly and Screech attend in “Saved by the Bell”?", o: ["West Beverly High", "Rydell High", "Sunnydale High", "Bayside High"], a: 3 }
+    { id: "c2", type: "mc", t: "Which film is set at Gurukul, the college run by the stern Narayan Shankar?", o: ["Kuch Kuch Hota Hai", "Main Hoon Na", "Mohabbatein", "Student of the Year"], a: 2 },
+    { id: "c3", type: "mc", t: "In “The Breakfast Club”, on which day of the week is detention?", o: ["Friday", "Saturday", "Sunday", "Monday"], a: 1 },
+    { id: "c4", type: "mc", t: "In the computer game “The Oregon Trail”, which illness famously finishes off your party?", o: ["Scurvy", "Dysentery", "Smallpox", "Malaria"], a: 1 },
+    { id: "c5", type: "mc", t: "In “Mean Girls”, what do the Plastics wear on Wednesdays?", o: ["Black", "Pink", "Uniforms", "Sweatpants"], a: 1 }
   ]},
-  { id: "yearbook", name: "Yearbook", sub: "Who is this classmate? You were told to study the wall.", qs: [
-    { id: "y1",  type: "mc", t: "Who is this?", img: "photos/k01.jpg", o: ["Aseem", "Yashas", "Jaimin", "Sagar"], a: 1 },
-    { id: "y2",  type: "mc", t: "Who is this?", img: "photos/k02.jpg", o: ["Kavitha", "Laxmi T.", "Pooja", "Swati"], a: 2 },
-    { id: "y3",  type: "mc", t: "Who is this?", img: "photos/k03.jpg", o: ["Sagar", "Srikant", "Arun", "Yashas"], a: 0 },
-    { id: "y4",  type: "mc", t: "Who is this?", img: "photos/k04.jpg", o: ["Mussarat", "Anjuli", "Neha", "Anuja"], a: 3 },
+  { id: "yearbook", name: "Yearbook", sub: "Who is this classmate?", qs: [
     { id: "y5",  type: "mc", t: "Who is this?", img: "photos/k05.jpg", o: ["Anjuli", "Pooja", "Kavitha", "Anuja"], a: 0 },
-    { id: "y6",  type: "mc", t: "Who is this?", img: "photos/k06.jpg", o: ["Pavan", "Varun", "Aseem", "Srikant"], a: 2 },
-    { id: "y7",  type: "mc", t: "Who is this?", img: "photos/k07.jpg", o: ["Laxmi T.", "Kavitha", "Swati", "Neha"], a: 1 },
-    { id: "y8",  type: "mc", t: "Who is this?", img: "photos/k08.jpg", o: ["Anjuli", "Neha", "Mussarat", "Pooja"], a: 1 },
-    { id: "y9",  type: "mc", t: "Who is this?", img: "photos/k09.jpg", o: ["Kevin", "Jaimin", "Aseem", "Arun"], a: 0 },
-    { id: "y10", type: "mc", t: "Who is this?", img: "photos/k10.jpg", o: ["Arun", "Sagar", "Pavan", "Srikant"], a: 3 },
-    { id: "y11", type: "mc", t: "Who is this?", img: "photos/k11.jpg", o: ["Swati", "Anuja", "Laxmi T.", "Kavitha"], a: 2 },
-    { id: "y12", type: "mc", t: "Who is this?", img: "photos/k12.jpg", o: ["Sagar", "Arun", "Varun", "Jaimin"], a: 2 },
-    { id: "y13", type: "mc", t: "Who is this?", img: "photos/k13.jpg", o: ["Arun", "Pavan", "Jaimin", "Shreyas"], a: 1 },
-    { id: "y14", type: "mc", t: "Who is this?", img: "photos/k14.jpg", o: ["Swati", "Mussarat", "Priya", "Anuja"], a: 0 },
-    { id: "y15", type: "mc", t: "Who is this?", img: "photos/k15.jpg", o: ["Jaimin", "Arun", "Shreyas", "Pavan"], a: 2 },
+    { id: "y3",  type: "mc", t: "Who is this?", img: "photos/k03.jpg", o: ["Yashas", "Srikant", "Sagar", "Varun"], a: 2 },
+    { id: "y8",  type: "mc", t: "Who is this?", img: "photos/k08.jpg", o: ["Anjuli", "Neha", "Swati", "Pooja"], a: 1 },
+    { id: "y13", type: "mc", t: "Who is this?", img: "photos/k13.jpg", o: ["Aseem", "Pavan", "Varun", "Shreyas"], a: 1 },
+    { id: "y15", type: "mc", t: "Who is this?", img: "photos/k15.jpg", o: ["Kevin", "Yashas", "Shreyas", "Pavan"], a: 2 },
     { id: "y16", type: "mc", t: "Who is this?", img: "photos/k16.jpg", o: ["Aseem", "Chari Sir", "Varun", "Srikant"], a: 1 }
   ]},
   { id: "superlatives", name: "Superlatives", sub: "From the attendance sheet: “In school I was voted most likely to…”", qs: [
-    { id: "v1", type: "mc", t: "Who was voted most likely to be a hair model?", o: ["Kavitha", "Anjuli", "Neha", "Pooja"], a: 0 },
-    { id: "v2", type: "mc", t: "Who was voted most likely to be in the Army?", o: ["Kevin", "Srikant", "Varun", "Sagar"], a: 1 },
-    { id: "v3", type: "mc", t: "Who was voted most likely to be a goon?", o: ["Yashas", "Jaimin", "Kevin", "Aseem"], a: 2 },
-    { id: "v4", type: "mc", t: "Who was voted most likely to not be in class?", o: ["Pooja", "Sagar", "Varun", "Laxmi T."], a: 0 },
-    { id: "v5", type: "mc", t: "Who was voted most likely to be fashionably late?", o: ["Anuja", "Aseem", "Arun", "Swati"], a: 1 },
-    { id: "v6", type: "mc", t: "Who was voted most likely to write?", o: ["The Lunch Lady", "Yashas", "Chari Sir", "Mussarat"], a: 2 }
+    { id: "v1", type: "mc", faces: true, t: "Who was voted most likely to be a hair model?", o: ["Kavitha", "Anjuli", "Neha", "Pooja"], a: 0 },
+    { id: "v2", type: "mc", faces: true, t: "Who was voted most likely to be in the Army?", o: ["Kevin", "Srikant", "Varun", "Sagar"], a: 1 },
+    { id: "v3", type: "mc", faces: true, t: "Who was voted most likely to be a goon?", o: ["Yashas", "Pavan", "Kevin", "Aseem"], a: 2 },
+    { id: "v4", type: "mc", faces: true, t: "Who was voted most likely to not be in class?", o: ["Pooja", "Sagar", "Varun", "Laxmi T."], a: 0 }
   ]}
 ];
+/* every school photo we have: name, file */
+const FACES = [["Yashas","photos/k01.jpg"],["Pooja","photos/k02.jpg"],["Sagar","photos/k03.jpg"],["Anuja","photos/k04.jpg"],["Anjuli","photos/k05.jpg"],["Aseem","photos/k06.jpg"],["Kavitha","photos/k07.jpg"],["Neha","photos/k08.jpg"],["Kevin","photos/k09.jpg"],["Srikant","photos/k10.jpg"],["Laxmi T.","photos/k11.jpg"],["Varun","photos/k12.jpg"],["Pavan","photos/k13.jpg"],["Swati","photos/k14.jpg"],["Shreyas","photos/k15.jpg"],["Chari Sir","photos/k16.jpg"]];
 const TIEBREAK = { t: "Tie-break, closest wins. How tall is the Statue of Liberty from the ground to the tip of the torch, in feet?", a: 305 };
 
 /* ---------- Drama class ---------- */
@@ -523,54 +514,51 @@ const BRIEFS = [
     setup: "A documentary crew, played by the tripod, is filming the teachers' lounge. The teachers are tired and they have opinions about the students at this party.",
     beats: ["One teacher complains to camera about a real classmate, by name", "A new rule from Chari Sir is read out and everyone reacts to the lens", "Somebody admits they are not qualified to teach"],
     must: "Three slow looks straight into the camera." },
-  { id: "detention", name: "Detention", from: "The Breakfast Club",
-    setup: "Five students, one Saturday. The brain, the athlete, the princess, the rebel and the odd one each confess what they did at this party to end up here.",
-    beats: ["Everyone refuses to talk", "One confession sets off all the others", "The whole group walks out together"],
-    must: "One confession that is true. End on a fist in the air." },
   { id: "annualday", name: "Annual Day", from: "Every Indian school, and half of Bollywood",
     setup: "It is the school's Annual Day function. The chief guest is two hours late, the emcee is stalling and the dance troupe knows exactly one step.",
-    beats: ["A welcome speech that will not end", "The chief guest arrives and thanks the wrong school", "The dance"],
+    beats: ["A welcome speech that will not end (cap it at one minute)", "The chief guest arrives and thanks the wrong school", "The dance"],
     must: "A dance to a song from tonight's playlist, and a vote of thanks." },
   { id: "substitute", name: "The Substitute", from: "Key & Peele",
     setup: "A substitute teacher takes roll call and loses control of the class in under three minutes.",
     beats: ["Roll call, with every name wrong", "One student corrects the teacher and regrets it", "The class takes over"],
     must: "Somebody gets sent to the principal's office." }
 ];
-const CURVEBALLS = [
-  "One actor may only speak in questions.",
-  "Somebody must burst into tears, and mean it.",
-  "A ten-second Bollywood dance break, with no warning.",
-  "One character is clearly still on a work call.",
-  "Everything goes into slow motion for ten seconds when the Lunch Lady bangs her ladle.",
-  "One line must be delivered as a movie-trailer voiceover."
+const DARES = [
+  "Hopscotch there and back holding a full cup. Spill and you start again.",
+  "Arm wrestle your opposite number from the other house.",
+  "Recite the 7 times table backwards from 70 without a mistake.",
+  "Fifteen seconds of Naatu Naatu or the Macarena, your choice, full commitment.",
+  "Ask Chari Sir for a bathroom pass in three languages.",
+  "Walk the hopscotch as a fashion ramp while your house provides the music."
 ];
 
 /* ---------- Picture day: houses recreate famous school scenes, send them in, and the class votes at report cards ---------- */
 const PHOTOS = { due: "18:15", to: "the class group chat", scenes: [
+  { id: "then", name: "Then and now", what: "At the “first day of school” backdrop",
+    how: "Each of you copies the exact pose and face of your own school photo. Hold your phone up with the old photo showing, so both versions are in the shot. One group photo counts." },
   { id: "bc",   name: "The Breakfast Club",    what: "The poster",
     how: "Five detention kids bunched up close and staring down the camera. Nobody smiles." },
   { id: "kkhh", name: "Kuch Kuch Hota Hai",    what: "The poster",
     how: "One Rahul in the middle, with Anjali and Tina leaning in from either side." },
   { id: "hsm",  name: "High School Musical",   what: "The jump",
     how: "The whole cast in mid-air with their arms up. Keep shooting until every foot is off the floor." },
-  { id: "prom", name: "The awkward prom photo", what: "No film needed",
-    how: "One couple who did not arrive together, stiff arms, hands where a parent can see them. A chaperone lurks in the background." },
   { id: "free", name: "Free choice",           what: "Any scene from any school film or show",
     how: "Do not say which one. If the class can name it from the photo alone, you are halfway to the star." }
 ]};
 
 /* ---------- Awards ---------- */
 const AWARDS = [
-  { id: "overall", name: "Valedictorians", how: "Most marks overall", auto: "overall" },
-  { id: "quiz",    name: "Mathletes",      how: "Won the pop quiz", auto: "quiz" },
-  { id: "drama",   name: "Drama trophy",   how: "Best skit", auto: "drama" },
-  { id: "gym",     name: "Gym class heroes", how: "Won flip cup", auto: "gym" },
-  { id: "dressed", name: "Best dressed",   how: "Your call" },
-  { id: "actor",   name: "Best actor",     how: "Your call, from the skits" },
-  { id: "picture", name: "Best picture",   how: "Your call, from Picture day" },
-  { id: "clown",   name: "Class clown",    how: "Your call" },
-  { id: "pet",     name: "Teacher's pet",  how: "Lunch Lady's call" },
-  { id: "detention", name: "Detention",    how: "Fewest marks overall", auto: "last" }
+  { id: "quiz",    name: "Pop quiz medal",   how: "Captain of the house that wins the quiz", auto: "quiz", job: "captain" },
+  { id: "drama",   name: "Drama medal",      how: "Director of the best skit", auto: "drama", job: "director" },
+  { id: "gym",     name: "Gym medal",        how: "Anchor of the house that wins gym", auto: "gym", job: "anchor" },
+  { id: "overall", name: "Valedictorian",    how: "Captain of the house with the most marks. If that captain already has a medal, the house picks who gets it", auto: "overall", job: "captain" },
+  { id: "dressed", name: "Best dressed",     how: "Your call" },
+  { id: "actor",   name: "Best actor",       how: "Your call, from the skits" },
+  { id: "picture", name: "Best picture",     how: "Your call, from Picture day" },
+  { id: "dare",    name: "Bravest dare",     how: "Your call, from the roof" },
+  { id: "clown",   name: "Class clown",      how: "Your call" },
+  { id: "pet",     name: "Teacher's pet",    how: "Lunch Lady's call" },
+  { id: "detention", name: "Detention (no medal)", how: "Fewest marks overall", auto: "last" }
 ];
 
 const SUPERLATIVES = [
@@ -633,9 +621,11 @@ const PLAYLIST = [
     var src = photoSrc(path);
     return src ? '<img src="' + src + '" alt="School photo of a classmate"' + (style ? ' style="' + style + '"' : "") + ">" : '<p class="muted small">The photo is loading. If it does not appear, reload the page.</p>';
   }
+  function faceOf(name) { for (var i = 0; i < FACES.length; i++) if (FACES[i][0] === name) return photoSrc(FACES[i][1]); return ""; }
+  function thumb(name, size) { var src = faceOf(name); return src ? '<img class="th" src="' + src + '" alt="" style="width:' + size + "px;height:" + size + 'px">' : ""; }
   window.addEventListener("yb", function () {
-    var onPhotos = (cur === "quiz" && S.quiz && !S.quiz.done && QUIZ[S.quiz.period || 0].id === "yearbook") || (cur === "staff" && S.staff && (S.stab === "key" || S.stab === "yearbook"));
-    if (onPhotos && dlg.hidden) render(true);
+    var typing = document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+    if (dlg.hidden && !typing) render(true);
   });
 
   /* ---------- dialog ---------- */
@@ -669,7 +659,7 @@ const PLAYLIST = [
 
   /* ---------- sign in ---------- */
   function byName(a, b) { return a.n.localeCompare(b.n); }
-  function nameBtn(g) { return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + esc(g.n) + "</button>"; }
+  function nameBtn(g) { return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + thumb(g.n, 40) + "<span>" + esc(g.n) + "</span></button>"; }
   function renderSignIn() {
     var named = GUESTS.filter(function (g) { return !g.guest; }).sort(byName), plus = GUESTS.filter(function (g) { return g.guest; }).sort(byName);
     page.innerHTML = '<div class="wrap">' +
@@ -758,13 +748,13 @@ const PLAYLIST = [
 
   /* ---------- picture day ---------- */
   function renderPhotos(m) {
-    var shots = S.shots || {}, hn = HOUSES[m.house].name.replace(" House", "");
+    var shots = S.shots || {}, hn = HOUSES[m.house].name.replace(" House", ""), base = guestById(S.me), myFace = base ? faceOf(base.n) : "";
     page.innerHTML = '<div class="wrap">' +
-      '<section class="board"><h1>Picture day</h1><p>Recreate four famous school scenes with your house, plus one of your own. Copying is the whole point.</p>' +
+      '<section class="board"><h1>Picture day</h1><p>Five photos with your house: you then and now, three famous school scenes, and one of your own. Copying is the whole point.</p>' +
       '<div class="chalkbox"><span class="yel">Due by the end of lunch, ' + fmtTime(PHOTOS.due) + ".</span> Send each photo to " + PHOTOS.to + " with your house and the scene number, like “" + hn + " 2”.</div></section>" +
-      '<section class="card"><h2>How it works</h2><ol class="tight"><li>Look the scene up on your phone. Match the pose, the faces and the framing.</li><li>Use anything in the room: the school decor, the pool table, the roof.</li><li>Everyone in the house appears in at least one photo. Borrow a rival to hold the camera.</li><li>At report cards each scene goes up on the big screen and the class votes by cheering.</li><li>Every scene your house wins is a gold star, worth 2 marks.</li></ol></section>' +
+      '<section class="card"><h2>How it works</h2><ol class="tight"><li>Look the scene up on your phone. Match the pose, the faces and the framing.</li><li>Use anything in the room: the school decor, the pool table, the roof.</li><li>Everyone in the house appears in at least one photo. Borrow a rival to hold the camera.</li><li>At report cards each scene goes up on the big screen and the class votes by show of hands.</li><li>Every scene your house wins is a gold star, worth 2 marks.</li></ol></section>' +
       PHOTOS.scenes.map(function (sc, i) {
-        return '<section class="card scene"><span class="qn" style="color:var(--red);font-size:16px">Scene ' + (i + 1) + '</span><h2>' + sc.name + '</h2><p class="muted">' + sc.what + "</p><p>" + sc.how + "</p>" +
+        return '<section class="card scene"><span class="qn" style="color:var(--red);font-size:16px">Scene ' + (i + 1) + '</span><h2>' + sc.name + '</h2><p class="muted">' + sc.what + "</p><p>" + sc.how + "</p>" + (sc.id === "then" && myFace ? '<img src="' + myFace + '" alt="Your school photo" style="display:block;max-width:60%;max-height:260px;margin:8px auto 0;border:2px solid var(--ink);border-radius:6px">' : "") +
           '<label><input type="checkbox" id="shot-' + sc.id + '" data-ch="shot" data-id="' + sc.id + '"' + (shots[sc.id] ? " checked" : "") + "> Sent to the group</label></section>";
       }).join("") +
       '<section class="note"><h2>It follows you to Drama class</h2><p>Somewhere in your skit, the whole cast must freeze for three seconds in one of these poses.</p></section></div>';
@@ -792,11 +782,11 @@ const PLAYLIST = [
   function bribesLeft() { return BRIBES - Object.keys(S.quiz.cut || {}).length; }
   function penaltyLines() {
     if (!S.quiz || !S.quiz.done) return null;
-    var w = quizScore().wrong, a = w.filter(function (q) { return QN[q.id].p < 5; }), b = w.filter(function (q) { return QN[q.id].p >= 5; });
+    var w = quizScore().wrong, a = w.filter(function (q) { return QN[q.id].p < 6; }), b = w.filter(function (q) { return QN[q.id].p >= 6; });
     return a.concat(b).slice(0, 3).map(ansText);
   }
   var QUIZ_RULES = '<ul class="tight"><li>One paper per house, on the Captain\'s phone. Everyone else can read along on their own.</li>' +
-    "<li>" + PARTY.quizMinutes + " minutes and " + QTOTAL + " marks, in seven periods. The clock starts when the Captain opens the paper.</li>" +
+    "<li>" + PARTY.quizMinutes + " minutes and " + QTOTAL + " marks. The clock starts when the Captain opens the paper. The first house to hand in gets a gold star.</li>" +
     "<li>Cheating is allowed. If Chari Sir catches you, your house loses a gold star.</li>" +
     "<li>Three bribes per house. The Teacher's Pet pays the Lunch Lady a shot or a dare, and two wrong options get crossed out.</li>" +
     "<li>Hand in, then show your screen to Chari Sir.</li></ul>";
@@ -825,7 +815,7 @@ const PLAYLIST = [
       var longOpt = q.o.some(function (o) { return o.length > 15; });
       body = '<div class="opts' + (longOpt ? "" : " two") + '">' + q.o.map(function (o, i) {
         var c = cut.indexOf(i) >= 0;
-        return '<button type="button" class="opt' + (has(v) && +v === i ? " sel" : "") + (c ? " cut" : "") + '" data-act="opt" data-q="' + q.id + '" data-i="' + i + '"' + (c ? " disabled" : "") + ">" + esc(o) + "</button>";
+        return '<button type="button" class="opt' + (has(v) && +v === i ? " sel" : "") + (c ? " cut" : "") + '" data-act="opt" data-q="' + q.id + '" data-i="' + i + '"' + (c ? " disabled" : "") + ">" + (q.faces ? thumb(o, 44) : "") + "<span>" + esc(o) + "</span></button>";
       }).join("") + "</div>" +
         (!cut.length && bribesLeft() > 0 ? '<button type="button" class="bribe" data-act="bribe" data-q="' + q.id + '">Bribe the Lunch Lady</button>' : "");
     } else {
@@ -878,7 +868,7 @@ const PLAYLIST = [
     var lines = penaltyLines(), run = !!S.drama.t0, left = run ? rehLeft() : PARTY.rehearseMinutes * 60;
     page.innerHTML = '<div class="wrap">' +
       '<section class="board"><h1>Drama class</h1><p>Three minutes at most. At least three actors, everyone else is crew: narrator, sound effects, human props. It is being filmed, so play to the tripod.</p>' +
-      '<div class="chalkbox">Houses pick a brief in quiz order. The quiz winners hand one curveball to each rival house. Fourth place performs first. Somewhere in the skit, freeze for three seconds in one of your Picture day poses.</div></section>' +
+      '<div class="chalkbox">Houses pick a brief in quiz order. Fourth place performs first. Somewhere in the skit, freeze for three seconds in one of your Picture day poses.</div></section>' +
       '<section class="card" style="text-align:center"><h2>Rehearsal clock</h2><p class="tclock" id="rclock">' + mmss(left) + '</p><div class="row" style="justify-content:center">' +
       (run ? '<button type="button" class="btn ghost sm" data-act="rehreset">Reset</button>' : '<button type="button" class="btn" data-act="rehstart">Start ' + PARTY.rehearseMinutes + " minutes</button>") + "</div></section>" +
       (lines && lines.length ? '<section class="note"><h2>From your quiz paper</h2><p>Your skit must include these answers you got wrong, said out loud:</p><ul class="tight">' + lines.map(function (l) { return "<li>“" + esc(l) + "”</li>"; }).join("") + "</ul></section>"
@@ -888,20 +878,20 @@ const PLAYLIST = [
         return '<div class="brief' + (mine ? " mine" : "") + '"><h3>' + b.name + '</h3><p class="muted small">Borrowed from: ' + b.from + "</p><p>" + b.setup + '</p><ol class="tight">' + b.beats.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol><p style=\"margin-top:4px\"><b>Must include:</b> " + b.must + "</p>" +
           '<p style="margin-top:8px"><button type="button" class="btn sm' + (mine ? "" : " ghost") + '" data-act="brief" data-id="' + b.id + '">' + (mine ? "This is ours" : "We took this one") + "</button></p></div>";
       }).join("") + "</div></section>" +
-      '<section class="card"><h2>Curveballs</h2><p class="muted">The quiz winners give one of these to each rival house.</p><ol class="tight">' + CURVEBALLS.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ol></section>" +
-      '<section class="card"><h2>How it is marked</h2><ul class="tight"><li>Chari Sir and the Lunch Lady each give a mark out of 10.</li><li>The class votes by cheering. The loudest cheer is worth 5 more. No cheering for yourself.</li><li>Leaving out a wrong answer, your curveball or the freeze costs marks.</li></ul></section></div>';
+      '<section class="card"><h2>How it is marked</h2><ul class="tight"><li>Chari Sir and the Lunch Lady each give a mark out of 10.</li><li>The class votes by show of hands, one vote per house and not for yourself. The winner gets 5 more.</li><li>Leaving out a wrong answer or the freeze costs marks.</li></ul></section></div>';
     if (run) timers.push(setInterval(function () { var el = $("#rclock"); if (el) { var l = rehLeft(); el.textContent = l > 0 ? mmss(l) : "Places!"; } }, 1000));
   }
 
   /* ---------- gym ---------- */
   function renderGym(m) {
-    var line = rosterOf(m.house);
+    var line = rosterOf(m.house), roll = S.roll || null;
     page.innerHTML = '<div class="wrap">' +
-      '<section class="board"><h1>Gym period</h1><p>Flip cup at the kitchen island. The Lunch Lady referees.</p><div class="chalkbox">Any drink counts. Water counts.</div></section>' +
-      '<section class="card"><h2>How to play</h2><ol class="tight"><li>Two houses line up on opposite sides of the island, one cup each.</li><li>On the whistle the first player drinks, sets the cup on the table edge and flips it until it lands upside down.</li><li>Only then may the next player drink. The first house to flip every cup wins.</li><li>A house that is a player short sends its Anchor twice.</li></ol></section>' +
-      '<section class="card"><h2>The bracket</h2><table class="t"><tbody><tr><td>Semi-final 1</td><td>1st in the standings v 4th</td></tr><tr><td>Semi-final 2</td><td>2nd v 3rd</td></tr><tr><td>Third place</td><td>The two losers</td></tr><tr><td>Final</td><td>The two winners</td></tr></tbody></table>' +
-      '<p class="muted small" style="margin-top:8px">Standings are quiz plus drama. Chari Sir reads out who plays whom.</p></section>' +
-      '<section class="note"><h2>Drama class follows you here</h2><p>The best skit starts its semi-final with one cup already flipped. The weakest skit\'s first player flips with the wrong hand.</p></section>' +
+      '<section class="board"><h1>Gym period</h1><p>Dare duels on the roof, then flip cup at the kitchen island for the final.</p><div class="chalkbox">Bring a jacket. Any drink counts. Water counts.</div></section>' +
+      '<section class="card"><h2>Dare duel</h2><ol class="tight"><li>Two houses face off. Chari Sir reads out who plays whom.</li><li>Your house does six dares: three the staff pick from the list below, and three the rival house writes for you.</li><li>You get two minutes to write three dares for your rivals. They must be doable on the roof in under a minute.</li><li>Nobody chooses who does a dare. Roll for it.</li><li>The house that completes more dares wins. A tie goes to an arm wrestle between Captains.</li></ol></section>' +
+      '<section class="card" style="text-align:center"><h2>Who does this dare?</h2><p class="tclock" style="font-size:38px;min-height:46px">' + (roll ? esc(roll) : "…") + '</p><button type="button" class="btn" data-act="roll">Roll</button><p class="muted small" style="margin-top:6px">Picks one of ' + HOUSES[m.house].name + " at random.</p></section>" +
+      '<section class="card"><h2>The staff dares</h2><ol class="tight">' + DARES.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol></section>" +
+      '<section class="card"><h2>Flip cup final</h2><ol class="tight"><li>The two duel winners line up on opposite sides of the island, one cup each. The two losers play for third place first.</li><li>On the whistle the first player drinks, sets the cup on the table edge and flips it until it lands upside down.</li><li>Only then may the next player drink. The first house to flip every cup wins.</li><li>A house that is a player short sends its Anchor twice.</li></ol></section>' +
+      '<section class="note"><h2>Drama class follows you here</h2><p>The house with the best skit may skip one dare of its choice.</p></section>' +
       '<section class="card"><h2>' + HOUSES[m.house].name + " line-up</h2><ol class=\"tight\">" + line.map(function (g) { return "<li>" + esc(g.n) + (g.job === "captain" ? " (Captain, goes first)" : g.job === "anchor" ? " (Anchor, goes last)" : "") + "</li>"; }).join("") + "</ol></section></div>";
   }
 
@@ -970,7 +960,7 @@ const PLAYLIST = [
     var h = H0(), a = activeBlock();
     el.innerHTML = '<section class="board"><h1>Run of show</h1><p id="runstat">' + runStatus() + "</p>" +
       '<div class="chalkbox small">Red: sofa 1. Blue: sofa 2. Green: the nook. Yellow: the pool table. Cafeteria and flip cup: the kitchen island. Stage and tripod: in front of the sofas. Class photo: the rooftop.</div></section>' +
-      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. The wall is 16 marks of the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first, who deals the curveballs, and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> seeds flip cup. The best skit gets a head start and the weakest flips wrong-handed.</li><li><b>Picture day</b> runs alongside, from arrival to the end of lunch. One pose must appear in each skit, and each scene won at report cards is a gold star, so the photos can still change the final order.</li><li><b>All three, plus gold stars,</b> decide the trophies and who gets detention.</li></ol></section>' +
+      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. Six of those faces are in the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> sets the dare duels on the roof. The best skit may skip one dare, and the duel winners meet in the flip cup final.</li><li><b>Picture day</b> runs alongside, from arrival to the end of lunch. One pose must appear in each skit, and each scene won at report cards is a gold star, so the photos can still change the final order.</li><li><b>All three, plus gold stars,</b> decide the ten medals and who gets detention.</li></ol></section>' +
       '<div class="flow">' + BLOCKS.map(function (b, i) {
         var st = h.started[b.id], ck = h.checks[b.id] || {};
         return '<section class="card blk' + (i === a ? " now" : "") + '"><div class="hd"><div><span class="tm">' + fmtTime(b.start) + " to " + fmtTime(b.end) + "</span><h2>" + b.name + '</h2><p class="muted small">' + b.where + ". Lead: " + b.lead + ".</p></div>" +
@@ -993,10 +983,10 @@ const PLAYLIST = [
     if (q) q.forEach(function (id, i) { pq[id] = PTS[i]; }); if (d) d.forEach(function (id, i) { pd[id] = PTS[i]; }); if (g) g.forEach(function (id, i) { pg[id] = PTS[i]; });
     var next = [];
     if (!q) next.push("Type in the four quiz scores to get the skit pick order.");
-    else next.push("<b>Skit pick order:</b> " + names(q) + ". " + nm(q[0]) + " hands one curveball to each rival. <b>On stage:</b> " + names(q.slice().reverse()) + ".");
-    if (q && !d) next.push("Mark all four skits to seed flip cup.");
-    if (d && gs) next.push("<b>Flip cup:</b> semi 1 is " + nm(gs.sf1[0]) + " v " + nm(gs.sf1[1]) + ", semi 2 is " + nm(gs.sf2[0]) + " v " + nm(gs.sf2[1]) + ". " + nm(d[0]) + " starts with one cup already flipped. " + nm(d[3]) + "'s first player flips wrong-handed.");
-    if (g) next.push("<b>Trophies:</b> Valedictorians " + nm(o[0]) + ", Mathletes " + nm(q[0]) + ", Drama " + nm(d[0]) + ", Gym class heroes " + nm(g[0]) + ". <b>Detention:</b> " + nm(o[3]) + ".");
+    else next.push("<b>Skit pick order:</b> " + names(q) + ". " + "<b>On stage:</b> " + names(q.slice().reverse()) + ".");
+    if (q && !d) next.push("Mark all four skits to set the dare duels.");
+    if (d && gs) next.push("<b>Dare duels on the roof:</b> " + nm(gs.sf1[0]) + " v " + nm(gs.sf1[1]) + ", and " + nm(gs.sf2[0]) + " v " + nm(gs.sf2[1]) + ". " + nm(d[0]) + " may skip one dare. The winners play the flip cup final, the losers play for third.");
+    if (g) next.push("<b>Medals:</b> see the Awards tab. <b>Detention:</b> " + nm(o[3]) + ".");
     return '<ul class="plain stand">' + o.map(function (id, i) {
       return "<li><span>" + ord(i) + "</span><span>" + hchip(id) + ' <span class="muted small">quiz ' + (pq[id] || 0) + ", drama " + (pd[id] || 0) + ", gym " + (pg[id] || 0) + ", stars " + (st[id] || 0) + '</span></span><span class="pts">' + t[id] + "</span></li>";
     }).join("") + '</ul><h3>What this decides</h3><ul class="tight">' + next.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
@@ -1006,10 +996,10 @@ const PLAYLIST = [
   function gymHTML() {
     var gs = gymState(); if (!gs) return '<p class="muted">The bracket appears once the quiz and all four skits are marked.</p>';
     function match(key, label, pair) {
-      if (!pair) return '<div class="match"><span style="min-width:104px">' + label + '</span><span class="muted">Waiting for the semi-finals</span></div>';
+      if (!pair) return '<div class="match"><span style="min-width:104px">' + label + '</span><span class="muted">Waiting for the dare duels</span></div>';
       return '<div class="match"><span style="min-width:104px">' + label + "</span>" + pair.map(function (id) { return '<button type="button" class="pick h-' + id + (gs.w[key] === id ? " win" : "") + '" data-act="gympick" data-k="' + key + '" data-h="' + id + '">' + nm(id) + (gs.w[key] === id ? " won" : "") + "</button>"; }).join('<span class="muted">v</span>') + "</div>";
     }
-    return '<p class="muted small">Tap the winner of each match.</p>' + match("sf1", "Semi-final 1", gs.sf1) + match("sf2", "Semi-final 2", gs.sf2) + match("third", "Third place", gs.thd) + match("final", "Final", gs.fin) +
+    return '<p class="muted small">Tap the winner of each match.</p>' + match("sf1", "Dare duel 1", gs.sf1) + match("sf2", "Dare duel 2", gs.sf2) + match("third", "Flip cup, third", gs.thd) + match("final", "Flip cup final", gs.fin) +
       (gs.rank ? "<p style=\"margin-top:6px\">" + gs.rank.map(function (id, i) { return ord(i) + " " + nm(id) + " (" + PTS[i] + ")"; }).join(", ") + "</p>" : "") +
       '<p style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="gymreset">Reset the bracket</button></p>';
   }
@@ -1032,8 +1022,8 @@ const PLAYLIST = [
       '<section class="card"><h2>2. Drama class</h2><table class="t"><thead><tr><th>House</th><th>Chari Sir, of 10</th><th>Lunch Lady, of 10</th><th>Class vote</th></tr></thead><tbody>' + HOUSE_IDS.map(function (id) {
         var e = h.drama[id] || {};
         return "<tr><td>" + hchip(id) + '</td><td><input class="num" id="dc-' + id + '" aria-label="' + nm(id) + ' mark from Chari Sir" data-in="hd" data-h="' + id + '" data-f="c" inputmode="numeric" value="' + esc(has(e.c) ? e.c : "") + '"></td><td><input class="num" id="dl-' + id + '" aria-label="' + nm(id) + ' mark from the Lunch Lady" data-in="hd" data-h="' + id + '" data-f="l" inputmode="numeric" value="' + esc(has(e.l) ? e.l : "") + '"></td><td><input type="radio" name="vote" id="dv-' + id + '" aria-label="' + nm(id) + ' won the class vote" data-ch="vote" value="' + id + '"' + (h.drama.vote === id ? " checked" : "") + ' style="width:22px;height:22px"></td></tr>';
-      }).join("") + '</tbody></table><p class="small" id="sb-drama" style="margin-top:8px"></p><p class="muted small">The class vote adds 5 marks. A tie goes to the house that did worse in the quiz.</p></section>' +
-      '<section class="card"><h2>3. Flip cup</h2><div id="sb-gym"></div></section></div>' +
+      }).join("") + '</tbody></table><p class="small" id="sb-drama" style="margin-top:8px"></p><p class="muted small">The class vote, by show of hands, adds 5 marks. A tie goes to the house that did worse in the quiz.</p></section>' +
+      '<section class="card"><h2>3. Gym: dares, then flip cup</h2><div id="sb-gym"></div></section></div>' +
       '<div style="display:flex;flex-direction:column;gap:16px"><section class="card"><h2>Standings</h2><div id="sb-stand"></div></section>' +
       '<section class="card"><h2>Gold stars</h2><p class="muted small">Two marks each. One for every Picture day scene won. Also for homework done, a good tip-off, style. Take one away for getting caught.</p><div id="sb-stars"></div></section>' +
       '<section class="card"><details><summary>Start again</summary><p style="margin-top:8px"><button type="button" class="btn red sm" data-act="hostreset">Clear scores, roll call and timers on this phone</button></p></details></section></div></div>';
@@ -1071,13 +1061,16 @@ const PLAYLIST = [
   function staffAwards(el) {
     var h = H0(), q = quizRank(), d = dramaRank(), gs = gymState(), g = gs && gs.rank, o = g ? orderBy(totals([q, d, g]), g) : null;
     var auto = { quiz: q && q[0], drama: d && d[0], gym: g && g[0], overall: o && o[0], last: o && o[3] };
-    el.innerHTML = '<section class="board"><h1>Awards</h1><p>House trophies fill in from the Scoreboard. Type the individual winners as you spot them.</p></section>' +
-      '<section class="card"><table class="t"><thead><tr><th>Award</th><th>Goes to</th></tr></thead><tbody>' + AWARDS.map(function (a) {
-        var cell = a.auto ? (auto[a.auto] ? hchip(auto[a.auto]) : '<span class="muted">Decided on the Scoreboard</span>') : '<input class="field" style="font-size:18px;padding:6px 10px" id="aw-' + a.id + '" aria-label="' + a.name + ' winner" data-in="award" data-id="' + a.id + '" value="' + esc(h.awards[a.id] || "") + '" placeholder="Name">';
-        return "<tr><td>" + a.name + '<br><span class="muted small">' + a.how + "</span></td><td>" + cell + "</td></tr>";
+    function holder(house, job) { var l = GUESTS.filter(function (x) { return hostHouse(x) === house && x.job === job; }); return l.length ? l[0].n : ""; }
+    el.innerHTML = '<section class="board"><h1>Awards</h1><p>Ten medals: four go to the houses that win, six are your call. House winners fill in from the Scoreboard.</p></section>' +
+      '<section class="card"><table class="t"><thead><tr><th>Medal</th><th>Goes to</th></tr></thead><tbody>' + AWARDS.map(function (a, i) {
+        var cell;
+        if (a.auto) { var w = auto[a.auto]; cell = w ? hchip(w) + (a.job && holder(w, a.job) ? " " + esc(holder(w, a.job)) + ' <span class="muted small">' + JOBS[a.job].t + "</span>" : "") : '<span class="muted">Decided on the Scoreboard</span>'; }
+        else cell = '<input class="field" style="font-size:18px;padding:6px 10px" id="aw-' + a.id + '" aria-label="' + a.name + ' winner" data-in="award" data-id="' + a.id + '" value="' + esc(h.awards[a.id] || "") + '" placeholder="Name">';
+        return "<tr><td>" + (i < 10 ? (i + 1) + ". " : "") + a.name + '<br><span class="muted small">' + a.how + "</span></td><td>" + cell + "</td></tr>";
       }).join("") + "</tbody></table></section>" +
-      '<section class="card"><h2>Detention</h2><p>The last house stands, recites “I will not do shots in class” three times, then crosses out the “not”.</p></section>' +
-      '<section class="card"><details><summary>Every “voted most likely to” from the attendance sheet</summary><ul class="tight">' + SUPERLATIVES.map(function (s) { return "<li>" + esc(s[0]) + ": " + esc(s[1]) + "</li>"; }).join("") + "</ul></details></section>";
+      '<section class="card"><h2>Detention</h2><p>You two call out who is going to detention and for what. Then the last house stands, recites “I will not do shots in class” three times, and crosses out the “not”.</p></section>' +
+      '<section class="card"><details><summary>Every “voted most likely to” from the attendance sheet</summary><ul class="tight">' + SUPERLATIVES.map(function (x) { return "<li>" + esc(x[0]) + ": " + esc(x[1]) + "</li>"; }).join("") + "</ul></details></section>";
   }
 
   /* big screen: a display for the MacBook or a TV. It reads the scoreboard saved on this same device. */
@@ -1111,8 +1104,8 @@ const PLAYLIST = [
 
   /* yearbook wall for the TV: every school photo, names on or off */
   function staffYear(el) {
-    var h = H0(), hide = !!h.ybHide, qs = QUIZ.filter(function (p) { return p.id === "yearbook"; })[0].qs;
-    el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of Back to School</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
+    var h = H0(), hide = !!h.ybHide, qs = FACES.map(function (f) { return { img: f[1], o: [f[0]], a: 0 }; });
+    el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of 2026</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
       qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") + "</div></section>" +
       '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Hide the names before the quiz starts, or the Yearbook round is a giveaway.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>";
   }
@@ -1148,7 +1141,7 @@ const PLAYLIST = [
     signout: function () {
       openDlg('<h2>Sign out?</h2><p>This phone forgets who you are. A quiz paper started on this phone stays on it.</p><div class="row"><button type="button" class="btn red" data-act="signout2">Sign out</button><button type="button" class="btn ghost" data-act="close">Stay</button></div>');
     },
-    signout2: function () { S.me = null; S.myName = ""; S.house = null; S.mission = false; S.shots = {}; save(); closeDlg(); go("today"); },
+    signout2: function () { S.me = null; S.myName = ""; S.house = null; S.mission = false; S.shots = {}; S.roll = null; save(); closeDlg(); go("today"); },
     "switch": function (el) { var h = el.getAttribute("data-house"), g = guestById(S.me); S.house = g && g.house === h ? null : h; save(); render(); },
     unlock: function (el) {
       var k = el.getAttribute("data-code"), inp = $("#code"), v = (inp ? inp.value : "").trim().toUpperCase();
@@ -1182,6 +1175,7 @@ const PLAYLIST = [
         '<div class="row"><button type="button" class="btn red" data-act="handin2">Hand it in</button><button type="button" class="btn ghost" data-act="close">Keep working</button></div>');
     },
     handin2: function () { S.quiz.done = Date.now(); save(); closeDlg(); render(); },
+    roll: function () { var m = me(), l = rosterOf(m.house); S.roll = l[Math.floor(Math.random() * l.length)].n; save(); render(true); },
     brief: function (el) { var id = el.getAttribute("data-id"); S.drama.brief = S.drama.brief === id ? null : id; save(); render(true); },
     rehstart: function () { S.drama.t0 = Date.now(); save(); render(true); },
     rehreset: function () { S.drama.t0 = null; save(); render(true); },
