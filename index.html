@@ -246,7 +246,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 <script async src="yb.js" onload="window.dispatchEvent(new Event('yb'))"></script>
 <script>
 /* ---------- Party data: edit here, then rebuild ---------- */
-const PARTY = { date: "2026-12-13", quizMinutes: 25, ping: "https://ntfy.sh/bts2026-4c428fb52f362593", lostStart: "16:15", lostEnd: "17:40", rehearseMinutes: 10,
+const PARTY = { date: "2026-12-13", quizMinutes: 25, ping: "https://ntfy.sh/bts2026-4c428fb52f362593", lostStart: "16:15", lostEnd: "17:10", rehearseMinutes: 10,
   where: "7th Floor Lounge, 201 Montgomery St, Jersey City",
   map: "https://www.google.com/maps/search/?api=1&query=201+Montgomery+St,+Jersey+City,+NJ+07302" };
 
@@ -328,13 +328,13 @@ const REMARKS = [
 
 /* ---------- Run of show ---------- */
 const BLOCKS = [
-  { id: "homeroom", start: "16:30", end: "17:40", name: "Homeroom", where: "Whole lounge",
-    guest: "Sign in here, find your house base, get lunch from the Lunch Lady, then play Lost and Found: match every school photo to its owner before the 5:40 bell. Picture day opens with your house too.",
+  { id: "homeroom", start: "16:30", end: "17:10", name: "Homeroom", where: "Whole lounge",
+    guest: "Sign in here, find your house base, get lunch from the Lunch Lady, then play Lost and Found: match every school photo to its owner before the 5:10 bell. Picture day opens with your house too.",
     lead: "Lunch Lady at the island, Chari Sir at the door",
     setup: [
       "Text this page's link to the group and put it on a sign at the door",
       "Colored sign at each base: red on Sofa 1, blue on Sofa 2, green in the nook, yellow on the pool table",
-      "Yearbook wall is up on the TV with the names hidden. The names come off every phone and the TV by themselves at 4:15 and return at 5:40",
+      "Yearbook wall is up on the TV with the names hidden. The names come off every phone and the TV by themselves at 4:15 and return at 5:10",
       "Keep the name tags in a drawer until Assembly. Lost and Found only works while nobody is labelled",
       "Punch, eggnog and shots at the kitchen island. No drinks on the pool-table felt",
       "Tripod is up and pointed at the stage in front of the sofas",
@@ -348,12 +348,12 @@ const BLOCKS = [
     makes: ["Four houses", "A job and secret homework for everyone", "Everyone has talked to everyone: Lost and Found sheets filled in", "Picture day photos in the group chat"],
     feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The best Lost and Found sheet wins a gold star at Assembly, and the career answers people collect are material for the Career Day skit. Picture day photos come back at report cards." },
 
-  { id: "assembly", start: "17:40", end: "17:50", name: "Assembly", where: "In front of the sofas",
+  { id: "assembly", start: "17:10", end: "17:20", name: "Assembly", where: "In front of the sofas",
     guest: "Chari Sir takes roll call. Sit with your house and answer “present, sir”.",
     lead: "Chari Sir",
     setup: [
       "Class photo first: two minutes on the rooftop (dry tonight, about 50°F, dark by 5) or in front of the windows",
-      "Lost and Found: the phones mark the sheets at 5:40. Ask for the top score, check the screen, and add one gold star for that house on the Scoreboard",
+      "Lost and Found: the phones mark the sheets at 5:10. Ask for the top score, check the screen, and add one gold star for that house on the Scoreboard",
       "Hand out the name tags now",
       "Open Roll call here and mark who is present",
       "Even up the houses. Anyone you move taps Switch house on their own phone",
@@ -368,7 +368,7 @@ const BLOCKS = [
     makes: ["Even houses", "Captains confirmed"],
     feeds: "Captains hold the only answer sheet their house can hand in." },
 
-  { id: "quiz", start: "17:50", end: "18:25", name: "Pop quiz", where: "House bases", code: "APPLE",
+  { id: "quiz", start: "17:20", end: "17:55", name: "Pop quiz", where: "House bases", code: "APPLE",
     guest: "One paper per house on the Captain's phone. 25 minutes, 30 marks. Cheating is allowed. Getting caught is not.",
     lead: "Chari Sir invigilates, Lunch Lady takes bribes",
     setup: [
@@ -388,7 +388,7 @@ const BLOCKS = [
     makes: ["A quiz ranking, first to fourth", "Each house's list of wrong answers"],
     feeds: "Quiz rank is the order houses pick their skit. Every paper shows three answers the house got wrong, and those must be said out loud in its skit." },
 
-  { id: "lunch", start: "18:25", end: "18:40", name: "Lunch and rehearsal", where: "Kitchen island, then house bases", code: "RULER",
+  { id: "lunch", start: "17:55", end: "18:15", name: "Lunch and rehearsal", where: "Kitchen island, then house bases", code: "RULER",
     guest: "Eat. Your house picks a skit brief in quiz order, then you get 10 minutes to rehearse.",
     lead: "Lunch Lady",
     setup: [
@@ -406,7 +406,7 @@ const BLOCKS = [
     makes: ["One brief per house", "A rehearsed skit, more or less"],
     feeds: "Houses perform in reverse quiz order, so the winners close the show. Every skit must freeze once in a Picture day pose." },
 
-  { id: "drama", start: "18:40", end: "19:10", name: "Drama class", where: "Stage in front of the sofas",
+  { id: "drama", start: "18:15", end: "18:45", name: "Drama class", where: "Stage in front of the sofas",
     guest: "Four skits, three minutes each, on camera. Then the class votes by show of hands.",
     lead: "Chari Sir introduces, both of you judge",
     setup: [
@@ -422,7 +422,7 @@ const BLOCKS = [
     makes: ["A skit ranking", "Four videos"],
     feeds: "The standings after two exams set the dare duels: first plays fourth, second plays third. The best skit may skip one dare. The duel winners meet in the flip cup final." },
 
-  { id: "gym", start: "19:10", end: "19:35", name: "Gym period", where: "The roof, then the kitchen island",
+  { id: "gym", start: "18:45", end: "19:15", name: "Gym period", where: "The roof, then the kitchen island",
     guest: "Dare duels on the roof, then flip cup at the island for the final. Bring a jacket. Any drink counts, water included.",
     lead: "Lunch Lady referees, Chari Sir commentates",
     setup: [
@@ -439,7 +439,7 @@ const BLOCKS = [
     makes: ["A gym ranking", "Final totals"],
     feeds: "Three exams plus gold stars decide the medals. Last place gets detention." },
 
-  { id: "reports", start: "19:35", end: "19:55", name: "Report cards", where: "In front of the sofas",
+  { id: "reports", start: "19:15", end: "19:40", name: "Report cards", where: "In front of the sofas",
     guest: "Picture day on the big screen, then medals and detention. Check your own report card on the Today tab.",
     lead: "Both of you",
     setup: [
@@ -456,7 +456,7 @@ const BLOCKS = [
     makes: ["Ten medals handed out", "One house in detention"],
     feeds: "" },
 
-  { id: "free", start: "19:55", end: "20:00", name: "Free period", where: "Everywhere",
+  { id: "free", start: "19:40", end: "20:00", name: "Free period", where: "Everywhere",
     guest: "Photo booth, dancing and last call at the cafeteria. School is out at 8.",
     lead: "Nobody. You are done",
     setup: ["Group photo with the medals", "Stop the tripod recording and check the files saved"],
@@ -556,7 +556,7 @@ const DARES = [
 ];
 
 /* ---------- Picture day: houses recreate famous school scenes, send them in, and the class votes at report cards ---------- */
-const PHOTOS = { due: "18:40", to: "the class group chat", scenes: [
+const PHOTOS = { due: "18:15", to: "the class group chat", scenes: [
   { id: "then", name: "Then and now", what: "At the “first day of school” backdrop",
     how: "Each of you copies the exact pose and face of your own school photo. Hold your phone up with the old photo showing, so both versions are in the shot. One group photo counts." },
   { id: "bc",   name: "The Breakfast Club",    what: "The poster",
@@ -1208,9 +1208,9 @@ const PLAYLIST = [
     el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of 2026</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
       qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") +
       GUESTS.filter(function (g) { return !g.guest && !faceOf(g.n); }).sort(byName).map(function (g, i) { return "<figure>" + doodle(i) + "<figcaption>" + esc(g.n) + "</figcaption></figure>"; }).join("") + "</div></section>" +
-      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Only the staff see this tab. The names stay hidden until Lost and Found is marked at 5:40, then show by themselves. The button overrides that.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>" +
+      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Only the staff see this tab. The names stay hidden until Lost and Found is marked at 5:10, then show by themselves. The button overrides that.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>" +
       '<section class="card"><h2>Preview Lost and Found</h2><p class="muted small">See the guest pages as they will look at each stage. This changes this device only. Set it back to By the clock before the party.</p><div class="row" style="margin-top:8px">' +
-      [["", "By the clock"], ["pre", "Before 4:15"], ["live", "During the game"], ["post", "After 5:40"]].map(function (x) { return '<button type="button" class="btn sm' + ((h.lostForce || "") === x[0] ? "" : " ghost") + '" data-act="lostforce" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '</div><p style="margin-top:10px"><a class="btn sm ghost" href="#lost">Open the Faces tab</a></p></section>';
+      [["", "By the clock"], ["pre", "Before 4:15"], ["live", "During the game"], ["post", "After 5:10"]].map(function (x) { return '<button type="button" class="btn sm' + ((h.lostForce || "") === x[0] ? "" : " ghost") + '" data-act="lostforce" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '</div><p style="margin-top:10px"><a class="btn sm ghost" href="#lost">Open the Faces tab</a></p></section>';
   }
 
   /* ---------- sign-in log: each phone posts one line, the Staff room reads the list ---------- */
