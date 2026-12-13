@@ -56,6 +56,7 @@ button,input,select{font:inherit;color:inherit}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% 32px var(--paper)}
 .wrap{max-width:600px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:16px}
 .wrap.wide{max-width:980px}
+.wrap.full{max-width:none}
 .card{background:var(--card);border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px}
 .card h2{font-size:26px;margin-bottom:6px}
 .card h3{font-size:21px;margin:10px 0 4px}
@@ -165,6 +166,24 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 .match:first-of-type{border-top:0}
 .pick{padding:6px 12px;border:2px solid var(--ink);border-radius:8px;cursor:pointer;opacity:.8}
 .pick.win{opacity:1;box-shadow:3px 3px 0 var(--ink);outline:4px solid var(--sun);outline-offset:1px}
+/* big-screen board */
+.bdw{min-height:calc(100vh - 96px);display:flex;align-items:center;padding:clamp(14px,2.6vw,40px)}
+.bd{display:grid;gap:clamp(16px,3vw,48px);width:100%;align-items:center}
+@media (min-width:860px){.bd{grid-template-columns:1.5fr 1fr}}
+.board .bd-k{font-size:clamp(20px,min(2.4vw,4vh),40px);margin:0}
+.board .bd-t{font-size:clamp(44px,min(6.5vw,11vh),120px)}
+.board .bd-clock{font-family:var(--f-display);font-size:clamp(72px,min(13vw,22vh),240px);line-height:1;color:var(--sun);margin:0;min-height:.3em}
+.board .bd-clock.over{color:#ff8a8a}
+.board .bd-sub{font-size:clamp(20px,min(2.3vw,4vh),38px)}
+.board .bd-word{font-size:clamp(22px,min(2.6vw,4.4vh),44px)}
+.bd-word span{display:block;font-family:var(--f-display);font-size:clamp(56px,min(9vw,14vh),160px);line-height:1;color:var(--sun);letter-spacing:.04em}
+.board .bd-next{font-size:clamp(18px,min(2vw,3.4vh),32px);opacity:.8;margin-top:10px}
+.bd-stand h2{font-size:clamp(26px,3.2vw,52px);margin-bottom:8px}
+.bd-stand li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(6px,1vw,14px) 0;border-top:2px dashed rgba(247,245,234,.35);font-size:clamp(26px,3.6vw,60px)}
+.bd-stand li b{font-family:var(--f-display);font-weight:400}
+.bd-stand .chip{font-size:clamp(18px,2.2vw,36px);padding:2px 16px}
+.scene label{display:flex;gap:8px;align-items:center;margin-top:6px}
+.scene input{width:22px;height:22px}
 .rc li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:4px 0}
 .rc input[type=checkbox]{width:22px;height:22px}
 .rc select{padding:4px 6px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:16px}
@@ -180,7 +199,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <style>
 #tabs{flex:none;display:flex;background:var(--board);border-top:6px solid var(--wood)}
-#tabs a{flex:1;text-align:center;padding:10px 2px 12px;color:var(--chalk);text-decoration:none;font-size:17px;border-top:4px solid transparent;margin-top:-1px}
+#tabs a{flex:1;text-align:center;padding:10px 0 12px;color:var(--chalk);text-decoration:none;font-size:16px;border-top:4px solid transparent;margin-top:-1px;min-width:0}
 #tabs a.on{color:var(--sun);border-top-color:var(--sun)}
 .dlg{position:fixed;inset:0;z-index:20;background:rgba(29,41,57,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg .card{width:100%;max-width:440px;max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:12px}
@@ -197,6 +216,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 <nav id="tabs" aria-label="Sections" hidden>
   <a href="#today" data-tab="today">Today</a>
   <a href="#house" data-tab="house">House</a>
+  <a href="#photos" data-tab="photos">Photos</a>
   <a href="#quiz" data-tab="quiz">Quiz</a>
   <a href="#drama" data-tab="drama">Drama</a>
   <a href="#gym" data-tab="gym">Gym</a>
@@ -291,7 +311,7 @@ const REMARKS = [
 /* ---------- Run of show ---------- */
 const BLOCKS = [
   { id: "homeroom", start: "16:30", end: "17:10", name: "Homeroom", where: "Whole lounge",
-    guest: "Sign in here, find your house base, get lunch from the Lunch Lady and study the yearbook wall. It is on the test.",
+    guest: "Sign in here, find your house base, get lunch from the Lunch Lady and study the yearbook wall. It is on the test. Then start Picture day with your house.",
     lead: "Lunch Lady at the island, Chari Sir at the door",
     setup: [
       "Text this page's link to the group and put it on a sign at the door",
@@ -299,14 +319,15 @@ const BLOCKS = [
       "Yearbook wall is up, with names, so people can study it",
       "Punch, eggnog and shots at the kitchen island. No drinks on the pool-table felt",
       "Tripod is up and pointed at the stage in front of the sofas",
-      "Playlist is on"
+      "Playlist is on",
+      "Tell each house as it forms: Picture day is open, five photos, due by the end of lunch"
     ],
     say: [
       "Lunch Lady, to each arrival: “Sign the attendance sheet on your phone, find your house, then come and see me for lunch.”",
-      "Chari Sir, to anyone standing still: “Why are you loitering? Go to your house.”"
+      "Chari Sir, to anyone standing still: “Why are you loitering? It is picture day. Go to your house.”"
     ],
-    makes: ["Four houses", "A job and secret homework for everyone", "Faces studied on the yearbook wall"],
-    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 12 of the 46 quiz marks." },
+    makes: ["Four houses", "A job and secret homework for everyone", "Faces studied on the yearbook wall", "Picture day photos in the group chat"],
+    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 12 of the 46 quiz marks. Picture day photos come back at report cards." },
 
   { id: "assembly", start: "17:10", end: "17:20", name: "Assembly", where: "In front of the sofas",
     guest: "Chari Sir takes roll call. Sit with your house and answer “present, sir”.",
@@ -354,6 +375,7 @@ const BLOCKS = [
       "Call houses up in the pick order shown on the Scoreboard. Each takes one brief",
       "The quiz winners hand one curveball to each rival house",
       "Start the 10-minute rehearsal clock",
+      "Last call for Picture day photos",
       "Check the tripod battery and frame the stage"
     ],
     say: [
@@ -361,7 +383,7 @@ const BLOCKS = [
       "“Three minutes, at least three actors, everyone else is crew. It is being filmed, so nothing you would not pin on the yearbook wall.”"
     ],
     makes: ["One brief per house", "One curveball per rival", "A rehearsed skit, more or less"],
-    feeds: "Houses perform in reverse quiz order, so the winners close the show." },
+    feeds: "Houses perform in reverse quiz order, so the winners close the show. Every skit must freeze once in a Picture day pose." },
 
   { id: "drama", start: "18:15", end: "18:45", name: "Drama class", where: "Stage in front of the sofas",
     guest: "Four skits, three minutes each, on camera. Then the class votes by cheering.",
@@ -396,12 +418,13 @@ const BLOCKS = [
     feeds: "Three exams plus gold stars decide the trophies. Last place gets detention." },
 
   { id: "reports", start: "19:15", end: "19:40", name: "Report cards", where: "In front of the sofas",
-    guest: "Awards, trophies and detention. Check your own report card on the Today tab.",
+    guest: "Picture day on the big screen, then awards, trophies and detention. Check your own report card on the Today tab.",
     lead: "Both of you",
     setup: [
       "Trophies lined up on the table",
+      "Picture day first: put the photos on the big screen one scene at a time. Loudest cheer wins the scene. Give that house a gold star on the Scoreboard",
       "Open Awards here. House winners are filled in for you, add the individual names",
-      "Order: individual awards, the three exam trophies, the overall winners, then detention",
+      "Order: Picture day vote, individual awards, the three exam trophies, the overall winners, then detention",
       "Detention for the last house: recite “I will not do shots in class” three times, then cross out the “not”"
     ],
     say: [
@@ -517,6 +540,20 @@ const CURVEBALLS = [
   "One line must be delivered as a movie-trailer voiceover."
 ];
 
+/* ---------- Picture day: houses recreate famous school scenes, send them in, and the class votes at report cards ---------- */
+const PHOTOS = { due: "18:15", to: "the class group chat", scenes: [
+  { id: "bc",   name: "The Breakfast Club",    what: "The poster",
+    how: "Five detention kids bunched up close and staring down the camera. Nobody smiles." },
+  { id: "kkhh", name: "Kuch Kuch Hota Hai",    what: "The poster",
+    how: "One Rahul in the middle, with Anjali and Tina leaning in from either side." },
+  { id: "hsm",  name: "High School Musical",   what: "The jump",
+    how: "The whole cast in mid-air with their arms up. Keep shooting until every foot is off the floor." },
+  { id: "prom", name: "The awkward prom photo", what: "No film needed",
+    how: "One couple who did not arrive together, stiff arms, hands where a parent can see them. A chaperone lurks in the background." },
+  { id: "free", name: "Free choice",           what: "Any scene from any school film or show",
+    how: "Do not say which one. If the class can name it from the photo alone, you are halfway to the star." }
+]};
+
 /* ---------- Awards ---------- */
 const AWARDS = [
   { id: "overall", name: "Valedictorians", how: "Most marks overall", auto: "overall" },
@@ -525,6 +562,7 @@ const AWARDS = [
   { id: "gym",     name: "Gym class heroes", how: "Won flip cup", auto: "gym" },
   { id: "dressed", name: "Best dressed",   how: "Your call" },
   { id: "actor",   name: "Best actor",     how: "Your call, from the skits" },
+  { id: "picture", name: "Best picture",   how: "Your call, from Picture day" },
   { id: "clown",   name: "Class clown",    how: "Your call" },
   { id: "pet",     name: "Teacher's pet",  how: "Lunch Lady's call" },
   { id: "detention", name: "Detention",    how: "Fewest marks overall", auto: "last" }
@@ -552,7 +590,7 @@ const PLAYLIST = [
   function load() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    S = Object.assign({ me: null, myName: "", house: null, unlock: {}, quiz: null, drama: {}, mission: false, staff: false, stab: "run", host: {} }, raw || {});
+    S = Object.assign({ me: null, myName: "", house: null, unlock: {}, quiz: null, drama: {}, mission: false, shots: {}, staff: false, stab: "run", host: {} }, raw || {});
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -600,7 +638,7 @@ const PLAYLIST = [
   function closeDlg() { dlg.hidden = true; dlg.innerHTML = ""; }
 
   /* ---------- routing ---------- */
-  var VIEWS = ["today", "house", "quiz", "drama", "gym", "staff"], cur = "today", lastView = null, timers = [];
+  var VIEWS = ["today", "house", "photos", "quiz", "drama", "gym", "staff"], cur = "today", lastView = null, timers = [];
   function fromHash() { var h = ""; try { h = (location.hash || "").replace("#", ""); } catch (e) {} return VIEWS.indexOf(h) >= 0 ? h : null; }
   function setHash(v) { try { if ((location.hash || "") !== "#" + v) location.hash = v; } catch (e) {} }
   function go(v) { cur = v; setHash(v); render(); }
@@ -617,7 +655,7 @@ const PLAYLIST = [
     else if (!m) { tabs.hidden = true; renderSignIn(); }
     else {
       tabs.hidden = false;
-      ({ today: renderToday, house: renderHouse, quiz: renderQuiz, drama: renderDrama, gym: renderGym })[cur](m);
+      ({ today: renderToday, house: renderHouse, photos: renderPhotos, quiz: renderQuiz, drama: renderDrama, gym: renderGym })[cur](m);
     }
     $$("#tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === cur); });
     page.scrollTop = (keepScroll && lastView === cur) ? top : 0;
@@ -634,7 +672,7 @@ const PLAYLIST = [
       '<div class="chalkbox"><span class="yel">Sunday, December 13.</span> First bell at 4:30 PM. School is out at 8.<br><a href="' + PARTY.map + '" style="color:var(--chalk)">' + PARTY.where + "</a></div></section>" +
       '<section class="card"><h2>Students</h2><div class="names">' + named.map(nameBtn).join("") + "</div>" +
       "<h3>Came with a classmate?</h3><div class=\"names\">" + plus.map(nameBtn).join("") + "</div>" +
-      '<h3>Not on the list?</h3><button type="button" class="btn ghost" data-act="pick" data-id="new">I am a new student</button></section></div>';
+      '<h3>Not on the list?</h3><button type="button" class="btn ghost" data-act="pick" data-id="new">I am a new student</button><p class="muted small" style="margin-top:10px">Teachers: tap Staff, top right.</p></section></div>';
   }
   function reveal() {
     var m = me(), H = HOUSES[m.house];
@@ -711,6 +749,20 @@ const PLAYLIST = [
         return '<button type="button" class="btn sm h-' + h + '" data-act="switch" data-house="' + h + '">' + HOUSES[h].name + "</button>";
       }).join("") + '</div></details><p style="margin-top:10px"><button type="button" class="btn ghost sm" data-act="signout">This is not me. Sign out</button></p></section>' +
       "</div>";
+  }
+
+  /* ---------- picture day ---------- */
+  function renderPhotos(m) {
+    var shots = S.shots || {}, hn = HOUSES[m.house].name.replace(" House", "");
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="board"><h1>Picture day</h1><p>Recreate four famous school scenes with your house, plus one of your own. Copying is the whole point.</p>' +
+      '<div class="chalkbox"><span class="yel">Due by the end of lunch, ' + fmtTime(PHOTOS.due) + ".</span> Send each photo to " + PHOTOS.to + " with your house and the scene number, like “" + hn + " 2”.</div></section>" +
+      '<section class="card"><h2>How it works</h2><ol class="tight"><li>Look the scene up on your phone. Match the pose, the faces and the framing.</li><li>Use anything in the room: the school decor, the pool table, the roof.</li><li>Everyone in the house appears in at least one photo. Borrow a rival to hold the camera.</li><li>At report cards each scene goes up on the big screen and the class votes by cheering.</li><li>Every scene your house wins is a gold star, worth 2 marks.</li></ol></section>' +
+      PHOTOS.scenes.map(function (sc, i) {
+        return '<section class="card scene"><span class="qn" style="color:var(--red);font-size:16px">Scene ' + (i + 1) + '</span><h2>' + sc.name + '</h2><p class="muted">' + sc.what + "</p><p>" + sc.how + "</p>" +
+          '<label><input type="checkbox" id="shot-' + sc.id + '" data-ch="shot" data-id="' + sc.id + '"' + (shots[sc.id] ? " checked" : "") + "> Sent to the group</label></section>";
+      }).join("") +
+      '<section class="note"><h2>It follows you to Drama class</h2><p>Somewhere in your skit, the whole cast must freeze for three seconds in one of these poses.</p></section></div>';
   }
 
   /* ---------- quiz ---------- */
@@ -821,7 +873,7 @@ const PLAYLIST = [
     var lines = penaltyLines(), run = !!S.drama.t0, left = run ? rehLeft() : PARTY.rehearseMinutes * 60;
     page.innerHTML = '<div class="wrap">' +
       '<section class="board"><h1>Drama class</h1><p>Three minutes at most. At least three actors, everyone else is crew: narrator, sound effects, human props. It is being filmed, so play to the tripod.</p>' +
-      '<div class="chalkbox">Houses pick a brief in quiz order. The quiz winners hand one curveball to each rival house. Fourth place performs first.</div></section>' +
+      '<div class="chalkbox">Houses pick a brief in quiz order. The quiz winners hand one curveball to each rival house. Fourth place performs first. Somewhere in the skit, freeze for three seconds in one of your Picture day poses.</div></section>' +
       '<section class="card" style="text-align:center"><h2>Rehearsal clock</h2><p class="tclock" id="rclock">' + mmss(left) + '</p><div class="row" style="justify-content:center">' +
       (run ? '<button type="button" class="btn ghost sm" data-act="rehreset">Reset</button>' : '<button type="button" class="btn" data-act="rehstart">Start ' + PARTY.rehearseMinutes + " minutes</button>") + "</div></section>" +
       (lines && lines.length ? '<section class="note"><h2>From your quiz paper</h2><p>Your skit must include these answers you got wrong, said out loud:</p><ul class="tight">' + lines.map(function (l) { return "<li>“" + esc(l) + "”</li>"; }).join("") + "</ul></section>"
@@ -832,7 +884,7 @@ const PLAYLIST = [
           '<p style="margin-top:8px"><button type="button" class="btn sm' + (mine ? "" : " ghost") + '" data-act="brief" data-id="' + b.id + '">' + (mine ? "This is ours" : "We took this one") + "</button></p></div>";
       }).join("") + "</div></section>" +
       '<section class="card"><h2>Curveballs</h2><p class="muted">The quiz winners give one of these to each rival house.</p><ol class="tight">' + CURVEBALLS.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ol></section>" +
-      '<section class="card"><h2>How it is marked</h2><ul class="tight"><li>Chari Sir and the Lunch Lady each give a mark out of 10.</li><li>The class votes by cheering. The loudest cheer is worth 5 more. No cheering for yourself.</li><li>Leaving out a wrong answer or your curveball costs marks.</li></ul></section></div>';
+      '<section class="card"><h2>How it is marked</h2><ul class="tight"><li>Chari Sir and the Lunch Lady each give a mark out of 10.</li><li>The class votes by cheering. The loudest cheer is worth 5 more. No cheering for yourself.</li><li>Leaving out a wrong answer, your curveball or the freeze costs marks.</li></ul></section></div>';
     if (run) timers.push(setInterval(function () { var el = $("#rclock"); if (el) { var l = rehLeft(); el.textContent = l > 0 ? mmss(l) : "Places!"; } }, 1000));
   }
 
@@ -892,9 +944,11 @@ const PLAYLIST = [
         '<div class="chalkbox"><label class="lab" for="code" style="color:var(--chalk)">Staff password</label><div class="row"><input class="field" id="code" data-code="staff" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;color:var(--ink)"><button type="button" class="btn" data-act="unlock" data-code="staff">Enter</button></div><p id="codeMsg" class="yel small" style="margin-top:6px" hidden>Wrong password. Back to class.</p></div></section></div>';
       return;
     }
-    var T = [["run", "Run of show"], ["score", "Scoreboard"], ["roll", "Roll call"], ["key", "Answer key"], ["awards", "Awards"]];
-    page.innerHTML = '<div class="wrap wide"><div class="stabs">' + T.map(function (t) { return '<button type="button" class="pchip' + (S.stab === t[0] ? " on" : "") + '" data-act="stab" data-t="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="sbody" style="display:flex;flex-direction:column;gap:16px"></div></div>';
-    ({ run: staffRun, score: staffScore, roll: staffRoll, key: staffKey, awards: staffAwards })[S.stab]($("#sbody"));
+    var T = [["run", "Run of show"], ["score", "Scoreboard"], ["roll", "Roll call"], ["key", "Answer key"], ["awards", "Awards"], ["board", "Big screen"]];
+    var chips = '<div class="stabs">' + T.map(function (t) { return '<button type="button" class="pchip' + (S.stab === t[0] ? " on" : "") + '" data-act="stab" data-t="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>", body = '<div id="sbody" style="display:flex;flex-direction:column;gap:16px"></div>';
+    /* on the big screen the board comes first and the staff tabs sit underneath it */
+    page.innerHTML = S.stab === "board" ? '<div class="wrap wide full">' + body + chips + "</div>" : '<div class="wrap wide">' + chips + body + "</div>";
+    ({ run: staffRun, score: staffScore, roll: staffRoll, key: staffKey, awards: staffAwards, board: staffBoard })[S.stab]($("#sbody"));
   }
 
   /* run of show */
@@ -911,7 +965,7 @@ const PLAYLIST = [
     var h = H0(), a = activeBlock();
     el.innerHTML = '<section class="board"><h1>Run of show</h1><p id="runstat">' + runStatus() + "</p>" +
       '<div class="chalkbox small">Red: sofa 1. Blue: sofa 2. Green: the nook. Yellow: the pool table. Cafeteria and flip cup: the kitchen island. Stage and tripod: in front of the sofas. Class photo: the rooftop.</div></section>' +
-      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. The wall is 12 marks of the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first, who deals the curveballs, and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> seeds flip cup. The best skit gets a head start and the weakest flips wrong-handed.</li><li><b>All three, plus gold stars,</b> decide the trophies and who gets detention.</li></ol></section>' +
+      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. The wall is 12 marks of the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first, who deals the curveballs, and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> seeds flip cup. The best skit gets a head start and the weakest flips wrong-handed.</li><li><b>Picture day</b> runs alongside, from arrival to the end of lunch. One pose must appear in each skit, and each scene won at report cards is a gold star, so the photos can still change the final order.</li><li><b>All three, plus gold stars,</b> decide the trophies and who gets detention.</li></ol></section>' +
       '<div class="flow">' + BLOCKS.map(function (b, i) {
         var st = h.started[b.id], ck = h.checks[b.id] || {};
         return '<section class="card blk' + (i === a ? " now" : "") + '"><div class="hd"><div><span class="tm">' + fmtTime(b.start) + " to " + fmtTime(b.end) + "</span><h2>" + b.name + '</h2><p class="muted small">' + b.where + ". Lead: " + b.lead + ".</p></div>" +
@@ -976,7 +1030,7 @@ const PLAYLIST = [
       }).join("") + '</tbody></table><p class="small" id="sb-drama" style="margin-top:8px"></p><p class="muted small">The class vote adds 5 marks. A tie goes to the house that did worse in the quiz.</p></section>' +
       '<section class="card"><h2>3. Flip cup</h2><div id="sb-gym"></div></section></div>' +
       '<div style="display:flex;flex-direction:column;gap:16px"><section class="card"><h2>Standings</h2><div id="sb-stand"></div></section>' +
-      '<section class="card"><h2>Gold stars</h2><p class="muted small">Two marks each. Homework done, a good tip-off, style. Take one away for getting caught.</p><div id="sb-stars"></div></section>' +
+      '<section class="card"><h2>Gold stars</h2><p class="muted small">Two marks each. One for every Picture day scene won. Also for homework done, a good tip-off, style. Take one away for getting caught.</p><div id="sb-stars"></div></section>' +
       '<section class="card"><details><summary>Start again</summary><p style="margin-top:8px"><button type="button" class="btn red sm" data-act="hostreset">Clear scores, roll call and timers on this phone</button></p></details></section></div></div>';
     sbRefresh();
   }
@@ -1021,6 +1075,35 @@ const PLAYLIST = [
       '<section class="card"><details><summary>Every “voted most likely to” from the attendance sheet</summary><ul class="tight">' + SUPERLATIVES.map(function (s) { return "<li>" + esc(s[0]) + ": " + esc(s[1]) + "</li>"; }).join("") + "</ul></details></section>";
   }
 
+  /* big screen: a display for the MacBook or a TV. It reads the scoreboard saved on this same device. */
+  function boardTick() {
+    var h = H0(), bd = h.board || {}, a = activeBlock(), blk = a >= 0 ? BLOCKS[a] : null, c = $("#bd-clock"); if (!c) return;
+    if (bd.t0) { var l = bd.dur - (Date.now() - bd.t0) / 1000; c.textContent = l > 0 ? mmss(l) : "Time!"; c.classList.toggle("over", l <= 0); }
+    else if (blk) { var left = durMin(blk) * 60 - (Date.now() - h.started[blk.id]) / 1000; c.textContent = left > 0 ? mmss(left) : ""; c.classList.remove("over"); }
+    else c.textContent = "";
+  }
+  function staffBoard(el) {
+    var h = H0(); if (!h.board) h.board = {};
+    var bd = h.board, a = activeBlock(), blk = a >= 0 ? BLOCKS[a] : null, nx = BLOCKS[a + 1];
+    var q = quizRank(), d = dramaRank(), gs = gymState(), g = gs && gs.rank, t = totals([q, d, g]), o = orderBy(t, g || d || q);
+    var title = bd.t0 ? bd.label : blk ? blk.name : "Back to School", kicker = bd.t0 && blk && bd.label !== blk.name ? blk.name : blk ? "Now" : "Sunday, December 13";
+    var sub = blk ? blk.guest : "First bell at 4:30 PM. Sign the attendance sheet on your phone.";
+    el.innerHTML = '<section class="board bdw"><div class="bd"><div><p class="yel bd-k">' + kicker + '</p><h1 class="bd-t">' + title + '</h1><p class="bd-clock" id="bd-clock"></p>' +
+      (blk && blk.code && bd.word ? '<p class="bd-word">The word is <span>' + blk.code + "</span></p>" : '<p class="bd-sub">' + sub + "</p>") +
+      (nx ? '<p class="bd-next">Next: ' + nx.name + "</p>" : "") + "</div>" +
+      '<div class="bd-stand"><h2>House marks</h2>' + (bd.hide ? '<p class="bd-sub">The marks are being counted.</p>' : '<ul class="plain">' + o.map(function (id) { return '<li><span class="chip h-' + id + '">' + HOUSES[id].name + "</span><b>" + t[id] + "</b></li>"; }).join("") + "</ul>") + "</div></div></section>" +
+      '<section class="card"><h2>Big screen controls</h2><p class="muted small">Open this tab on the MacBook, mirror it to the TV and press Ctrl+Cmd+F for full screen. The marks come from the Scoreboard on this same device, so keep the Scoreboard here too.</p><div class="row" style="margin-top:8px">' +
+      (nx ? '<button type="button" class="btn sm" data-act="bstart">Start ' + nx.name + "</button>" : "") +
+      '<button type="button" class="btn ghost sm" data-act="btimer" data-s="' + PARTY.quizMinutes * 60 + '" data-l="Pop quiz">' + PARTY.quizMinutes + ':00 quiz clock</button>' +
+      '<button type="button" class="btn ghost sm" data-act="btimer" data-s="' + PARTY.rehearseMinutes * 60 + '" data-l="Rehearsal">' + PARTY.rehearseMinutes + ':00 rehearsal</button>' +
+      '<button type="button" class="btn ghost sm" data-act="btimer" data-s="180" data-l="Skit">3:00 skit</button>' +
+      (bd.t0 ? '<button type="button" class="btn ghost sm" data-act="bstop">Stop the clock</button>' : "") +
+      (blk && blk.code ? '<button type="button" class="btn ghost sm" data-act="bword">' + (bd.word ? "Hide the word" : "Show the word " + blk.code) + "</button>" : "") +
+      '<button type="button" class="btn ghost sm" data-act="bhide">' + (bd.hide ? "Show the marks" : "Hide the marks") + "</button></div></section>";
+    boardTick();
+    timers.push(setInterval(boardTick, 500));
+  }
+
   /* ---------- actions ---------- */
   var actions = {
     pick: function (el) {
@@ -1052,7 +1135,7 @@ const PLAYLIST = [
     signout: function () {
       openDlg('<h2>Sign out?</h2><p>This phone forgets who you are. A quiz paper started on this phone stays on it.</p><div class="row"><button type="button" class="btn red" data-act="signout2">Sign out</button><button type="button" class="btn ghost" data-act="close">Stay</button></div>');
     },
-    signout2: function () { S.me = null; S.myName = ""; S.house = null; S.mission = false; save(); closeDlg(); go("today"); },
+    signout2: function () { S.me = null; S.myName = ""; S.house = null; S.mission = false; S.shots = {}; save(); closeDlg(); go("today"); },
     "switch": function (el) { var h = el.getAttribute("data-house"), g = guestById(S.me); S.house = g && g.house === h ? null : h; save(); render(); },
     unlock: function (el) {
       var k = el.getAttribute("data-code"), inp = $("#code"), v = (inp ? inp.value : "").trim().toUpperCase();
@@ -1099,6 +1182,11 @@ const PLAYLIST = [
       openDlg('<h2>Clear the staff data?</h2><p>Scores, stars, roll call, ticks and timers on this phone are wiped. Student phones are not touched.</p><div class="row"><button type="button" class="btn red" data-act="hostreset2">Clear it</button><button type="button" class="btn ghost" data-act="close">Keep it</button></div>');
     },
     hostreset2: function () { S.host = {}; save(); closeDlg(); render(); },
+    bstart: function () { var h = H0(), nx = BLOCKS[activeBlock() + 1]; if (!nx) return; h.started[nx.id] = Date.now(); if (h.board) { h.board.word = false; h.board.t0 = null; } save(); render(true); },
+    btimer: function (el) { var b = H0().board || (S.host.board = {}); b.t0 = Date.now(); b.dur = +el.getAttribute("data-s"); b.label = el.getAttribute("data-l"); save(); render(true); },
+    bstop: function () { var b = H0().board; if (b) b.t0 = null; save(); render(true); },
+    bword: function () { var b = H0().board || (S.host.board = {}); b.word = !b.word; save(); render(true); },
+    bhide: function () { var b = H0().board || (S.host.board = {}); b.hide = !b.hide; save(); render(true); },
     fullreset: function () {
       openDlg('<h2>Reset this phone?</h2><p>It forgets the sign-in, the quiz paper, the unlock words, the staff password and every score saved on it. Other phones are not touched.</p><div class="row"><button type="button" class="btn red" data-act="fullreset2">Reset this phone</button><button type="button" class="btn ghost" data-act="close">Keep it</button></div>');
     },
@@ -1113,6 +1201,7 @@ const PLAYLIST = [
   };
   var changes = {
     mission: function (t) { S.mission = t.checked; save(); render(true); },
+    shot: function (t) { S.shots = S.shots || {}; S.shots[t.getAttribute("data-id")] = t.checked; save(); },
     check: function (t) { var h = H0(), b = t.getAttribute("data-b"); h.checks[b] = h.checks[b] || {}; h.checks[b][t.getAttribute("data-j")] = t.checked; save(); },
     vote: function (t) { H0().drama.vote = t.value; save(); sbRefresh(); },
     present: function (t) { H0().present[t.getAttribute("data-id")] = t.checked; save(); render(true); },
