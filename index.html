@@ -1215,7 +1215,7 @@ const PLAYLIST = [
 
   /* ---------- sign-in log: each phone posts one line, the Staff room reads the list ---------- */
   function pingIn() {
-    var m = me(); if (!m || !PARTY.ping || !window.fetch) return;
+    var m = me(); if (!m || S.staff || !PARTY.ping || !window.fetch) return;
     var sig = m.id + "/" + m.house + "/" + m.n; if (S.pinged === sig) return;
     try { fetch(PARTY.ping, { method: "POST", body: [m.id, m.n, m.house].join("|"), keepalive: true }).then(function (r) { if (r.ok) { S.pinged = sig; save(); } }).catch(function () {}); } catch (e) {}
   }
@@ -1224,7 +1224,7 @@ const PLAYLIST = [
     if (!PARTY.ping || !window.fetch) return;
     fetch(PARTY.ping + "/json?poll=1&since=12h").then(function (r) { return r.text(); }).then(function (t) {
       var by = {};
-      t.split("\n").forEach(function (line) { try { var o = JSON.parse(line), p = String(o.message || "").split("|"); if (o.event === "message" && p.length === 3 && HOUSES[p[2]]) by[p[0]] = { n: p[1].slice(0, 24), h: p[2], t: o.time * 1000 }; } catch (e) {} });
+      t.split("\n").forEach(function (line) { try { var o = JSON.parse(line), p = String(o.message || "").split("|"); if (o.event === "message" && o.time > 1797194290 && p.length === 3 && HOUSES[p[2]]) by[p[0]] = { n: p[1].slice(0, 24), h: p[2], t: o.time * 1000 }; } catch (e) {} });
       signed = Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return y.t - x.t; }); signedErr = false;
       if (cur === "staff" && S.stab === "roll" && dlg.hidden && !(document.activeElement && /SELECT/.test(document.activeElement.tagName))) render(true);
     }).catch(function () { signedErr = true; });
@@ -1235,7 +1235,7 @@ const PLAYLIST = [
     return '<section class="card"><h2>Signed in on their phones</h2>' + (signed == null ? '<p class="muted small">' + (signedErr ? "Could not load the list. Check the connection and tap Refresh." : "Loading…") + "</p>"
       : "<p><b>" + signed.length + "</b> signed in.</p>" + (signed.length ? '<ul class="plain rc">' + signed.map(function (s) { return "<li><span>" + esc(s.n) + " " + hchip(s.h, nm(s.h)) + '</span><span class="muted small">' + fmtClock(new Date(s.t)) + "</span></li>"; }).join("") + "</ul>" : "") +
         (missing.length ? '<p class="muted small" style="margin-top:8px">Not yet: ' + missing.join(", ") + ".</p>" : "")) +
-      '<p style="margin-top:8px"><button type="button" class="btn sm ghost" data-act="signedrefresh">Refresh</button></p><p class="muted small" style="margin-top:6px">A phone shows up here once it has signed in, or reopened the page, after 3:30 PM today. The list refreshes every 30 seconds.</p></section>';
+      '<p style="margin-top:8px"><button type="button" class="btn sm ghost" data-act="signedrefresh">Refresh</button></p><p class="muted small" style="margin-top:6px">A phone shows up here once it has signed in, or reopened the page, after 3:40 PM today. Devices unlocked for the Staff room are left out. The list refreshes every 30 seconds.</p></section>';
   }
 
   /* ---------- actions ---------- */
