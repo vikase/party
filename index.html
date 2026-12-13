@@ -679,6 +679,11 @@ const PLAYLIST = [
     var all = GUESTS.filter(function (g) { return !g.guest; }).sort(byName), k = 0;
     return '<div class="names">' + all.map(function (g) { var i = faceOf(g.n) ? 0 : k++; return '<div class="name">' + faceCard(g, i) + "</div>"; }).join("") + "</div>";
   }
+  function staffCards() {
+    return '<div class="names">' + [["Chari Sir", "Teaches everything"], ["Lunch Lady", "Takes bribes"]].map(function (x) {
+      var src = faceOf(x[0]); return '<div class="name">' + (src ? '<img class="ph" src="' + src + '" alt="">' : doodle(3)) + "<span>" + x[0] + '</span><small style="color:var(--ink2)">' + x[1] + "</small></div>";
+    }).join("") + "</div>";
+  }
   var dCount = 0;
   function nameBtn(g) { var i = faceOf(g.n) ? 0 : dCount++; return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + faceCard(g, i) + "</button>"; }
   function nameBtnOld(g) { return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + thumb(g.n, 40) + "<span>" + esc(g.n) + "</span></button>"; }
@@ -690,6 +695,7 @@ const PLAYLIST = [
       '<div class="chalkbox"><span class="yel">Sunday, December 13.</span> First bell at 4:30 PM. School is out at 8.<br><a href="' + PARTY.map + '" style="color:var(--chalk)">' + PARTY.where + "</a></div></section>" +
       '<section class="card"><h2>Students</h2><div class="names">' + named.map(nameBtn).join("") + "</div>" +
       "<h3>Came with a classmate?</h3><div class=\"names\">" + plus.map(nameBtn).join("") + "</div>" +
+      "<h3>The staff</h3>" + staffCards() +
       '<h3>Not on the list?</h3><button type="button" class="btn ghost" data-act="pick" data-id="new">I am a new student</button><p class="muted small" style="margin-top:10px">Teachers: tap Staff, top right.</p></section></div>';
   }
   function reveal() {
@@ -729,7 +735,7 @@ const PLAYLIST = [
       '<section class="card"><h2>Timetable</h2><ul class="plain tt">' + BLOCKS.map(function (b, i) {
         return '<li class="' + (i === ci ? "now" : "") + '"><span class="tm">' + fmtTime(b.start).replace(" PM", "") + "</span><span><b>" + b.name + '</b><br><span class="muted small">' + b.guest + "</span></span></li>";
       }).join("") + '</ul><p class="muted small" style="margin-top:6px">Times are the plan. Chari Sir\'s bell is final.</p></section>' +
-      '<section class="card"><h2>Class of 2026</h2><p class="muted small" style="margin-bottom:8px">Still a cartoon? Text Chari Sir a school photo.</p>' + classGrid() + "</section>" +
+      '<section class="card"><h2>Class of 2026</h2><p class="muted small" style="margin-bottom:8px">Still a cartoon? Text Chari Sir a school photo.</p>' + classGrid() + "<h3>The staff</h3>" + staffCards() + "</section>" +
       '<section class="card"><h2>The staff</h2><p><b>Chari Sir</b> teaches every subject and trusts nobody. He takes roll call, sets the quiz and hands out detention.</p>' +
       '<p style="margin-top:6px"><b>The Lunch Lady</b> runs the cafeteria at the kitchen island. She takes bribes and referees flip cup.</p>' +
       '<p class="muted small" style="margin-top:6px">School rules: attendance is mandatory, behavior is not. Cheating is allowed. Getting caught costs a gold star.</p></section>' +
