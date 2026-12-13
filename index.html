@@ -246,7 +246,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 <script async src="yb.js" onload="window.dispatchEvent(new Event('yb'))"></script>
 <script>
 /* ---------- Party data: edit here, then rebuild ---------- */
-const PARTY = { date: "2026-12-13", quizMinutes: 25, ping: "https://ntfy.sh/bts2026-4c428fb52f362593", lostStart: "16:15", lostEnd: "17:50", rehearseMinutes: 10,
+const PARTY = { date: "2026-12-13", quizMinutes: 25, ping: "https://ntfy.sh/bts2026-4c428fb52f362593", lostStart: "16:15", lostEnd: "17:35", rehearseMinutes: 10,
   where: "7th Floor Lounge, 201 Montgomery St, Jersey City",
   map: "https://www.google.com/maps/search/?api=1&query=201+Montgomery+St,+Jersey+City,+NJ+07302" };
 
@@ -329,12 +329,12 @@ const REMARKS = [
 /* ---------- Run of show ---------- */
 const BLOCKS = [
   { id: "homeroom", start: "16:30", end: "17:10", name: "Homeroom", where: "Whole lounge",
-    guest: "Sign in here, find your house base, get lunch from the Lunch Lady, then play Lost and Found: match every school photo to its owner before the 5:50 bell. Picture day opens with your house too.",
+    guest: "Sign in here, find your house base, get lunch from the Lunch Lady, then play Lost and Found: match every school photo to its owner before the 5:35 bell. Picture day opens with your house too.",
     lead: "Lunch Lady at the island, Chari Sir at the door",
     setup: [
       "Text this page's link to the group and put it on a sign at the door",
       "Colored sign at each base: red on Sofa 1, blue on Sofa 2, green in the nook, yellow on the pool table",
-      "Yearbook wall is up on the TV with the names hidden. The names come off every phone and the TV by themselves at 4:15 and return at 5:50",
+      "Yearbook wall is up on the TV with the names hidden. The names come off every phone and the TV by themselves at 4:15 and return at 5:35",
       "Keep the name tags in a drawer until Assembly. Lost and Found only works while nobody is labelled",
       "Punch, eggnog and shots at the kitchen island. No drinks on the pool-table felt",
       "Tripod is up and pointed at the stage in front of the sofas",
@@ -353,7 +353,7 @@ const BLOCKS = [
     lead: "Chari Sir",
     setup: [
       "Class photo first: two minutes on the rooftop (dry tonight, about 50°F, dark by 5) or in front of the windows",
-      "Lost and Found: the phones mark the sheets at 5:50. Ask for the top score, check the screen, and add one gold star for that house on the Scoreboard",
+      "Lost and Found: the phones mark the sheets at 5:35. Ask for the top score, check the screen, and add one gold star for that house on the Scoreboard",
       "Hand out the name tags now",
       "Open Roll call here and mark who is present",
       "Even up the houses. Anyone you move taps Switch house on their own phone",
@@ -1208,9 +1208,9 @@ const PLAYLIST = [
     el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of 2026</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
       qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") +
       GUESTS.filter(function (g) { return !g.guest && !faceOf(g.n); }).sort(byName).map(function (g, i) { return "<figure>" + doodle(i) + "<figcaption>" + esc(g.n) + "</figcaption></figure>"; }).join("") + "</div></section>" +
-      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Only the staff see this tab. The names stay hidden until Lost and Found is marked at 5:50, then show by themselves. The button overrides that.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>" +
+      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Only the staff see this tab. The names stay hidden until Lost and Found is marked at 5:35, then show by themselves. The button overrides that.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>" +
       '<section class="card"><h2>Preview Lost and Found</h2><p class="muted small">See the guest pages as they will look at each stage. This changes this device only. Set it back to By the clock before the party.</p><div class="row" style="margin-top:8px">' +
-      [["", "By the clock"], ["pre", "Before 4:15"], ["live", "During the game"], ["post", "After 5:50"]].map(function (x) { return '<button type="button" class="btn sm' + ((h.lostForce || "") === x[0] ? "" : " ghost") + '" data-act="lostforce" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '</div><p style="margin-top:10px"><a class="btn sm ghost" href="#lost">Open the Faces tab</a></p></section>';
+      [["", "By the clock"], ["pre", "Before 4:15"], ["live", "During the game"], ["post", "After 5:35"]].map(function (x) { return '<button type="button" class="btn sm' + ((h.lostForce || "") === x[0] ? "" : " ghost") + '" data-act="lostforce" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '</div><p style="margin-top:10px"><a class="btn sm ghost" href="#lost">Open the Faces tab</a></p></section>';
   }
 
   /* ---------- sign-in log: each phone posts one line, the Staff room reads the list ---------- */
