@@ -182,10 +182,10 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 .bd-stand li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(6px,1vw,14px) 0;border-top:2px dashed rgba(247,245,234,.35);font-size:clamp(26px,3.6vw,60px)}
 .bd-stand li b{font-family:var(--f-display);font-weight:400}
 .bd-stand .chip{font-size:clamp(18px,2.2vw,36px);padding:2px 16px}
-.ybg{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.4vw,24px);width:100%}
+.ybg{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.4vw,24px);width:100%}
 @media (max-width:700px){.ybg{grid-template-columns:repeat(3,1fr)}}
 .ybg figure{margin:0;text-align:center}
-.ybg img{display:block;width:100%;height:min(27vh,20vw);min-height:90px;object-fit:cover;object-position:50% 25%;border:3px solid var(--chalk);border-radius:6px}
+.ybg img{display:block;width:100%;height:min(27vh,17vw);min-height:90px;object-fit:cover;object-position:50% 25%;border:3px solid var(--chalk);border-radius:6px}
 .ybg figcaption{font-family:var(--f-display);font-size:clamp(18px,min(2.4vw,4vh),40px);margin-top:4px}
 .scene label{display:flex;gap:8px;align-items:center;margin-top:6px}
 .scene input{width:22px;height:22px}
@@ -257,32 +257,28 @@ const JOBS = {
 const GUESTS = [
   { id: "anjuli",   n: "Anjuli",   house: "red", job: "captain",  hh: 9 },
   { id: "yashas",   n: "Yashas",   house: "red", job: "director", hh: 2 },
-  { id: "pavan",    n: "Pavan",    house: "red", job: "anchor",   hh: 1 },
+  { id: "pavan",    n: "Pavan",    house: "red", job: "anchor",   hh: 14 },
   { id: "mussarat", n: "Mussarat", house: "red", job: "monitor",  hh: 8 },
   { id: "anuja",    n: "Anuja",    house: "red", job: "clown",    hh: 7 },
-  { id: "arun-guest",  n: "Arun's guest",     house: "red", job: "pet",   hh: 6,  guest: true },
-  { id: "laxmi-guest", n: "Laxmi T.'s guest", house: "red", job: "cheer", hh: 14, guest: true },
+  { id: "priya",    n: "Priya",    house: "red", job: "pet",      hh: 6 },
 
   { id: "sagar",    n: "Sagar",    house: "blue", job: "captain",  hh: 7 },
-  { id: "pooja",    n: "Pooja",    house: "blue", job: "director", hh: 3 },
+  { id: "pooja",    n: "Pooja",    house: "blue", job: "director", hh: 2 },
   { id: "srikant",  n: "Srikant",  house: "blue", job: "anchor",   hh: 13 },
   { id: "jaimin",   n: "Jaimin",   house: "blue", job: "monitor",  hh: 11 },
-  { id: "yashas-guest",     n: "Yashas's guest",     house: "blue", job: "clown", hh: 2, guest: true },
   { id: "mussarat-guest-2", n: "Mussarat's guest 2", house: "blue", job: "pet",   hh: 8, guest: true },
 
   { id: "neha",     n: "Neha",     house: "green", job: "captain",  hh: 12 },
   { id: "aseem",    n: "Aseem",    house: "green", job: "director", hh: 9 },
   { id: "varun",    n: "Varun",    house: "green", job: "anchor",   hh: 4 },
   { id: "swati",    n: "Swati",    house: "green", job: "monitor",  hh: 5 },
-  { id: "pooja-guest",      n: "Pooja's guest",      house: "green", job: "clown", hh: 3, guest: true },
   { id: "mussarat-guest-1", n: "Mussarat's guest 1", house: "green", job: "pet",   hh: 8, guest: true },
 
   { id: "kavitha",  n: "Kavitha",  house: "yellow", job: "captain",  hh: 10 },
   { id: "kevin",    n: "Kevin",    house: "yellow", job: "director", hh: 12 },
   { id: "arun",     n: "Arun",     house: "yellow", job: "anchor",   hh: 6 },
   { id: "laxmi",    n: "Laxmi T.", house: "yellow", job: "monitor",  hh: 14 },
-  { id: "swati-guest", n: "Swati's guest", house: "yellow", job: "clown", hh: 5, guest: true },
-  { id: "pavan-guest", n: "Pavan's guest", house: "yellow", job: "pet",   hh: 1, guest: true }
+  { id: "shreyas",  n: "Shreyas",  house: "yellow", job: "pet",      hh: 5 }
 ];
 
 const MISSIONS = [
@@ -332,7 +328,7 @@ const BLOCKS = [
       "Chari Sir, to anyone standing still: “Why are you loitering? It is picture day. Go to your house.”"
     ],
     makes: ["Four houses", "A job and secret homework for everyone", "Faces studied on the yearbook wall", "Picture day photos in the group chat"],
-    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 12 of the 46 quiz marks. Picture day photos come back at report cards." },
+    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 13 of the 47 quiz marks. Picture day photos come back at report cards." },
 
   { id: "assembly", start: "17:10", end: "17:20", name: "Assembly", where: "In front of the sofas",
     guest: "Chari Sir takes roll call. Sit with your house and answer “present, sir”.",
@@ -353,7 +349,7 @@ const BLOCKS = [
     feeds: "Captains hold the only answer sheet their house can hand in." },
 
   { id: "quiz", start: "17:20", end: "17:55", name: "Pop quiz", where: "House bases", code: "APPLE",
-    guest: "One paper per house on the Captain's phone. 25 minutes, 46 marks. Cheating is allowed. Getting caught is not.",
+    guest: "One paper per house on the Captain's phone. 25 minutes, 47 marks. Cheating is allowed. Getting caught is not.",
     lead: "Chari Sir invigilates, Lunch Lady takes bribes",
     setup: [
       "Houses are at their bases and each Captain has the Quiz tab open",
@@ -363,7 +359,7 @@ const BLOCKS = [
       "Read the results from fourth place up to first"
     ],
     say: [
-      "“One paper per house, on the Captain's phone. Twenty-five minutes, forty-six marks.”",
+      "“One paper per house, on the Captain's phone. Twenty-five minutes, forty-seven marks.”",
       "“You may cheat. You may not get caught.”",
       "“Each house has three bribes. Send your Teacher's Pet to the Lunch Lady with a shot or a dare, and she will cross out two wrong answers.”",
       "“The word is APPLE. Begin.”"
@@ -500,7 +496,8 @@ const QUIZ = [
     { id: "y9",  type: "mc", t: "Who is this?", img: "photos/k09.jpg", o: ["Kevin", "Jaimin", "Aseem", "Arun"], a: 0 },
     { id: "y10", type: "mc", t: "Who is this?", img: "photos/k10.jpg", o: ["Arun", "Sagar", "Pavan", "Srikant"], a: 3 },
     { id: "y11", type: "mc", t: "Who is this?", img: "photos/k11.jpg", o: ["Swati", "Anuja", "Laxmi T.", "Kavitha"], a: 2 },
-    { id: "y12", type: "mc", t: "Free mark. One student handed in a photo from this decade. Who?", img: "photos/k12.jpg", o: ["Varun", "Varun's father", "A substitute teacher", "Chari Sir"], a: 0 }
+    { id: "y12", type: "mc", t: "Free mark. One student handed in a photo from this decade. Who?", img: "photos/k12.jpg", o: ["Varun", "Varun's father", "A substitute teacher", "Chari Sir"], a: 0 },
+    { id: "y13", type: "mc", t: "Who is this?", img: "photos/k13.jpg", o: ["Arun", "Pavan", "Jaimin", "Shreyas"], a: 1 }
   ]},
   { id: "superlatives", name: "Superlatives", sub: "From the attendance sheet: “In school I was voted most likely to…”", qs: [
     { id: "v1", type: "mc", t: "Who was voted most likely to be a hair model?", o: ["Kavitha", "Anjuli", "Neha", "Pooja"], a: 0 },
@@ -970,7 +967,7 @@ const PLAYLIST = [
     var h = H0(), a = activeBlock();
     el.innerHTML = '<section class="board"><h1>Run of show</h1><p id="runstat">' + runStatus() + "</p>" +
       '<div class="chalkbox small">Red: sofa 1. Blue: sofa 2. Green: the nook. Yellow: the pool table. Cafeteria and flip cup: the kitchen island. Stage and tripod: in front of the sofas. Class photo: the rooftop.</div></section>' +
-      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. The wall is 12 marks of the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first, who deals the curveballs, and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> seeds flip cup. The best skit gets a head start and the weakest flips wrong-handed.</li><li><b>Picture day</b> runs alongside, from arrival to the end of lunch. One pose must appear in each skit, and each scene won at report cards is a gold star, so the photos can still change the final order.</li><li><b>All three, plus gold stars,</b> decide the trophies and who gets detention.</li></ol></section>' +
+      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. The wall is 13 marks of the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first, who deals the curveballs, and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> seeds flip cup. The best skit gets a head start and the weakest flips wrong-handed.</li><li><b>Picture day</b> runs alongside, from arrival to the end of lunch. One pose must appear in each skit, and each scene won at report cards is a gold star, so the photos can still change the final order.</li><li><b>All three, plus gold stars,</b> decide the trophies and who gets detention.</li></ol></section>' +
       '<div class="flow">' + BLOCKS.map(function (b, i) {
         var st = h.started[b.id], ck = h.checks[b.id] || {};
         return '<section class="card blk' + (i === a ? " now" : "") + '"><div class="hd"><div><span class="tm">' + fmtTime(b.start) + " to " + fmtTime(b.end) + "</span><h2>" + b.name + '</h2><p class="muted small">' + b.where + ". Lead: " + b.lead + ".</p></div>" +
