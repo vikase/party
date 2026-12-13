@@ -85,14 +85,17 @@ ul.tight{margin:4px 0 0;padding-left:20px}
 details>summary{cursor:pointer}
 
 /* attendance sheet */
-.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .name{padding:10px 8px;font-size:19px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
-.name{display:flex;align-items:center;gap:8px}
+.name{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;text-align:center;font-size:17px;line-height:1.1}
+.name .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:6px;border:2px solid var(--ink)}
+.name small{font-size:12px;color:var(--red);line-height:1.1}
+div.name{cursor:default}
 .th{flex:none;object-fit:cover;object-position:50% 25%;border-radius:50%;border:2px solid var(--ink);background:#eee}
 .opt{display:flex;align-items:center;gap:8px}
 .opt.sel .th{border-color:#fff}
 .name.g{background:#f6f8fc;border-style:dashed}
-@media (max-width:359px){.names{grid-template-columns:1fr}}
+@media (max-width:339px){.names{grid-template-columns:1fr 1fr}}
 
 /* id card */
 .idc{padding:0;overflow:hidden}
@@ -189,8 +192,8 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 .ybg{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,1.4vw,24px);width:100%}
 @media (max-width:700px){.ybg{grid-template-columns:repeat(4,1fr)}}
 .ybg figure{margin:0;text-align:center}
-.ybg img{display:block;width:100%;height:min(27vh,15vw);min-height:90px;object-fit:cover;object-position:50% 25%;border:3px solid var(--chalk);border-radius:6px}
-.ybg figcaption{font-family:var(--f-display);font-size:clamp(18px,min(2.4vw,4vh),40px);margin-top:4px}
+.ybg img,.ybg svg{display:block;width:100%;height:min(16.5vh,11vw);min-height:90px;object-fit:cover;object-position:50% 25%;border:3px solid var(--chalk);border-radius:6px}
+.ybg figcaption{font-family:var(--f-display);font-size:clamp(16px,min(2vw,3.2vh),34px);margin-top:2px}
 .scene label{display:flex;gap:8px;align-items:center;margin-top:6px}
 .scene input{width:22px;height:22px}
 .rc li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:4px 0}
@@ -283,7 +286,8 @@ const GUESTS = [
   { id: "kevin",    n: "Kevin",    house: "yellow", job: "director", hh: 12 },
   { id: "arun",     n: "Arun",     house: "yellow", job: "monitor",  hh: 6 },
   { id: "laxmi",    n: "Laxmi T.", house: "yellow", job: "anchor",   hh: 14 },
-  { id: "shreyas",  n: "Shreyas",  house: "yellow", job: "pet",      hh: 5 }
+  { id: "shreyas",  n: "Shreyas",  house: "yellow", job: "pet",      hh: 5 },
+  { id: "karthik",  n: "Karthik",  house: "yellow", job: "clown",    hh: 22 }
 ];
 
 const MISSIONS = [
@@ -658,11 +662,31 @@ const PLAYLIST = [
 
   /* ---------- sign in ---------- */
   function byName(a, b) { return a.n.localeCompare(b.n); }
-  function nameBtn(g) { return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + thumb(g.n, 40) + "<span>" + esc(g.n) + "</span></button>"; }
+  /* doodles for students who never handed in a photo */
+  var DOODLES = [
+    '<rect width="100" height="100" fill="#e9eef7"/><path d="M18 100c2-22 16-30 32-30s30 8 32 30z" fill="#55637b"/><path d="M28 20l6-6 6 6 6-6 6 6 6-6 6 6 6-6v52H28z" fill="#c79a63" stroke="#1d2939" stroke-width="2.500"/><circle cx="41" cy="44" r="5" fill="#1d2939"/><circle cx="59" cy="44" r="5" fill="#1d2939"/><path d="M40 62q10-8 20 0" fill="none" stroke="#1d2939" stroke-width="3" stroke-linecap="round"/>',
+    '<rect width="100" height="100" fill="#fff0a3"/><path d="M18 100c2-22 16-30 32-30s30 8 32 30z" fill="#2c6bd6"/><circle cx="50" cy="52" r="20" fill="#f1c9a5" stroke="#1d2939" stroke-width="2.500"/><path d="M50 2l17 34H33z" fill="#fff" stroke="#1d2939" stroke-width="2.500"/><text x="50" y="30" font-size="14" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#d83a45">D</text><circle cx="43" cy="50" r="2.500" fill="#1d2939"/><circle cx="57" cy="50" r="2.500" fill="#1d2939"/><path d="M42 62q8-5 16 0" fill="none" stroke="#1d2939" stroke-width="2.500" stroke-linecap="round"/>',
+    '<rect width="100" height="100" fill="#d9f2e2"/><ellipse cx="50" cy="56" rx="30" ry="36" fill="#b98a4e" stroke="#1d2939" stroke-width="2.500" transform="rotate(-8 50 56)"/><circle cx="38" cy="30" r="1.800" fill="#7a5a2c"/><circle cx="66" cy="78" r="1.800" fill="#7a5a2c"/><circle cx="30" cy="70" r="1.800" fill="#7a5a2c"/><circle cx="40" cy="48" r="9" fill="#fff" stroke="#1d2939" stroke-width="2.500"/><circle cx="62" cy="48" r="9" fill="#fff" stroke="#1d2939" stroke-width="2.500"/><path d="M49 48h4" stroke="#1d2939" stroke-width="2.500"/><circle cx="41" cy="49" r="2.500" fill="#1d2939"/><circle cx="61" cy="49" r="2.500" fill="#1d2939"/><path d="M42 68q9 7 18 0" fill="none" stroke="#1d2939" stroke-width="2.500" stroke-linecap="round"/>',
+    '<rect width="100" height="100" fill="#ffd9d9"/><path d="M14 100c2-24 18-32 36-32s34 8 36 32z" fill="#1d2939"/><circle cx="50" cy="42" r="22" fill="#1d2939"/><text x="50" y="54" font-size="34" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#f6c416">?</text>'
+  ];
+  var EXCUSES = ["Absent on picture day", "Photo eaten by the dog", "In witness protection", "Camera shy since 1995"];
+  function doodle(i) { return '<svg class="ph" viewBox="0 0 100 100" aria-hidden="true">' + DOODLES[i % DOODLES.length] + "</svg>"; }
+  function faceCard(g, i) {
+    var src = faceOf(g.n);
+    return (src ? '<img class="ph" src="' + src + '" alt="">' : doodle(i)) + "<span>" + esc(g.n) + "</span>" + (src ? "" : "<small>" + EXCUSES[i % EXCUSES.length] + "</small>");
+  }
+  function classGrid() {
+    var all = GUESTS.filter(function (g) { return !g.guest; }).sort(byName), k = 0;
+    return '<div class="names">' + all.map(function (g) { var i = faceOf(g.n) ? 0 : k++; return '<div class="name">' + faceCard(g, i) + "</div>"; }).join("") + "</div>";
+  }
+  var dCount = 0;
+  function nameBtn(g) { var i = faceOf(g.n) ? 0 : dCount++; return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + faceCard(g, i) + "</button>"; }
+  function nameBtnOld(g) { return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + thumb(g.n, 40) + "<span>" + esc(g.n) + "</span></button>"; }
   function renderSignIn() {
+    dCount = 0;
     var named = GUESTS.filter(function (g) { return !g.guest; }).sort(byName), plus = GUESTS.filter(function (g) { return g.guest; }).sort(byName);
     page.innerHTML = '<div class="wrap">' +
-      '<section class="board"><h1>Sign the attendance sheet</h1><p>Tap your name. The school will sort you into one of four houses.</p>' +
+      '<section class="board"><p class="yel">Class of 2026</p><h1>Sign the attendance sheet</h1><p>Tap your face. The school will sort you into one of four houses. No photo? You get what you deserve.</p>' +
       '<div class="chalkbox"><span class="yel">Sunday, December 13.</span> First bell at 4:30 PM. School is out at 8.<br><a href="' + PARTY.map + '" style="color:var(--chalk)">' + PARTY.where + "</a></div></section>" +
       '<section class="card"><h2>Students</h2><div class="names">' + named.map(nameBtn).join("") + "</div>" +
       "<h3>Came with a classmate?</h3><div class=\"names\">" + plus.map(nameBtn).join("") + "</div>" +
@@ -705,6 +729,7 @@ const PLAYLIST = [
       '<section class="card"><h2>Timetable</h2><ul class="plain tt">' + BLOCKS.map(function (b, i) {
         return '<li class="' + (i === ci ? "now" : "") + '"><span class="tm">' + fmtTime(b.start).replace(" PM", "") + "</span><span><b>" + b.name + '</b><br><span class="muted small">' + b.guest + "</span></span></li>";
       }).join("") + '</ul><p class="muted small" style="margin-top:6px">Times are the plan. Chari Sir\'s bell is final.</p></section>' +
+      '<section class="card"><h2>Class of 2026</h2><p class="muted small" style="margin-bottom:8px">Still a cartoon? Text Chari Sir a school photo.</p>' + classGrid() + "</section>" +
       '<section class="card"><h2>The staff</h2><p><b>Chari Sir</b> teaches every subject and trusts nobody. He takes roll call, sets the quiz and hands out detention.</p>' +
       '<p style="margin-top:6px"><b>The Lunch Lady</b> runs the cafeteria at the kitchen island. She takes bribes and referees flip cup.</p>' +
       '<p class="muted small" style="margin-top:6px">School rules: attendance is mandatory, behavior is not. Cheating is allowed. Getting caught costs a gold star.</p></section>' +
@@ -1105,7 +1130,8 @@ const PLAYLIST = [
   function staffYear(el) {
     var h = H0(), hide = !!h.ybHide, qs = FACES.map(function (f) { return { img: f[1], o: [f[0]], a: 0 }; });
     el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of 2026</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
-      qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") + "</div></section>" +
+      qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") +
+      GUESTS.filter(function (g) { return !g.guest && !faceOf(g.n); }).sort(byName).map(function (g, i) { return "<figure>" + doodle(i) + "<figcaption>" + esc(g.n) + "</figcaption></figure>"; }).join("") + "</div></section>" +
       '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Hide the names before the quiz starts, or the Yearbook round is a giveaway.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>";
   }
 
