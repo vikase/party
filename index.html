@@ -3,235 +3,1145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Back to School: Vikas &amp; Lakshmi, Dec 12</title>
-<meta name="description" content="A grown-ups' recess. Saturday, December 12, 5 to 10 PM, Jersey City. Open the notebook for details and RSVP.">
-<meta name="robots" content="noindex, nofollow">
+<title>Back to School party</title>
+<meta name="claude:search" content="A phone-first class portal for a Back to School themed party. Guests tap their name to be sorted into one of four houses, then follow the timetable, sit a timed pop quiz, pick a skit brief and play flip cup. A staff room view holds the run of show, scoreboard, roll call, answer key and awards. It looks like a green chalkboard over lined notebook paper with sticky notes.">
+<meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://party.erraballi.ai/">
-<meta property="og:title" content="Back to School: Vikas &amp; Lakshmi invite you">
-<meta property="og:description" content="A grown-ups' recess. Sat, Dec 12, 5 to 10 PM. Open the notebook for details and RSVP.">
-<meta property="og:image" content="https://party.erraballi.ai/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:title" content="Back to School: sign the attendance sheet">
+<meta property="og:description" content="Attendance is mandatory. Behavior is not. First bell at 4:30 PM, Sunday, December 13.">
+<meta property="og:image" content="https://party.erraballi.ai/og-class.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16161b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2316161b'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='%23fbfaf4'/%3E%3Cpath d='M9 14h14M9 18h9' stroke='%231d3fa8' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7.2C10 5.3 5 5.800 5 11.200c0 4 3 8.800 5.500 8.800.800 0 1-.500 1.500-.500s.700.500 1.500.500c2.500 0 5.500-4.800 5.500-8.800 0-5.400-5-5.900-7-4z' fill='%23d83a45'/%3E%3Cpath d='M13.200 5.200c1.400-1.500 3.400-1.600 4.500-.600-1 1.500-3 2-4.500.600z' fill='%233fae5f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schoolbell&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Kalam";font-weight:400;font-display:swap;src:url(fonts/kalam-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Kalam";font-weight:700;font-display:swap;src:url(fonts/kalam-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Reenie Beanie";font-display:swap;src:url(fonts/reenie-beanie-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Special Elite";font-display:swap;src:url(fonts/special-elite-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Alfa Slab One";font-display:swap;src:url(fonts/alfa-slab-one-latin-400-normal.woff2) format("woff2")}
-
-:root{
-  --marble:#16161b; --paper:#fbfaf4; --rule:#b9d0ea; --margin:#e2675f;
-  --ink:#1d3fa8; --redpen:#cf2a2a; --pencil:#3b3b40; --ditto:#5a3c9c;
-  --slip:#f7bccb; --hi:#fff173; --desk:#2a2622;
-  --line:32px;
-}
+/* layout: chalkboard header fixed on top, lined-paper page scrolls in the middle, tab bar pinned at the bottom */
+:root{--board:#21372f;--board2:#2d4a3f;--wood:#9c6b3e;--paper:#f3f6fb;--rule:#d3dff1;--ink:#1d2939;--ink2:#55637b;--card:#fff;--chalk:#f7f5ea;--sun:#f6c416;--note:#fff0a3;
+  --red:#d83a45;--blue:#2c6bd6;--green:#2b9a5a;--yellow:#f2bd0c;
+  --f-display:'Schoolbell','Comic Sans MS','Chalkboard SE',cursive;--f-body:'Patrick Hand','Comic Sans MS','Chalkboard SE',system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--desk);color:var(--ink);font-family:"Kalam",cursive;font-size:19px;line-height:var(--line);-webkit-text-size-adjust:100%}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--redpen);outline-offset:3px}
-.book{max-width:560px;margin:0 auto;box-shadow:0 0 60px #000a;overflow-x:clip}
-
-/* ---------- cover ---------- */
-.cover{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 22px 40px 50px;background:var(--marble);overflow:hidden}
-.cover svg.marble{position:absolute;inset:0;width:100%;height:100%}
-.cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:30px;background:#0b0b0e;box-shadow:inset -6px 0 8px #fff1, 4px 0 6px #0006;z-index:1}
-.plate{position:relative;z-index:2;width:100%;max-width:400px;margin-top:20px;background:var(--paper);border:3px solid #111;outline:2px solid #111;outline-offset:5px;padding:26px 22px 20px;color:#111;font-family:"Special Elite",monospace;transform:rotate(-.6deg)}
-.plate h1{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(46px,13.5vw,68px);line-height:.95;margin:0 0 22px;text-align:center;letter-spacing:.5px}
-.fill{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid #111;margin-top:10px;font-size:15px;line-height:1.2;padding-bottom:1px}
-.fill span{flex:none}
-.fill b{font-family:"Kalam";font-weight:400;color:var(--ink);font-size:21px;line-height:1.25;flex:1;transform:translateY(3px)}
-.stamp{position:absolute;z-index:3;right:-10px;top:-46px;font-family:"Alfa Slab One";color:var(--redpen);border:4px solid var(--redpen);border-radius:9px;padding:7px 14px 4px;font-size:34px;line-height:1;text-align:center;transform:rotate(9deg);background:var(--paper);box-shadow:0 0 0 3px var(--paper)}
-.stamp small{display:block;font-family:"Special Elite";font-size:13px;letter-spacing:.5px;margin-top:3px}
-.open{position:relative;z-index:2;margin-top:44px;font-family:"Reenie Beanie";font-size:34px;line-height:1;color:#fff;text-decoration:none;background:#16161bcc;padding:4px 14px 6px;border-radius:6px;transform:rotate(-2deg)}
-.open span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(6px)}}
-
-/* ---------- ruled pages ---------- */
-.page{position:relative;background:
-   linear-gradient(90deg,transparent 43px,var(--margin) 43px,var(--margin) 45px,transparent 45px),
-   repeating-linear-gradient(var(--paper) 0,var(--paper) calc(var(--line) - 1.5px),var(--rule) calc(var(--line) - 1.5px),var(--rule) var(--line));
-  padding:calc(var(--line)*2) 20px calc(var(--line)*2) 58px;border-top:1px solid #d9d6cb}
-.page:after{content:"";position:absolute;left:14px;top:0;bottom:0;width:16px;background:radial-gradient(circle,var(--desk) 6.5px,transparent 7.5px) center calc(var(--line)*3)/16px calc(var(--line)*9) repeat-y}
-.page>*{position:relative;z-index:1}
-h2{font-family:"Kalam";font-weight:700;font-size:27px;line-height:var(--line);margin:0 0 var(--line);color:var(--ink)}
-h2 u{text-decoration:none;background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%)}
-p{margin:0 0 var(--line)}
-.scribble{font-family:"Reenie Beanie";font-size:29px;line-height:var(--line);color:var(--pencil)}
-.red{color:var(--redpen)}
-
-/* hall pass */
-.pass{position:relative;background:var(--slip);color:#2a1a20;font-family:"Special Elite",monospace;font-size:15.5px;line-height:1.45;padding:22px 18px 16px;margin:0 0 var(--line) -6px;transform:rotate(-1.4deg);box-shadow:2px 4px 10px #0003}
-.pass h3{font-family:"Alfa Slab One";font-weight:400;font-size:30px;line-height:1;margin:0 0 4px;letter-spacing:1px}
-.pass .sub{font-size:12.5px;border-bottom:2px solid #2a1a20;padding-bottom:8px;margin-bottom:6px}
-.pass dl{margin:0}
-.pass div.r{display:grid;grid-template-columns:76px 1fr;gap:6px;padding:7px 0;border-bottom:1px dashed #2a1a2088}
-.pass dt{font-size:13px;padding-top:4px}
-.pass dd{margin:0;font-family:"Kalam";color:var(--ink);font-size:19px;line-height:1.3}
-.pass dd a{text-decoration-thickness:1.5px;text-underline-offset:3px}
-.clip{position:absolute;top:-22px;right:30px;width:26px;height:62px}
-
-/* detention lines */
-.lines p{margin:0;font-size:21px}
-.lines p:nth-child(2n){padding-left:3px}
-.lines p:nth-child(3n){padding-left:1px;letter-spacing:.2px}
-.not{position:relative;display:inline-block;padding:0 2px}
-.not:after{content:"";position:absolute;left:-3px;top:46%;height:3px;width:0;background:var(--redpen);border-radius:3px;transform:rotate(-7deg);transform-origin:left;transition:width .28s ease-out}
-.seen .not:after{width:calc(100% + 6px)}
-.lines p:nth-child(2) .not:after{transition-delay:.25s;transform:rotate(5deg)}
-.lines p:nth-child(3) .not:after{transition-delay:.5s}
-.lines p:nth-child(4) .not:after{transition-delay:.75s;transform:rotate(4deg)}
-.lines p:nth-child(5) .not:after{transition-delay:1s;transform:rotate(-10deg)}
-.teacher{font-family:"Reenie Beanie";color:var(--redpen);font-size:33px;line-height:var(--line);transform:rotate(-3deg);margin:var(--line) 0 0 34px;opacity:0;transition:opacity .4s 1.5s}
-.seen .teacher{opacity:1}
-
-/* dress code */
-.looks{list-style:none;margin:0;padding:0}
-.looks li{margin:0 0 var(--line);padding-left:30px;position:relative}
-.looks li:before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;border:2px solid var(--ink);border-radius:3px 4px 2px 5px;transform:rotate(-3deg)}
-.looks b{font-weight:700;background:linear-gradient(transparent 55%,var(--c,var(--hi)) 55%,var(--c,var(--hi)) 92%,transparent 92%);padding:0 3px;margin-left:-3px}
-
-/* schedule: ditto-machine handout taped in */
-.ditto{position:relative;background:#f4f0e6;color:var(--ditto);font-family:"Special Elite",monospace;font-size:15.5px;line-height:1.4;padding:22px 16px 14px;margin:0 0 var(--line) -8px;transform:rotate(.9deg);box-shadow:2px 4px 10px #0003}
-.ditto h3{font-family:"Alfa Slab One";font-weight:400;font-size:25px;line-height:1.1;margin:0 0 10px;text-align:center}
-.ditto table{width:100%;border-collapse:collapse}
-.ditto th{text-align:left;font-weight:400;width:108px;vertical-align:top}
-.ditto th,.ditto td{border-top:1.5px solid var(--ditto);padding:8px 4px 6px}
-.tape{position:absolute;width:86px;height:26px;background:#f3e7a9b0;top:-12px;box-shadow:0 1px 2px #0002}
-.tape.l{left:-18px;transform:rotate(-24deg)} .tape.r{right:-18px;transform:rotate(21deg)}
-
-/* cafeteria */
-.tray{font-family:"Kalam"}
-.tray .scribble{display:block;transform:rotate(-2deg);margin-left:10px}
-
-/* permission slip */
-.cut{position:relative;border-top:2.5px dashed #8a8778;margin:0 -20px 0 -58px}
-.cut:before{content:"✂";position:absolute;left:52px;top:-17px;font-size:22px;line-height:1;color:#55524a;background:var(--paper);padding:0 4px}
-.slipwrap{background:var(--paper);margin:0 -20px calc(var(--line)*-2) -58px;padding:34px 22px 44px;position:relative;z-index:2}
-.perm{font-family:"Special Elite",monospace;color:#1c1c20;font-size:16px;line-height:1.6;text-align:center}
-.perm h3{font-family:"Alfa Slab One";font-weight:400;font-size:28px;line-height:1.1;margin:0 0 12px}
-.perm .blank{font-family:"Reenie Beanie";color:var(--ink);font-size:30px;line-height:1;border-bottom:2px solid #1c1c20;padding:0 14px;white-space:nowrap}
-.btn{display:inline-block;margin:26px 0 12px;font-family:"Alfa Slab One";font-size:19px;line-height:1.15;letter-spacing:.3px;color:#fff;background:var(--redpen);text-decoration:none;padding:15px 18px 13px;white-space:nowrap;border-radius:6px;box-shadow:0 5px 0 #7d1414;transition:transform .08s, box-shadow .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7d1414}
-.by{font-size:14.5px;text-wrap:balance}
-.sign{font-family:"Kalam";color:var(--ink);font-size:20px;line-height:1.4;margin-top:34px;text-align:center}
-.sign b{display:block;font-family:"Reenie Beanie";font-weight:400;font-size:46px;line-height:1}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .open span{animation:none}
-  .not:after,.teacher{transition:none}
-}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 18px/1.35 var(--f-body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="book">
 
-<header class="cover">
-  <svg class="marble" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 1000">
-    <filter id="m" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".021 .027" numOctaves="3" seed="12"/>
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncR type="discrete" tableValues="0 0 0 1 0 1 1 1"/><feFuncG type="discrete" tableValues="0 0 0 1 0 1 1 1"/><feFuncB type="discrete" tableValues="0 0 0 1 0 1 1 1"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
-      <feColorMatrix type="matrix" values=".9 0 0 0 .086  0 .9 0 0 .086  0 0 .89 0 .1  0 0 0 1 0"/>
-    </filter>
-    <rect width="600" height="1000" filter="url(#m)"/>
-  </svg>
-
-  <div class="plate">
-    <div class="stamp">18+<small>ADULTS ONLY</small></div>
-    <h1>Back to School</h1>
-    <div class="fill"><span>Name</span><b>Vikas &amp; Lakshmi</b></div>
-    <div class="fill"><span>Subject</span><b>Grown-ups’ recess</b></div>
-    <div class="fill"><span>Date</span><b>Sat, Dec 12, 5 to 10 PM</b></div>
-  </div>
-  <a class="open" href="#invite">open the notebook <span>↓</span></a>
-</header>
-
-<section class="page" id="invite">
-  <h2><u>You’re invited</u></h2>
-  <p>Expect back-row chaos, flying chalk erasers, questionable decisions and zero order.</p>
-
-  <div class="pass">
-    <svg class="clip" viewBox="0 0 26 62" aria-hidden="true"><path d="M8 50V14a6 6 0 0 1 12 0v36a9 9 0 0 1-18 0V12" fill="none" stroke="#8d9299" stroke-width="2.6" stroke-linecap="round"/></svg>
-    <h3>HALL PASS</h3>
-    <div class="sub">Admit the bearer to the following:</div>
-    <dl>
-      <div class="r"><dt>Where</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=201+Montgomery+St,+Jersey+City,+NJ+07302">Lounge Terrace, 201 Montgomery St, Jersey City, NJ 07302</a></dd></div>
-      <div class="r"><dt>When</dt><dd>Saturday, December 12, 2026, 5 PM to 10 PM</dd></div>
-      <div class="r"><dt>Who</dt><dd>Friends, 18 and over only. This is a grown-ups’ recess, so please leave the kids at home.</dd></div>
-      <div class="r"><dt>RSVP by</dt><dd>Saturday, December 5</dd></div>
-    </dl>
-  </div>
-
-  <div class="lines" id="lines">
-    <p>I will <span class="not">not</span> do shots in class.</p>
-    <p>I will <span class="not">not</span> do shots in class.</p>
-    <p>I will <span class="not">not</span> do shots in class.</p>
-    <p>I will <span class="not">not</span> do shots in class.</p>
-    <p>I will <span class="not">not</span> do shots in class.</p>
-    <div class="teacher">much better. A+</div>
-  </div>
-</section>
-
-<section class="page">
-  <h2><u>Dress code: show your school colors</u></h2>
-  <ul class="looks">
-    <li><b>Alumni gear</b><br>Varsity jacket, college hoodie, class tee, or your old team jersey.</li>
-    <li><b style="--c:#ffc2d4">Plaid &amp; pleats</b><br>Uniform skirts, blazers, knee socks, ties and a house crest.</li>
-    <li><b style="--c:#b9e3ff">’90s hallway</b><br>Baggy denim, flannel, windbreakers, scrunchies, butterfly clips.</li>
-    <li><b style="--c:#c4f2c9">Class nerd</b><br>Taped glasses, pocket protector, calculator watch, bow tie.</li>
-    <li><b style="--c:#ffd9a8">Pep rally</b><br>Face paint, pom-poms, cheer skirt, mascot costume, school colors.</li>
-    <li><b>Grad day</b><br>Cap and gown, tassel, or a homecoming sash and crown.</li>
-    <li><b style="--c:#ffc2d4">Desi school days</b><br>School uniform with belt and tie, ID card, tiffin box, water bottle.</li>
-    <li><b style="--c:#b9e3ff">Props</b><br>Boombox, Walkman, yearbook, trapper keeper, retro lunch box.</li>
-    <li><b style="--c:#c4f2c9">Your own look</b><br>Prom outfit, band kit, drama club, science fair, anything you wore.</li>
-  </ul>
-</section>
-
-<section class="page">
-  <div class="ditto">
-    <i class="tape l"></i><i class="tape r"></i>
-    <h3>Today’s syllabus</h3>
-    <table>
-      <tr><th>Pop quiz</th><td>Math, English, puzzles and general knowledge.</td></tr>
-      <tr><th>Drama class</th><td>We’ll enact a play together.</td></tr>
-      <tr><th>Gym period</th><td>A flip cup showdown.</td></tr>
-      <tr><th>Report cards</th><td>Awards for best dressed, detention and more.</td></tr>
-      <tr><th>Photo booth</th><td>School decor will be set up, so bring your best yearbook pose.</td></tr>
-    </table>
-  </div>
-
-  <div class="tray">
-    <h2><u>Cafeteria, grown-up edition</u></h2>
-    <p>All your school favorites are now spiked. Everyone’s expected to join in, because participation counts. Beer or wine is a totally optional extra.</p>
-    <p>Show up empty-handed? <span class="scribble red">No tardy slip.</span></p>
-  </div>
-
-  <div class="cut"></div>
-  <div class="slipwrap">
-    <div class="perm">
-      <h3>Permission slip</h3>
-      I, <span class="blank">your name here</span>,<br>will be in class on December 12.
-      <br>
-      <a class="btn" href="https://forms.gle/HL7chEKrnT1fGEkc6">Sign the attendance sheet</a>
-      <div class="by">Let us know you’re coming so we can save you a desk.<br>RSVP by Saturday, December 5.</div>
+<style>
+.top{display:flex;align-items:center;background:var(--board);color:var(--chalk);border-bottom:6px solid var(--wood);padding:8px 14px;gap:10px;flex:none}
+.topin{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:24px;white-space:nowrap}
+.who{margin-left:auto;min-width:0;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:transparent;border:2px dashed rgba(247,245,234,.55);border-radius:999px;color:var(--chalk);padding:3px 12px;font-size:16px;cursor:pointer}
+.stafflink{color:var(--sun);font-size:16px;text-decoration:none;border-bottom:1px dashed var(--sun);white-space:nowrap}
+.who[hidden]+.stafflink{margin-left:auto}
+</style>
+<claude-header class="top" style="--claude-background:#21372f;--claude-color:#f7f5ea">
+  <div class="topin">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 7.2C10 5.3 5 5.800 5 11.200c0 4 3 8.800 5.500 8.800.800 0 1-.500 1.500-.500s.700.500 1.500.500c2.500 0 5.500-4.800 5.500-8.800 0-5.400-5-5.900-7-4z" fill="#d83a45"/><path d="M12 7.2c0-2 1-3.400 2.400-4" stroke="#7a4b23" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13.200 5.200c1.400-1.500 3.400-1.600 4.500-.600-1 1.500-3 2-4.500.600z" fill="#3fae5f"/></svg>
+      <span>Back to School</span>
     </div>
-    <div class="sign">With love, your hosts<b>Vikas &amp; Lakshmi</b></div>
+    <button type="button" class="who" id="whoBtn" hidden></button>
+    <a class="stafflink" id="staffLink" href="#staff">Staff</a>
   </div>
-</section>
+</claude-header>
 
+<style>
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% 32px var(--paper)}
+.wrap{max-width:600px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.wrap.wide{max-width:980px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px}
+.card h2{font-size:26px;margin-bottom:6px}
+.card h3{font-size:21px;margin:10px 0 4px}
+.muted{color:var(--ink2)}
+.small{font-size:16px}
+.board{background:var(--board);color:var(--chalk);border:6px solid var(--wood);border-radius:6px;padding:16px}
+.board h1{font-size:34px}
+.board p{margin-top:6px}
+.board .chalkbox{margin-top:12px;border:2px dashed rgba(247,245,234,.6);border-radius:8px;padding:8px 12px}
+.yel{color:var(--sun)}
+.note{background:var(--note);border:0;border-top:10px solid var(--sun);box-shadow:4px 5px 0 rgba(29,41,57,.85);padding:12px 16px;transform:rotate(-.6deg)}
+.note h2{font-size:24px;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;font-size:19px;background:var(--sun);border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.sm{padding:5px 10px;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;padding:1px 10px;border:2px solid var(--ink);border-radius:999px;font-size:15px;background:#fff;white-space:nowrap}
+.h-red{background:var(--red);color:#fff}.h-blue{background:var(--blue);color:#fff}.h-green{background:var(--green);color:#fff}.h-yellow{background:var(--yellow);color:var(--ink)}
+.field{width:100%;padding:10px 12px;font-size:20px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+label.lab{display:block;font-size:16px;color:var(--ink2);margin-bottom:4px}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.tight{margin:4px 0 0;padding-left:20px}
+details>summary{cursor:pointer}
+
+/* attendance sheet */
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.name{padding:10px 8px;font-size:19px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.name.g{background:#f6f8fc;border-style:dashed}
+@media (max-width:359px){.names{grid-template-columns:1fr}}
+
+/* id card */
+.idc{padding:0;overflow:hidden}
+.idc .band{padding:10px 16px;border-bottom:2px solid var(--ink)}
+.idc .band h2{font-size:30px;margin:0}
+.idc .body{padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.kv dt{color:var(--red)}
+.kv dd{margin:0}
+dl{margin:0}
+
+/* timetable */
+.tt li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.tt li:first-child{border-top:0}
+.tt .tm{font-variant-numeric:tabular-nums;color:var(--red)}
+.tt li.now{background:#fff8d6;margin:0 -16px;padding:8px 16px;border-left:6px solid var(--sun)}
+.tt b{font-weight:400;font-size:20px}
+
+/* roster */
+.ros li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.ros li:first-child{border-top:0}
+.ros .me{font-weight:700}
+
+/* quiz */
+.qbar{position:sticky;top:0;z-index:3;background:var(--board);color:var(--chalk);border:4px solid var(--wood);border-radius:6px;padding:6px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.qbar .clock{font-family:var(--f-display);font-size:26px;color:var(--sun)}
+.periods{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.pchip{flex:none;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:16px;cursor:pointer}
+.pchip.on{background:var(--ink);color:#fff}
+.q{display:flex;flex-direction:column;gap:8px}
+.q .qt{font-size:20px}
+.q .qn{color:var(--red);font-size:16px}
+.q img{display:block;max-width:100%;max-height:320px;width:auto;height:auto;border:2px solid var(--ink);border-radius:6px;align-self:center;background:#eee}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{padding:10px 12px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;cursor:pointer;font-size:19px;min-width:0;overflow-wrap:anywhere}
+.opt.sel{background:var(--ink);color:#fff}
+.opt.cut{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+.rebus{align-self:center;text-align:center;font-family:var(--f-display);font-size:34px;line-height:1;border:2px dashed var(--ink2);border-radius:8px;padding:10px 24px;background:#fff}
+.rebus hr{border:0;border-top:3px solid var(--ink);margin:6px 0}
+.bribe{align-self:flex-start;background:transparent;border:0;border-bottom:1px dashed var(--ink2);color:var(--ink2);font-size:16px;padding:0;cursor:pointer}
+.score{font-family:var(--f-display);font-size:64px;line-height:1}
+.tick{color:var(--green)}.cross{color:var(--red)}
+.rev li{padding:6px 0;border-top:1px solid var(--rule)}
+table.t{border-collapse:collapse;width:100%}
+table.t th,table.t td{text-align:left;padding:5px 6px;border-top:1px solid var(--rule);vertical-align:middle}
+table.t th{font-weight:400;color:var(--ink2);font-size:15px;border-top:0}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* briefs */
+.brief{border:2px solid var(--ink);border-radius:8px;padding:10px 12px;background:#fff}
+.brief.mine{background:#fff8d6;box-shadow:3px 3px 0 var(--ink)}
+.brief h3{margin:0 0 2px}
+.tclock{font-family:var(--f-display);font-size:44px;font-variant-numeric:tabular-nums}
+
+/* staff */
+.stabs{display:flex;gap:6px;flex-wrap:wrap}
+.flow{display:flex;flex-direction:column}
+.blk{position:relative}
+.blk.now{box-shadow:4px 4px 0 var(--ink),0 0 0 4px var(--sun)}
+.blk .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.blk .tm{color:var(--red);font-variant-numeric:tabular-nums}
+.blk label{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+.blk input[type=checkbox]{width:20px;height:20px;margin-top:3px;flex:none}
+.feeds{margin:0 0 0 28px;padding:8px 0 8px 16px;border-left:4px dashed var(--wood);color:var(--ink);font-size:17px}
+.feeds b{font-weight:400;color:var(--red)}
+.code{display:inline-block;background:var(--board);color:var(--sun);font-family:var(--f-display);font-size:22px;padding:0 10px;border-radius:6px;letter-spacing:1px}
+.num{width:76px;padding:6px 8px;font-size:19px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-variant-numeric:tabular-nums}
+.stand li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.stand li:first-child{border-top:0}
+.stand .pts{font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums}
+.cols{display:grid;gap:16px}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr;align-items:start}}
+.match{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--rule)}
+.match:first-of-type{border-top:0}
+.pick{padding:6px 12px;border:2px solid var(--ink);border-radius:8px;cursor:pointer;opacity:.8}
+.pick.win{opacity:1;box-shadow:3px 3px 0 var(--ink);outline:4px solid var(--sun);outline-offset:1px}
+.rc li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:4px 0}
+.rc input[type=checkbox]{width:22px;height:22px}
+.rc select{padding:4px 6px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:16px}
+</style>
+<main id="page">
+  <div class="wrap">
+    <section class="board">
+      <h1>Sign the attendance sheet</h1>
+      <p>Tap your name. The school will sort you into one of four houses.</p>
+    </section>
+  </div>
 </main>
+
+<style>
+#tabs{flex:none;display:flex;background:var(--board);border-top:6px solid var(--wood)}
+#tabs a{flex:1;text-align:center;padding:10px 2px 12px;color:var(--chalk);text-decoration:none;font-size:17px;border-top:4px solid transparent;margin-top:-1px}
+#tabs a.on{color:var(--sun);border-top-color:var(--sun)}
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(29,41,57,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg .card{width:100%;max-width:440px;max-height:92%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.reveal{text-align:center;padding:0;overflow:hidden}
+.reveal .band{padding:22px 16px;border-bottom:2px solid var(--ink)}
+.reveal .band h2{font-size:40px;margin:0}
+.reveal .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.dots span{display:inline-block;width:12px;height:12px;margin:0 4px;border-radius:50%;background:var(--ink);animation:bob 0.9s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}.dots span:nth-child(4){animation-delay:.45s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pop{from{transform:scale(.85)}to{transform:scale(1)}}
+.reveal{animation:pop .25s ease-out}
+</style>
+<nav id="tabs" aria-label="Sections" hidden>
+  <a href="#today" data-tab="today">Today</a>
+  <a href="#house" data-tab="house">House</a>
+  <a href="#quiz" data-tab="quiz">Quiz</a>
+  <a href="#drama" data-tab="drama">Drama</a>
+  <a href="#gym" data-tab="gym">Gym</a>
+</nav>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" hidden></div>
+
+<script async src="yb.js" onload="window.dispatchEvent(new Event('yb'))"></script>
 <script>
-(function(){
-  var el=document.getElementById('lines');
-  if(!('IntersectionObserver' in window)){el.classList.add('seen');return;}
-  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){el.classList.add('seen');o.disconnect();}})},{threshold:.7}).observe(el);
+/* ---------- Party data: edit here, then rebuild ---------- */
+const PARTY = { date: "2026-12-13", quizMinutes: 25, rehearseMinutes: 10,
+  where: "7th Floor Lounge, 201 Montgomery St, Jersey City",
+  map: "https://www.google.com/maps/search/?api=1&query=201+Montgomery+St,+Jersey+City,+NJ+07302" };
+
+const HOUSES = {
+  red:    { name: "Red House",    nick: "the Tiffin Boxes",    base: "Sofa 1",         ink: "#fff" },
+  blue:   { name: "Blue House",   nick: "the Trapper Keepers", base: "Sofa 2",         ink: "#fff" },
+  green:  { name: "Green House",  nick: "the Chalk Dusters",   base: "The nook",       ink: "#fff" },
+  yellow: { name: "Yellow House", nick: "the No. 2 Pencils",   base: "The pool table", ink: "#1d2939" }
+};
+const HOUSE_IDS = ["red", "blue", "green", "yellow"];
+
+const JOBS = {
+  captain:  { t: "Captain",       d: "You hold the house answer sheet in the pop quiz and you speak for the house." },
+  director: { t: "Director",      d: "You run the skit. Pick the cast, call action, keep it under three minutes." },
+  anchor:   { t: "Anchor",        d: "You go last in flip cup. If your house is a player short, you go twice." },
+  monitor:  { t: "Hall Monitor",  d: "You keep time for your house and report rival cheating to Chari Sir. A good tip earns a gold star." },
+  clown:    { t: "Class Clown",   d: "You must appear in the skit, and you start the cheer whenever your house scores." },
+  pet:      { t: "Teacher's Pet", d: "Only you may bribe the Lunch Lady for your house. Three bribes per quiz." },
+  cheer:    { t: "Cheerleader",   d: "You lead the noise during the class vote and flip cup." }
+};
+
+/* hh = household, so partners land in different houses. guest:true = a plus-one whose name the RSVP did not give. */
+const GUESTS = [
+  { id: "anjuli",   n: "Anjuli",   house: "red", job: "captain",  hh: 9 },
+  { id: "yashas",   n: "Yashas",   house: "red", job: "director", hh: 2 },
+  { id: "pavan",    n: "Pavan",    house: "red", job: "anchor",   hh: 1 },
+  { id: "mussarat", n: "Mussarat", house: "red", job: "monitor",  hh: 8 },
+  { id: "anuja",    n: "Anuja",    house: "red", job: "clown",    hh: 7 },
+  { id: "arun-guest",  n: "Arun's guest",     house: "red", job: "pet",   hh: 6,  guest: true },
+  { id: "laxmi-guest", n: "Laxmi T.'s guest", house: "red", job: "cheer", hh: 14, guest: true },
+
+  { id: "sagar",    n: "Sagar",    house: "blue", job: "captain",  hh: 7 },
+  { id: "pooja",    n: "Pooja",    house: "blue", job: "director", hh: 3 },
+  { id: "srikant",  n: "Srikant",  house: "blue", job: "anchor",   hh: 13 },
+  { id: "jaimin",   n: "Jaimin",   house: "blue", job: "monitor",  hh: 11 },
+  { id: "yashas-guest",     n: "Yashas's guest",     house: "blue", job: "clown", hh: 2, guest: true },
+  { id: "mussarat-guest-2", n: "Mussarat's guest 2", house: "blue", job: "pet",   hh: 8, guest: true },
+
+  { id: "neha",     n: "Neha",     house: "green", job: "captain",  hh: 12 },
+  { id: "aseem",    n: "Aseem",    house: "green", job: "director", hh: 9 },
+  { id: "varun",    n: "Varun",    house: "green", job: "anchor",   hh: 4 },
+  { id: "swati",    n: "Swati",    house: "green", job: "monitor",  hh: 5 },
+  { id: "pooja-guest",      n: "Pooja's guest",      house: "green", job: "clown", hh: 3, guest: true },
+  { id: "mussarat-guest-1", n: "Mussarat's guest 1", house: "green", job: "pet",   hh: 8, guest: true },
+
+  { id: "kavitha",  n: "Kavitha",  house: "yellow", job: "captain",  hh: 10 },
+  { id: "kevin",    n: "Kevin",    house: "yellow", job: "director", hh: 12 },
+  { id: "arun",     n: "Arun",     house: "yellow", job: "anchor",   hh: 6 },
+  { id: "laxmi",    n: "Laxmi T.", house: "yellow", job: "monitor",  hh: 14 },
+  { id: "swati-guest", n: "Swati's guest", house: "yellow", job: "clown", hh: 5, guest: true },
+  { id: "pavan-guest", n: "Pavan's guest", house: "yellow", job: "pet",   hh: 1, guest: true }
+];
+
+const MISSIONS = [
+  "Get three classmates from other houses to sign your cup.",
+  "Pass a note (a napkin counts) to someone in another house without Chari Sir seeing.",
+  "Get the Lunch Lady to serve you seconds by praising her hairnet.",
+  "Make Chari Sir say “very good” to you. Flattery is allowed.",
+  "Find out what two rival classmates once got in real trouble for at school.",
+  "Start a slow clap that at least five people join.",
+  "Swap one costume item with someone from another house for ten minutes.",
+  "Convince a rival that there is a second, secret quiz at 7:30.",
+  "Take a photo-booth picture with one person from each of the four houses.",
+  "Spread one harmless rumor about Chari Sir to three people.",
+  "Learn the name of every person in one rival house and recite them to that house.",
+  "Get a rival to fetch you a drink without asking twice."
+];
+
+const REMARKS = [
+  "Capable, but easily distracted by the punch bowl.",
+  "Talks through every lesson. Mostly to the Lunch Lady.",
+  "A pleasure to have in class once the class is over.",
+  "Shows real promise in flip cup. Less so in maths.",
+  "Homework was eaten by the dog. The dog has not been produced.",
+  "Asks excellent questions, none of them about the syllabus.",
+  "Was seen copying. Copied the wrong answer.",
+  "Punctual, polite and clearly up to something.",
+  "Needs to stop passing notes. The notes are very funny.",
+  "Would go far if pointed in a direction."
+];
+
+/* ---------- Run of show ---------- */
+const BLOCKS = [
+  { id: "homeroom", start: "16:30", end: "17:10", name: "Homeroom", where: "Whole lounge",
+    guest: "Sign in here, find your house base, get lunch from the Lunch Lady and study the yearbook wall. It is on the test.",
+    lead: "Lunch Lady at the island, Chari Sir at the door",
+    setup: [
+      "Text this page's link to the group and put it on a sign at the door",
+      "Colored sign at each base: red on Sofa 1, blue on Sofa 2, green in the nook, yellow on the pool table",
+      "Yearbook wall is up, with names, so people can study it",
+      "Punch, eggnog and shots at the kitchen island. No drinks on the pool-table felt",
+      "Tripod is up and pointed at the stage in front of the sofas",
+      "Playlist is on"
+    ],
+    say: [
+      "Lunch Lady, to each arrival: “Sign the attendance sheet on your phone, find your house, then come and see me for lunch.”",
+      "Chari Sir, to anyone standing still: “Why are you loitering? Go to your house.”"
+    ],
+    makes: ["Four houses", "A job and secret homework for everyone", "Faces studied on the yearbook wall"],
+    feeds: "Roll call shows who is missing, so you can even up the houses before the quiz. The yearbook wall is 12 of the 46 quiz marks." },
+
+  { id: "assembly", start: "17:10", end: "17:20", name: "Assembly", where: "In front of the sofas",
+    guest: "Chari Sir takes roll call. Sit with your house and answer “present, sir”.",
+    lead: "Chari Sir",
+    setup: [
+      "Class photo first: two minutes on the rooftop (dry tonight, about 50°F, dark by 5) or in front of the windows",
+      "Open Roll call here and mark who is present",
+      "Even up the houses. Anyone you move taps Switch house on their own phone",
+      "Check every house has a Captain present. If not, the house votes one"
+    ],
+    say: [
+      "“Silence! Is this a classroom or a fish market?”",
+      "Take roll call and mangle every name.",
+      "“Today there are three exams: a pop quiz, drama class and gym. Each is worth 40, 30, 20 and 10 marks. Gold stars are 2 marks each and I give them when I feel like it.”",
+      "“The bell is for me, not for you.”"
+    ],
+    makes: ["Even houses", "Captains confirmed"],
+    feeds: "Captains hold the only answer sheet their house can hand in." },
+
+  { id: "quiz", start: "17:20", end: "17:55", name: "Pop quiz", where: "House bases", code: "APPLE",
+    guest: "One paper per house on the Captain's phone. 25 minutes, 46 marks. Cheating is allowed. Getting caught is not.",
+    lead: "Chari Sir invigilates, Lunch Lady takes bribes",
+    setup: [
+      "Houses are at their bases and each Captain has the Quiz tab open",
+      "Say the word APPLE out loud to unlock the paper",
+      "Patrol with the ruler. Take a gold star off anyone you catch copying, or give one for style",
+      "When papers are in, type the four scores into the Scoreboard",
+      "Read the results from fourth place up to first"
+    ],
+    say: [
+      "“One paper per house, on the Captain's phone. Twenty-five minutes, forty-six marks.”",
+      "“You may cheat. You may not get caught.”",
+      "“Each house has three bribes. Send your Teacher's Pet to the Lunch Lady with a shot or a dare, and she will cross out two wrong answers.”",
+      "“The word is APPLE. Begin.”"
+    ],
+    makes: ["A quiz ranking, first to fourth", "Each house's list of wrong answers"],
+    feeds: "Quiz rank is the order houses pick their skit. The winners deal one curveball to each rival. Every paper shows three answers the house got wrong, and those must be said out loud in its skit." },
+
+  { id: "lunch", start: "17:55", end: "18:15", name: "Lunch and rehearsal", where: "Kitchen island, then house bases", code: "RULER",
+    guest: "Eat. Your house picks a skit brief in quiz order, then you get 10 minutes to rehearse.",
+    lead: "Lunch Lady",
+    setup: [
+      "Food is out",
+      "Say the word RULER to unlock the Drama tab",
+      "Call houses up in the pick order shown on the Scoreboard. Each takes one brief",
+      "The quiz winners hand one curveball to each rival house",
+      "Start the 10-minute rehearsal clock",
+      "Check the tripod battery and frame the stage"
+    ],
+    say: [
+      "Lunch Lady: “No skit, no seconds.”",
+      "“Three minutes, at least three actors, everyone else is crew. It is being filmed, so nothing you would not pin on the yearbook wall.”"
+    ],
+    makes: ["One brief per house", "One curveball per rival", "A rehearsed skit, more or less"],
+    feeds: "Houses perform in reverse quiz order, so the winners close the show." },
+
+  { id: "drama", start: "18:15", end: "18:45", name: "Drama class", where: "Stage in front of the sofas",
+    guest: "Four skits, three minutes each, on camera. Then the class votes by cheering.",
+    lead: "Chari Sir introduces, both of you judge",
+    setup: [
+      "Press record before each skit and call the slate: “Red House, take one”",
+      "Fourth place in the quiz performs first, the quiz winners last",
+      "After each skit, both judges enter a mark out of 10 in the Scoreboard",
+      "Class vote at the end: loudest cheer wins 5 extra marks. No cheering for yourself"
+    ],
+    say: [
+      "“Why are you laughing? Share the joke with the whole class.”",
+      "After each skit: “Sit down. Marks will be deducted.”"
+    ],
+    makes: ["A skit ranking", "Four videos"],
+    feeds: "The standings after two exams seed flip cup: first plays fourth, second plays third. The best skit gets a one-cup head start. The weakest skit's first player flips wrong-handed." },
+
+  { id: "gym", start: "18:45", end: "19:15", name: "Gym period", where: "Kitchen island",
+    guest: "Flip cup. Two semi-finals, a third-place match and a final. Any drink counts, water included.",
+    lead: "Lunch Lady referees, Chari Sir commentates",
+    setup: [
+      "Clear one long side of the island. Seven cups a side, a third full",
+      "Read the two semi-finals off the Scoreboard",
+      "Play semi 1, semi 2, the third-place match, then the final. Tap each winner in the Scoreboard",
+      "Spare time: pool-table shootout, one shot per house at the 8-ball, 3 gold stars for sinking it"
+    ],
+    say: [
+      "“Captains first, Anchors last. A house that is a player short sends its Anchor twice.”",
+      "“Any drink counts. Water counts. Cheating counts double.”"
+    ],
+    makes: ["A flip cup ranking", "Final totals"],
+    feeds: "Three exams plus gold stars decide the trophies. Last place gets detention." },
+
+  { id: "reports", start: "19:15", end: "19:40", name: "Report cards", where: "In front of the sofas",
+    guest: "Awards, trophies and detention. Check your own report card on the Today tab.",
+    lead: "Both of you",
+    setup: [
+      "Trophies lined up on the table",
+      "Open Awards here. House winners are filled in for you, add the individual names",
+      "Order: individual awards, the three exam trophies, the overall winners, then detention",
+      "Detention for the last house: recite “I will not do shots in class” three times, then cross out the “not”"
+    ],
+    say: [
+      "“Bring your parents tomorrow.”",
+      "“Some of you have improved. I will not say who.”"
+    ],
+    makes: ["Trophies handed out", "One house in detention"],
+    feeds: "" },
+
+  { id: "free", start: "19:40", end: "20:00", name: "Free period", where: "Everywhere",
+    guest: "Photo booth, dancing and last call at the cafeteria. School is out at 8.",
+    lead: "Nobody. You are done",
+    setup: ["Group photo with the trophies", "Stop the tripod recording and check the files saved"],
+    say: [],
+    makes: [],
+    feeds: "" }
+];
+
+/* ---------- Pop quiz. type: mc (a = index of the right option) or num (a = the number). ---------- */
+const QUIZ = [
+  { id: "maths", name: "Maths", sub: "Chari Sir's own subject. No calculators.", qs: [
+    { id: "m1", type: "num", t: "A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How many cents does the ball cost?", a: 5, unit: "cents", why: "Ball 5¢, bat $1.05." },
+    { id: "m2", type: "num", t: "BODMAS or PEMDAS, the answer is the same: 6 + 4 × 3 − 10 ÷ 2 = ?", a: 13, why: "6 + 12 − 5." },
+    { id: "m3", type: "num", t: "Write out every number from 1 to 100. How many times do you write the digit 9?", a: 20, unit: "times", why: "Ten in the units place, ten more in the nineties." },
+    { id: "m4", type: "mc", t: "It is exactly 3:15. What is the angle between the hour hand and the minute hand?", o: ["0°", "7.5°", "15°", "22.5°"], a: 1, why: "The hour hand has already moved a quarter of the way to 4." },
+    { id: "m5", type: "num", t: "What is the smallest number that every whole number from 1 to 10 divides into exactly?", a: 2520, why: "8 × 9 × 5 × 7." }
+  ]},
+  { id: "english", name: "English", sub: "Spelling, grammar and one dead author.", qs: [
+    { id: "e1", type: "mc", t: "Which one is spelled correctly?", o: ["accomodate", "acommodate", "accommodate", "acomodate"], a: 2, why: "Two Cs, two Ms." },
+    { id: "e2", type: "mc", t: "What is the plural of “passerby”?", o: ["passerbys", "passersby", "passerbies", "passers-bys"], a: 1 },
+    { id: "e3", type: "mc", t: "“I before E, except after C.” Which of these words breaks the rule?", o: ["believe", "receive", "ceiling", "weird"], a: 3 },
+    { id: "e4", type: "mc", t: "“The pen is mightier than the sword” is the textbook example of which figure of speech?", o: ["Simile", "Metonymy", "Hyperbole", "Oxymoron"], a: 1, why: "Pen stands for writing, sword for force." },
+    { id: "e5", type: "mc", t: "Which novel opens with “It was the best of times, it was the worst of times”?", o: ["Great Expectations", "A Tale of Two Cities", "Pride and Prejudice", "Moby-Dick"], a: 1 }
+  ]},
+  { id: "science", name: "Science and geography", sub: "Things you swore you would never need again.", qs: [
+    { id: "s1", type: "mc", t: "Which element has the chemical symbol W?", o: ["Tungsten", "Tin", "Titanium", "Zinc"], a: 0, why: "From wolfram, its older name." },
+    { id: "s2", type: "num", t: "How many bones are there in the adult human body?", a: 206, unit: "bones" },
+    { id: "s3", type: "mc", t: "You were taught nine planets. In which year was Pluto demoted to a dwarf planet?", o: ["1999", "2003", "2006", "2010"], a: 2 },
+    { id: "s4", type: "mc", t: "What is the capital of Australia?", o: ["Sydney", "Melbourne", "Canberra", "Perth"], a: 2 },
+    { id: "s5", type: "mc", t: "Which is the only letter that appears in no US state name?", o: ["J", "Q", "X", "Z"], a: 1, why: "J is in New Jersey, X in Texas, Z in Arizona." }
+  ]},
+  { id: "puzzles", name: "Puzzles", sub: "Read each one twice.", qs: [
+    { id: "p1", type: "mc", t: "What comes next?  O, T, T, F, F, S, S, E, …", o: ["N", "T", "E", "O"], a: 0, why: "One, Two, Three … Eight, Nine." },
+    { id: "p2", type: "num", t: "The school nurse gives you 3 tablets and says to take one every half hour. How many minutes pass before you take the last one?", a: 60, unit: "minutes", why: "Now, 30 minutes, 60 minutes." },
+    { id: "p3", type: "mc", t: "Which phrase is this?", rebus: ["STAND", "I"], o: ["Stand by me", "I understand", "Stand alone", "I stand corrected"], a: 1, why: "I, under STAND." },
+    { id: "p4", type: "num", t: "Multiply together every digit on a phone keypad. What do you get?", a: 0, why: "There is a zero on the keypad." },
+    { id: "p5", type: "num", t: "What is the next number?  1, 11, 21, 1211, 111221, …", a: 312211, why: "Each number describes the one before it: three 1s, two 2s, one 1." }
+  ]},
+  { id: "recess", name: "Recess", sub: "Your own playlist requests, and the schools you watched on screen.", qs: [
+    { id: "c1", type: "mc", t: "Two of you asked for 50 Cent's “In Da Club”. Which album is it on?", o: ["The Massacre", "Get Rich or Die Tryin'", "Curtis", "Power of the Dollar"], a: 1 },
+    { id: "c2", type: "mc", t: "In which year did Britney Spears release her first single, “…Baby One More Time”?", o: ["1997", "1998", "1999", "2000"], a: 1, why: "The single came out in 1998, the album in January 1999." },
+    { id: "c3", type: "mc", t: "Sisqó of “Thong Song” was the lead singer of which R&B group?", o: ["Jagged Edge", "112", "Dru Hill", "Blackstreet"], a: 2 },
+    { id: "c4", type: "mc", t: "Which three actors play the friends in “Dil Chahta Hai”?", o: ["Aamir Khan, Saif Ali Khan, Akshaye Khanna", "Aamir Khan, Saif Ali Khan, Akshay Kumar", "Shah Rukh Khan, Saif Ali Khan, Akshaye Khanna", "Aamir Khan, Hrithik Roshan, Abhishek Bachchan"], a: 0 },
+    { id: "c5", type: "mc", t: "Which film is set at Gurukul, the college run by the stern Narayan Shankar?", o: ["Kuch Kuch Hota Hai", "Main Hoon Na", "Mohabbatein", "Student of the Year"], a: 2 },
+    { id: "c6", type: "mc", t: "In “The Breakfast Club”, on which day of the week is detention?", o: ["Friday", "Saturday", "Sunday", "Monday"], a: 1 },
+    { id: "c7", type: "mc", t: "In the computer game “The Oregon Trail”, which illness famously finishes off your party?", o: ["Scurvy", "Dysentery", "Smallpox", "Malaria"], a: 1 },
+    { id: "c8", type: "mc", t: "Which high school do Zack, Kelly and Screech attend in “Saved by the Bell”?", o: ["West Beverly High", "Rydell High", "Sunnydale High", "Bayside High"], a: 3 }
+  ]},
+  { id: "yearbook", name: "Yearbook", sub: "Who is this classmate? You were told to study the wall.", qs: [
+    { id: "y1",  type: "mc", t: "Who is this?", img: "photos/k01.jpg", o: ["Aseem", "Yashas", "Jaimin", "Sagar"], a: 1 },
+    { id: "y2",  type: "mc", t: "Who is this?", img: "photos/k02.jpg", o: ["Kavitha", "Laxmi T.", "Pooja", "Swati"], a: 2 },
+    { id: "y3",  type: "mc", t: "Who is this?", img: "photos/k03.jpg", o: ["Sagar", "Srikant", "Arun", "Yashas"], a: 0 },
+    { id: "y4",  type: "mc", t: "Who is this?", img: "photos/k04.jpg", o: ["Mussarat", "Anjuli", "Neha", "Anuja"], a: 3 },
+    { id: "y5",  type: "mc", t: "Who is this?", img: "photos/k05.jpg", o: ["Anjuli", "Pooja", "Kavitha", "Anuja"], a: 0 },
+    { id: "y6",  type: "mc", t: "Who is this?", img: "photos/k06.jpg", o: ["Pavan", "Varun", "Aseem", "Srikant"], a: 2 },
+    { id: "y7",  type: "mc", t: "Who is this?", img: "photos/k07.jpg", o: ["Laxmi T.", "Kavitha", "Swati", "Neha"], a: 1 },
+    { id: "y8",  type: "mc", t: "Who is this?", img: "photos/k08.jpg", o: ["Anjuli", "Neha", "Mussarat", "Pooja"], a: 1 },
+    { id: "y9",  type: "mc", t: "Who is this?", img: "photos/k09.jpg", o: ["Kevin", "Jaimin", "Aseem", "Arun"], a: 0 },
+    { id: "y10", type: "mc", t: "Who is this?", img: "photos/k10.jpg", o: ["Arun", "Sagar", "Pavan", "Srikant"], a: 3 },
+    { id: "y11", type: "mc", t: "Who is this?", img: "photos/k11.jpg", o: ["Swati", "Anuja", "Laxmi T.", "Kavitha"], a: 2 },
+    { id: "y12", type: "mc", t: "Free mark. One student handed in a photo from this decade. Who?", img: "photos/k12.jpg", o: ["Varun", "Varun's father", "A substitute teacher", "Chari Sir"], a: 0 }
+  ]},
+  { id: "superlatives", name: "Superlatives", sub: "From the attendance sheet: “In school I was voted most likely to…”", qs: [
+    { id: "v1", type: "mc", t: "Who was voted most likely to be a hair model?", o: ["Kavitha", "Anjuli", "Neha", "Pooja"], a: 0 },
+    { id: "v2", type: "mc", t: "Who was voted most likely to be in the Army?", o: ["Kevin", "Srikant", "Varun", "Sagar"], a: 1 },
+    { id: "v3", type: "mc", t: "Who was voted most likely to be a goon?", o: ["Yashas", "Jaimin", "Kevin", "Aseem"], a: 2 },
+    { id: "v4", type: "mc", t: "Who was voted most likely to not be in class?", o: ["Pooja", "Sagar", "Varun", "Laxmi T."], a: 0 },
+    { id: "v5", type: "mc", t: "Who was voted most likely to be fashionably late?", o: ["Anuja", "Aseem", "Arun", "Swati"], a: 1 },
+    { id: "v6", type: "mc", t: "Who was voted most likely to write?", o: ["The Lunch Lady", "Yashas", "Chari Sir", "Mussarat"], a: 2 }
+  ]}
+];
+const TIEBREAK = { t: "Tie-break, closest wins. How tall is the Statue of Liberty from the ground to the tip of the torch, in feet?", a: 305 };
+
+/* ---------- Drama class ---------- */
+const BRIEFS = [
+  { id: "career", name: "Career Day", from: "Any school, anywhere",
+    setup: "It is Career Day in Class 3-B. Two or three of you explain your real jobs to eight-year-olds. The rest of the house plays the children and keeps asking “but why?” until somebody cracks.",
+    beats: ["Each speaker gets 30 seconds to explain what they actually do all day", "The children ask why, three times each", "The class votes for the only job they would want"],
+    must: "One visual aid made from something in this room." },
+  { id: "staffroom", name: "The Staff Room", from: "Abbott Elementary",
+    setup: "A documentary crew, played by the tripod, is filming the teachers' lounge. The teachers are tired and they have opinions about the students at this party.",
+    beats: ["One teacher complains to camera about a real classmate, by name", "A new rule from Chari Sir is read out and everyone reacts to the lens", "Somebody admits they are not qualified to teach"],
+    must: "Three slow looks straight into the camera." },
+  { id: "detention", name: "Detention", from: "The Breakfast Club",
+    setup: "Five students, one Saturday. The brain, the athlete, the princess, the rebel and the odd one each confess what they did at this party to end up here.",
+    beats: ["Everyone refuses to talk", "One confession sets off all the others", "The whole group walks out together"],
+    must: "One confession that is true. End on a fist in the air." },
+  { id: "annualday", name: "Annual Day", from: "Every Indian school, and half of Bollywood",
+    setup: "It is the school's Annual Day function. The chief guest is two hours late, the emcee is stalling and the dance troupe knows exactly one step.",
+    beats: ["A welcome speech that will not end", "The chief guest arrives and thanks the wrong school", "The dance"],
+    must: "A dance to a song from tonight's playlist, and a vote of thanks." },
+  { id: "substitute", name: "The Substitute", from: "Key & Peele",
+    setup: "A substitute teacher takes roll call and loses control of the class in under three minutes.",
+    beats: ["Roll call, with every name wrong", "One student corrects the teacher and regrets it", "The class takes over"],
+    must: "Somebody gets sent to the principal's office." }
+];
+const CURVEBALLS = [
+  "One actor may only speak in questions.",
+  "Somebody must burst into tears, and mean it.",
+  "A ten-second Bollywood dance break, with no warning.",
+  "One character is clearly still on a work call.",
+  "Everything goes into slow motion for ten seconds when the Lunch Lady bangs her ladle.",
+  "One line must be delivered as a movie-trailer voiceover."
+];
+
+/* ---------- Awards ---------- */
+const AWARDS = [
+  { id: "overall", name: "Valedictorians", how: "Most marks overall", auto: "overall" },
+  { id: "quiz",    name: "Mathletes",      how: "Won the pop quiz", auto: "quiz" },
+  { id: "drama",   name: "Drama trophy",   how: "Best skit", auto: "drama" },
+  { id: "gym",     name: "Gym class heroes", how: "Won flip cup", auto: "gym" },
+  { id: "dressed", name: "Best dressed",   how: "Your call" },
+  { id: "actor",   name: "Best actor",     how: "Your call, from the skits" },
+  { id: "clown",   name: "Class clown",    how: "Your call" },
+  { id: "pet",     name: "Teacher's pet",  how: "Lunch Lady's call" },
+  { id: "detention", name: "Detention",    how: "Fewest marks overall", auto: "last" }
+];
+
+const SUPERLATIVES = [
+  ["Kavitha", "be a hair model"], ["Srikant", "be in the Army"], ["Kevin", "be a goon"], ["Pooja", "not be in class"],
+  ["Yashas", "succeed (believe it or not)"], ["Laxmi T.", "make friends wherever I go"], ["Neha", "be your friend"],
+  ["Sagar and Anuja", "get out of a ticket"], ["Anjuli", "succeed"], ["Aseem", "be fashionably late"], ["Vikas", "write"]
+];
+
+const PLAYLIST = [
+  "50 Cent, In Da Club", "Britney Spears, …Baby One More Time", "NSYNC, Bye Bye Bye", "Backstreet Boys, Larger Than Life",
+  "Shaggy, It Wasn't Me", "Ace of Base, The Sign", "Kelly Clarkson, Since U Been Gone", "Sisqó, Thong Song",
+  "The Game, Hate It or Love It", "Fabolous, Breathe", "Big Tymers, Get Your Roll On", "Bobby Valentino, Slow Down",
+  "Beastie Boys, Intergalactic", "Guns N' Roses, Paradise City", "Metallica, Nothing Else Matters",
+  "Disturbed, Down with the Sickness", "Dil Chahta Hai, title track"
+];
+
+(function () {
+  "use strict";
+
+  /* ---------- state: kept on this phone only ---------- */
+  var KEY = "bts-2026-v1", S;
+  function load() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    S = Object.assign({ me: null, myName: "", house: null, unlock: {}, quiz: null, drama: {}, mission: false, staff: false, stab: "run", host: {} }, raw || {});
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------- helpers ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var page = $("#page"), dlg = $("#dlg"), tabs = $("#tabs"), whoBtn = $("#whoBtn"), staffLink = $("#staffLink");
+  function guestById(id) { return GUESTS.filter(function (g) { return g.id === id; })[0] || null; }
+  function me() {
+    if (!S.me) return null;
+    if (S.me === "new") return { id: "new", n: S.myName || "New student", house: S.house || "red", job: null };
+    var g = guestById(S.me); if (!g) return null;
+    return Object.assign({}, g, { n: S.myName || g.n, house: S.house || g.house });
+  }
+  function hchip(h, text) { return '<span class="chip h-' + h + '">' + esc(text || HOUSES[h].name) + "</span>"; }
+  function fmtTime(hm) { var p = hm.split(":"), h = +p[0]; return (h % 12 || 12) + ":" + p[1] + (h >= 12 ? " PM" : " AM"); }
+  function fmtClock(d) { var h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h >= 12 ? " PM" : " AM"); }
+  function blockDate(hm) { var d = PARTY.date.split("-"), p = hm.split(":"); return new Date(+d[0], +d[1] - 1, +d[2], +p[0], +p[1], 0); }
+  function currentBlock(now) { for (var i = 0; i < BLOCKS.length; i++) { if (now >= blockDate(BLOCKS[i].start) && now < blockDate(BLOCKS[i].end)) return i; } return -1; }
+  function mmss(sec) { sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec / 60), s = sec % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+  function other(pair, x) { return pair[0] === x ? pair[1] : pair[0]; }
+  function ord(i) { return ["1st", "2nd", "3rd", "4th"][i]; }
+  function word(s) { try { return atob(s); } catch (e) { return ""; } }
+  var WORDS = { quiz: "QVBQTEU=", drama: "UlVMRVI=", staff: "UEFOQ0hB" };
+
+  /* ---------- school photos: yb.js holds them as reversed base64 text, so no image files sit in the repo ---------- */
+  var photoCache = {};
+  function photoSrc(path) {
+    var m = /k(\d+)\.jpg$/.exec(path || ""), i = m ? +m[1] - 1 : -1, YB = window.YB;
+    if (!YB || !YB[i]) return "";
+    return photoCache[i] || (photoCache[i] = "data:image/jpeg;base64," + YB[i].split("").reverse().join(""));
+  }
+  function photoTag(path, style) {
+    var src = photoSrc(path);
+    return src ? '<img src="' + src + '" alt="School photo of a classmate"' + (style ? ' style="' + style + '"' : "") + ">" : '<p class="muted small">The photo is loading. If it does not appear, reload the page.</p>';
+  }
+  window.addEventListener("yb", function () {
+    var onPhotos = (cur === "quiz" && S.quiz && !S.quiz.done && QUIZ[S.quiz.period || 0].id === "yearbook") || (cur === "staff" && S.staff && S.stab === "key");
+    if (onPhotos && dlg.hidden) render(true);
+  });
+
+  /* ---------- dialog ---------- */
+  function openDlg(html) { dlg.innerHTML = '<div class="card">' + html + "</div>"; dlg.hidden = false; var f = $("input,button", dlg); if (f) f.focus(); }
+  function closeDlg() { dlg.hidden = true; dlg.innerHTML = ""; }
+
+  /* ---------- routing ---------- */
+  var VIEWS = ["today", "house", "quiz", "drama", "gym", "staff"], cur = "today", lastView = null, timers = [];
+  function fromHash() { var h = ""; try { h = (location.hash || "").replace("#", ""); } catch (e) {} return VIEWS.indexOf(h) >= 0 ? h : null; }
+  function setHash(v) { try { if ((location.hash || "") !== "#" + v) location.hash = v; } catch (e) {} }
+  function go(v) { cur = v; setHash(v); render(); }
+  function clearTimers() { timers.forEach(clearInterval); timers = []; }
+
+  function render(keepScroll) {
+    clearTimers();
+    var m = me(), top = page.scrollTop;
+    whoBtn.hidden = !m;
+    if (m) whoBtn.textContent = m.n + " · " + HOUSES[m.house].name;
+    if (cur === "staff") { staffLink.textContent = m ? "Back to class" : "Sign in"; staffLink.setAttribute("href", "#today"); }
+    else { staffLink.textContent = "Staff"; staffLink.setAttribute("href", "#staff"); }
+    if (cur === "staff") { tabs.hidden = true; renderStaff(); }
+    else if (!m) { tabs.hidden = true; renderSignIn(); }
+    else {
+      tabs.hidden = false;
+      ({ today: renderToday, house: renderHouse, quiz: renderQuiz, drama: renderDrama, gym: renderGym })[cur](m);
+    }
+    $$("#tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === cur); });
+    page.scrollTop = (keepScroll && lastView === cur) ? top : 0;
+    lastView = cur;
+  }
+
+  /* ---------- sign in ---------- */
+  function byName(a, b) { return a.n.localeCompare(b.n); }
+  function nameBtn(g) { return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + esc(g.n) + "</button>"; }
+  function renderSignIn() {
+    var named = GUESTS.filter(function (g) { return !g.guest; }).sort(byName), plus = GUESTS.filter(function (g) { return g.guest; }).sort(byName);
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="board"><h1>Sign the attendance sheet</h1><p>Tap your name. The school will sort you into one of four houses.</p>' +
+      '<div class="chalkbox"><span class="yel">Sunday, December 13.</span> First bell at 4:30 PM. School is out at 8.<br><a href="' + PARTY.map + '" style="color:var(--chalk)">' + PARTY.where + "</a></div></section>" +
+      '<section class="card"><h2>Students</h2><div class="names">' + named.map(nameBtn).join("") + "</div>" +
+      "<h3>Came with a classmate?</h3><div class=\"names\">" + plus.map(nameBtn).join("") + "</div>" +
+      '<h3>Not on the list?</h3><button type="button" class="btn ghost" data-act="pick" data-id="new">I am a new student</button></section></div>';
+  }
+  function reveal() {
+    var m = me(), H = HOUSES[m.house];
+    openDlg('<div style="text-align:center;padding:24px 0"><h2>Sorting…</h2><p class="dots" style="margin-top:18px"><span></span><span></span><span></span><span></span></p></div>');
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    setTimeout(function () {
+      if (dlg.hidden) return;
+      dlg.innerHTML = '<div class="card reveal"><div class="band h-' + m.house + '"><p>' + esc(m.n) + ", you are in</p><h2>" + H.name + "</h2><p>" + H.nick + "</p></div>" +
+        '<div class="body"><dl class="kv"><dt>Base</dt><dd>' + H.base + ". Look for the " + m.house + " sign.</dd>" +
+        (m.job ? "<dt>Your job</dt><dd><b>" + JOBS[m.job].t + ".</b> " + JOBS[m.job].d + "</dd>" : "<dt>Your job</dt><dd>Ask your Captain where you are needed.</dd>") + "</dl>" +
+        '<button type="button" class="btn" data-act="enter">Enter school</button></div></div>';
+      var b = $("button", dlg); if (b) b.focus();
+    }, reduce ? 30 : 1400);
+  }
+
+  /* ---------- today ---------- */
+  function myIndex(m) { for (var i = 0; i < GUESTS.length; i++) if (GUESTS[i].id === m.id) return i; return (m.n.length * 7) % GUESTS.length; }
+  function renderToday(m) {
+    var H = HOUSES[m.house], now = new Date(), ci = currentBlock(now), idx = myIndex(m);
+    var first = blockDate(BLOCKS[0].start), last = blockDate(BLOCKS[BLOCKS.length - 1].end), nn;
+    if (now < first) nn = "<h1>First bell is at 4:30 PM</h1><p>Sunday, December 13. " + BLOCKS[0].guest + '</p><div class="chalkbox"><a href="' + PARTY.map + '" style="color:var(--chalk)">' + PARTY.where + "</a></div>";
+    else if (now >= last) nn = "<h1>School is out</h1><p>Thank you for coming. Homework: get home safely.</p>";
+    else {
+      var b = BLOCKS[ci], nx = BLOCKS[ci + 1];
+      nn = '<p class="yel">Now, until ' + fmtTime(b.end) + "</p><h1>" + b.name + "</h1><p>" + b.guest + "</p>" +
+        (nx ? '<div class="chalkbox">Next: ' + nx.name + " at " + fmtTime(nx.start) + "</div>" : "");
+    }
+    var paper = S.quiz && S.quiz.done ? quizScore().tot + " / " + QTOTAL : null;
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="board">' + nn + "</section>" +
+      '<section class="card idc"><div class="band h-' + m.house + '"><p>Student ID</p><h2>' + esc(m.n) + '</h2></div><div class="body"><dl class="kv">' +
+      "<dt>House</dt><dd>" + H.name + ", " + H.nick + "</dd><dt>Base</dt><dd>" + H.base + "</dd>" +
+      (m.job ? "<dt>Job</dt><dd><b>" + JOBS[m.job].t + ".</b> " + JOBS[m.job].d + "</dd>" : "") + "</dl></div></section>" +
+      '<section class="note"><h2>Secret homework</h2><p>' + MISSIONS[idx % MISSIONS.length] + '</p><p class="small" style="margin-top:6px">Done before report cards? Tell the Lunch Lady. It is worth a gold star for your house.</p>' +
+      '<label class="row small" style="margin-top:6px"><input type="checkbox" id="missionDone" data-ch="mission"' + (S.mission ? " checked" : "") + "> I did it</label></section>" +
+      '<section class="card"><h2>Timetable</h2><ul class="plain tt">' + BLOCKS.map(function (b, i) {
+        return '<li class="' + (i === ci ? "now" : "") + '"><span class="tm">' + fmtTime(b.start).replace(" PM", "") + "</span><span><b>" + b.name + '</b><br><span class="muted small">' + b.guest + "</span></span></li>";
+      }).join("") + '</ul><p class="muted small" style="margin-top:6px">Times are the plan. Chari Sir\'s bell is final.</p></section>' +
+      '<section class="card"><h2>The staff</h2><p><b>Chari Sir</b> teaches every subject and trusts nobody. He takes roll call, sets the quiz and hands out detention.</p>' +
+      '<p style="margin-top:6px"><b>The Lunch Lady</b> runs the cafeteria at the kitchen island. She takes bribes and referees flip cup.</p>' +
+      '<p class="muted small" style="margin-top:6px">School rules: attendance is mandatory, behavior is not. Cheating is allowed. Getting caught costs a gold star.</p></section>' +
+      '<section class="card"><h2>Report card</h2><dl class="kv"><dt>Student</dt><dd>' + esc(m.n) + "</dd><dt>House</dt><dd>" + H.name + "</dd>" +
+      (paper ? "<dt>Quiz paper</dt><dd>" + paper + " (handed in from this phone)</dd>" : "") +
+      "<dt>Homework</dt><dd>" + (S.mission ? "Handed in" : "Not handed in") + "</dd><dt>Conduct</dt><dd>“" + REMARKS[(idx * 3 + 1) % REMARKS.length] + "” <span class=\"muted\">Chari Sir</span></dd></dl>" +
+      '<p class="muted small" style="margin-top:6px">House marks are read out at 7:15.</p></section>' +
+      "</div>";
+  }
+
+  /* ---------- house ---------- */
+  var JOB_ORDER = ["captain", "director", "monitor", "clown", "pet", "cheer", null, "anchor"];
+  function rosterOf(h) {
+    var m = me(), list = GUESTS.filter(function (g) { return g.house === h && (!m || g.id !== m.id); });
+    if (m && m.house === h) list.push(m);
+    return list.sort(function (a, b) { return JOB_ORDER.indexOf(a.job || null) - JOB_ORDER.indexOf(b.job || null); });
+  }
+  function rosterList(h) {
+    var m = me();
+    return '<ul class="plain ros">' + rosterOf(h).map(function (g) {
+      var mine = m && g.id === m.id;
+      return "<li><span" + (mine ? ' class="me"' : "") + ">" + esc(g.n) + (mine ? " (you)" : "") + "</span>" + (g.job ? '<span class="chip">' + JOBS[g.job].t + "</span>" : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+  function renderHouse(m) {
+    var H = HOUSES[m.house];
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="card idc"><div class="band h-' + m.house + '"><p>Your house</p><h2>' + H.name + "</h2><p>" + H.nick + '</p></div><div class="body"><dl class="kv"><dt>Base</dt><dd>' + H.base + ". Look for the " + m.house + " sign.</dd>" +
+      (m.job ? "<dt>Your job</dt><dd><b>" + JOBS[m.job].t + ".</b> " + JOBS[m.job].d + "</dd>" : "") + "</dl></div></section>" +
+      '<section class="card"><h2>Class list</h2>' + rosterList(m.house) + '<p class="muted small" style="margin-top:8px">Someone missing? The house votes a stand-in for their job.</p></section>' +
+      '<section class="card"><h2>What each job does</h2><dl class="kv">' + Object.keys(JOBS).map(function (k) { return "<dt>" + JOBS[k].t + "</dt><dd>" + JOBS[k].d + "</dd>"; }).join("") + "</dl></section>" +
+      '<section class="card"><h2>The other houses</h2>' + HOUSE_IDS.filter(function (h) { return h !== m.house; }).map(function (h) {
+        return '<details style="padding:6px 0"><summary>' + hchip(h) + " " + HOUSES[h].nick + ", " + HOUSES[h].base.toLowerCase() + "</summary>" + rosterList(h) + "</details>";
+      }).join("") + "</section>" +
+      '<section class="card"><details><summary>Chari Sir moved me to another house</summary><div class="row" style="margin-top:10px">' + HOUSE_IDS.map(function (h) {
+        return '<button type="button" class="btn sm h-' + h + '" data-act="switch" data-house="' + h + '">' + HOUSES[h].name + "</button>";
+      }).join("") + '</div></details><p style="margin-top:10px"><button type="button" class="btn ghost sm" data-act="signout">This is not me. Sign out</button></p></section>' +
+      "</div>";
+  }
+
+  /* ---------- quiz ---------- */
+  var QALL = [], QN = {};
+  QUIZ.forEach(function (p, pi) { p.qs.forEach(function (q) { QALL.push(q); QN[q.id] = { p: pi, n: QALL.length }; }); });
+  var QTOTAL = QALL.length, BRIBES = 3;
+  function has(v) { return v != null && v !== ""; }
+  function isRight(q, v) {
+    if (!has(v)) return false;
+    if (q.type === "mc") return +v === q.a;
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+    return !isNaN(n) && Math.abs(n - q.a) < 1e-9;
+  }
+  function ansText(q) { return q.type === "mc" ? q.o[q.a] : String(q.a) + (q.unit ? " " + q.unit : ""); }
+  function quizScore() {
+    var tot = 0, per = QUIZ.map(function () { return 0; }), wrong = [];
+    QALL.forEach(function (q) { if (isRight(q, S.quiz.ans[q.id])) { tot++; per[QN[q.id].p]++; } else wrong.push(q); });
+    return { tot: tot, per: per, wrong: wrong };
+  }
+  function answered() { return QALL.filter(function (q) { return has(S.quiz.ans[q.id]); }).length; }
+  function quizLeft() { return PARTY.quizMinutes * 60 - (Date.now() - S.quiz.start) / 1000; }
+  function bribesLeft() { return BRIBES - Object.keys(S.quiz.cut || {}).length; }
+  function penaltyLines() {
+    if (!S.quiz || !S.quiz.done) return null;
+    var w = quizScore().wrong, a = w.filter(function (q) { return QN[q.id].p < 5; }), b = w.filter(function (q) { return QN[q.id].p >= 5; });
+    return a.concat(b).slice(0, 3).map(ansText);
+  }
+  var QUIZ_RULES = '<ul class="tight"><li>One paper per house, on the Captain\'s phone. Everyone else can read along on their own.</li>' +
+    "<li>" + PARTY.quizMinutes + " minutes and " + QTOTAL + " marks, in seven periods. The clock starts when the Captain opens the paper.</li>" +
+    "<li>Cheating is allowed. If Chari Sir catches you, your house loses a gold star.</li>" +
+    "<li>Three bribes per house. The Teacher's Pet pays the Lunch Lady a shot or a dare, and two wrong options get crossed out.</li>" +
+    "<li>Hand in, then show your screen to Chari Sir.</li></ul>";
+
+  function renderQuiz(m) {
+    if (!S.unlock.quiz) {
+      page.innerHTML = '<div class="wrap"><section class="board"><h1>Pencils down</h1><p>The paper opens when Chari Sir says the word.</p>' +
+        '<div class="chalkbox"><label class="lab" for="code" style="color:var(--chalk)">The word</label><div class="row"><input class="field" id="code" data-code="quiz" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;color:var(--ink)"><button type="button" class="btn" data-act="unlock" data-code="quiz">Open</button></div><p id="codeMsg" class="yel small" style="margin-top:6px" hidden>That is not the word. No talking.</p></div></section>' +
+        '<section class="card"><h2>How the pop quiz works</h2>' + QUIZ_RULES + "</section></div>";
+      return;
+    }
+    if (!S.quiz) {
+      page.innerHTML = '<div class="wrap"><section class="board"><h1>Pop quiz</h1><p>Is this the phone your house will hand in? The ' + PARTY.quizMinutes + '-minute clock starts when you tap.</p>' +
+        '<p style="margin-top:12px"><button type="button" class="btn" data-act="startquiz">Start the paper</button></p></section>' +
+        '<section class="card"><h2>Rules</h2>' + QUIZ_RULES + "</section></div>";
+      return;
+    }
+    if (!S.quiz.done && quizLeft() <= 0) { S.quiz.done = Date.now(); S.quiz.auto = true; save(); }
+    if (S.quiz.done) return renderResults(m);
+    renderPaper();
+  }
+
+  function qCard(q) {
+    var v = S.quiz.ans[q.id], cut = (S.quiz.cut || {})[q.id] || [], body;
+    if (q.type === "mc") {
+      var longOpt = q.o.some(function (o) { return o.length > 15; });
+      body = '<div class="opts' + (longOpt ? "" : " two") + '">' + q.o.map(function (o, i) {
+        var c = cut.indexOf(i) >= 0;
+        return '<button type="button" class="opt' + (has(v) && +v === i ? " sel" : "") + (c ? " cut" : "") + '" data-act="opt" data-q="' + q.id + '" data-i="' + i + '"' + (c ? " disabled" : "") + ">" + esc(o) + "</button>";
+      }).join("") + "</div>" +
+        (!cut.length && bribesLeft() > 0 ? '<button type="button" class="bribe" data-act="bribe" data-q="' + q.id + '">Bribe the Lunch Lady</button>' : "");
+    } else {
+      body = '<div><label class="lab" for="in-' + q.id + '">Your answer' + (q.unit ? ", in " + q.unit : "") + '</label><input class="field" id="in-' + q.id + '" data-in="ans" data-q="' + q.id + '" inputmode="decimal" autocomplete="off" value="' + esc(has(v) ? v : "") + '"></div>';
+    }
+    return '<section class="card q"><span class="qn">Question ' + QN[q.id].n + " of " + QTOTAL + '</span><p class="qt">' + esc(q.t) + "</p>" +
+      (q.rebus ? '<div class="rebus">' + esc(q.rebus[0]) + "<hr>" + esc(q.rebus[1]) + "</div>" : "") +
+      (q.img ? photoTag(q.img) : "") + body + "</section>";
+  }
+  function renderPaper() {
+    var qz = S.quiz, pi = qz.period || 0, P = QUIZ[pi], last = pi === QUIZ.length - 1, b = bribesLeft();
+    page.innerHTML = '<div class="wrap">' +
+      '<div class="qbar"><span class="clock" id="qclock">' + mmss(quizLeft()) + '</span><span id="qcount">' + answered() + " of " + QTOTAL + " answered</span><span>" + b + (b === 1 ? " bribe" : " bribes") + "</span></div>" +
+      '<div class="periods">' + QUIZ.map(function (p, i) { return '<button type="button" class="pchip' + (i === pi ? " on" : "") + '" data-act="period" data-i="' + i + '">' + (i + 1) + ". " + p.name + "</button>"; }).join("") + "</div>" +
+      '<section class="card"><h2>Period ' + (pi + 1) + ": " + P.name + '</h2><p class="muted">' + P.sub + "</p></section>" +
+      P.qs.map(qCard).join("") +
+      (last ? '<section class="card q"><span class="qn">Tie-break</span><p class="qt">' + esc(TIEBREAK.t) + '</p><div><label class="lab" for="tb">Your guess, in feet</label><input class="field" id="tb" data-in="tb" inputmode="decimal" autocomplete="off" value="' + esc(qz.tb || "") + '"></div></section>' : "") +
+      '<div class="row">' + (pi > 0 ? '<button type="button" class="btn ghost" data-act="period" data-i="' + (pi - 1) + '">Back</button>' : "") +
+      (last ? '<button type="button" class="btn red" data-act="handin">Hand in the paper</button>' : '<button type="button" class="btn" data-act="period" data-i="' + (pi + 1) + '">Next period</button>') + "</div></div>";
+    timers.push(setInterval(tickQuiz, 1000));
+  }
+  function tickQuiz() {
+    if (!S.quiz || S.quiz.done) return;
+    var left = quizLeft(), el = $("#qclock");
+    if (el) { el.textContent = mmss(left); if (left < 120) el.style.color = "#ff8a8a"; }
+    if (left <= 0) { S.quiz.done = Date.now(); S.quiz.auto = true; save(); closeDlg(); render(); }
+  }
+  function renderResults(m) {
+    var r = quizScore(), lines = penaltyLines();
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="card idc"><div class="band h-' + m.house + '"><p>' + HOUSES[m.house].name + ", paper handed in" + (S.quiz.auto ? " when the clock ran out" : "") + '</p><p class="score">' + r.tot + " / " + QTOTAL + '</p></div>' +
+      '<div class="body"><p><b>Show this screen to Chari Sir.</b></p><p>Tie-break guess: ' + (has(S.quiz.tb) ? esc(S.quiz.tb) + " feet" : "none") + "</p></div></section>" +
+      '<section class="card"><h2>Marks by period</h2><table class="t"><tbody>' + QUIZ.map(function (p, i) { return "<tr><td>" + (i + 1) + ". " + p.name + '</td><td class="n">' + r.per[i] + " / " + p.qs.length + "</td></tr>"; }).join("") + "</tbody></table></section>" +
+      (lines && lines.length ? '<section class="note"><h2>These follow you to Drama class</h2><p>Your skit must include these answers you got wrong, said out loud:</p><ul class="tight">' + lines.map(function (l) { return "<li>“" + esc(l) + "”</li>"; }).join("") + "</ul></section>" : "") +
+      '<section class="card"><details><summary>See every answer</summary><ul class="plain rev">' + QALL.map(function (q) {
+        var ok = isRight(q, S.quiz.ans[q.id]);
+        return "<li>" + (ok ? '<span class="tick">Right.</span> ' : '<span class="cross">Wrong.</span> ') + QN[q.id].n + ". " + esc(q.img ? "Photo" : q.t) + "<br><b>" + esc(ansText(q)) + "</b>" + (q.why ? ' <span class="muted small">' + esc(q.why) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></details></section></div>";
+  }
+
+  /* ---------- drama ---------- */
+  function rehLeft() { return PARTY.rehearseMinutes * 60 - (Date.now() - S.drama.t0) / 1000; }
+  function renderDrama(m) {
+    if (!S.unlock.drama) {
+      page.innerHTML = '<div class="wrap"><section class="board"><h1>Drama class</h1><p>The briefs are sealed until the Lunch Lady says the word.</p>' +
+        '<div class="chalkbox"><label class="lab" for="code" style="color:var(--chalk)">The word</label><div class="row"><input class="field" id="code" data-code="drama" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;color:var(--ink)"><button type="button" class="btn" data-act="unlock" data-code="drama">Open</button></div><p id="codeMsg" class="yel small" style="margin-top:6px" hidden>That is not the word.</p></div></section>' +
+        '<section class="card"><h2>What is coming</h2><ul class="tight"><li>Each house performs one skit: three minutes at most, at least three actors, everyone else is crew.</li><li>Houses choose a brief in the order they finished the quiz.</li><li>Ten minutes to rehearse during lunch. It is filmed.</li></ul></section></div>';
+      return;
+    }
+    var lines = penaltyLines(), run = !!S.drama.t0, left = run ? rehLeft() : PARTY.rehearseMinutes * 60;
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="board"><h1>Drama class</h1><p>Three minutes at most. At least three actors, everyone else is crew: narrator, sound effects, human props. It is being filmed, so play to the tripod.</p>' +
+      '<div class="chalkbox">Houses pick a brief in quiz order. The quiz winners hand one curveball to each rival house. Fourth place performs first.</div></section>' +
+      '<section class="card" style="text-align:center"><h2>Rehearsal clock</h2><p class="tclock" id="rclock">' + mmss(left) + '</p><div class="row" style="justify-content:center">' +
+      (run ? '<button type="button" class="btn ghost sm" data-act="rehreset">Reset</button>' : '<button type="button" class="btn" data-act="rehstart">Start ' + PARTY.rehearseMinutes + " minutes</button>") + "</div></section>" +
+      (lines && lines.length ? '<section class="note"><h2>From your quiz paper</h2><p>Your skit must include these answers you got wrong, said out loud:</p><ul class="tight">' + lines.map(function (l) { return "<li>“" + esc(l) + "”</li>"; }).join("") + "</ul></section>"
+        : '<section class="note"><h2>From your quiz paper</h2><p>The phone that handed in your paper lists three answers your house got wrong. All three must be said out loud in the skit.</p></section>') +
+      '<section class="card"><h2>The briefs</h2><p class="muted">Tap the one your house took.</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">' + BRIEFS.map(function (b) {
+        var mine = S.drama.brief === b.id;
+        return '<div class="brief' + (mine ? " mine" : "") + '"><h3>' + b.name + '</h3><p class="muted small">Borrowed from: ' + b.from + "</p><p>" + b.setup + '</p><ol class="tight">' + b.beats.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol><p style=\"margin-top:4px\"><b>Must include:</b> " + b.must + "</p>" +
+          '<p style="margin-top:8px"><button type="button" class="btn sm' + (mine ? "" : " ghost") + '" data-act="brief" data-id="' + b.id + '">' + (mine ? "This is ours" : "We took this one") + "</button></p></div>";
+      }).join("") + "</div></section>" +
+      '<section class="card"><h2>Curveballs</h2><p class="muted">The quiz winners give one of these to each rival house.</p><ol class="tight">' + CURVEBALLS.map(function (c) { return "<li>" + c + "</li>"; }).join("") + "</ol></section>" +
+      '<section class="card"><h2>How it is marked</h2><ul class="tight"><li>Chari Sir and the Lunch Lady each give a mark out of 10.</li><li>The class votes by cheering. The loudest cheer is worth 5 more. No cheering for yourself.</li><li>Leaving out a wrong answer or your curveball costs marks.</li></ul></section></div>';
+    if (run) timers.push(setInterval(function () { var el = $("#rclock"); if (el) { var l = rehLeft(); el.textContent = l > 0 ? mmss(l) : "Places!"; } }, 1000));
+  }
+
+  /* ---------- gym ---------- */
+  function renderGym(m) {
+    var line = rosterOf(m.house);
+    page.innerHTML = '<div class="wrap">' +
+      '<section class="board"><h1>Gym period</h1><p>Flip cup at the kitchen island. The Lunch Lady referees.</p><div class="chalkbox">Any drink counts. Water counts.</div></section>' +
+      '<section class="card"><h2>How to play</h2><ol class="tight"><li>Two houses line up on opposite sides of the island, one cup each.</li><li>On the whistle the first player drinks, sets the cup on the table edge and flips it until it lands upside down.</li><li>Only then may the next player drink. The first house to flip every cup wins.</li><li>A house that is a player short sends its Anchor twice.</li></ol></section>' +
+      '<section class="card"><h2>The bracket</h2><table class="t"><tbody><tr><td>Semi-final 1</td><td>1st in the standings v 4th</td></tr><tr><td>Semi-final 2</td><td>2nd v 3rd</td></tr><tr><td>Third place</td><td>The two losers</td></tr><tr><td>Final</td><td>The two winners</td></tr></tbody></table>' +
+      '<p class="muted small" style="margin-top:8px">Standings are quiz plus drama. Chari Sir reads out who plays whom.</p></section>' +
+      '<section class="note"><h2>Drama class follows you here</h2><p>The best skit starts its semi-final with one cup already flipped. The weakest skit\'s first player flips with the wrong hand.</p></section>' +
+      '<section class="card"><h2>' + HOUSES[m.house].name + " line-up</h2><ol class=\"tight\">" + line.map(function (g) { return "<li>" + esc(g.n) + (g.job === "captain" ? " (Captain, goes first)" : g.job === "anchor" ? " (Anchor, goes last)" : "") + "</li>"; }).join("") + "</ol></section></div>";
+  }
+
+  /* ---------- staff room ---------- */
+  var PTS = [40, 30, 20, 10];
+  function H0() { var h = S.host; ["quiz", "drama", "gym", "stars", "present", "move", "checks", "started", "awards"].forEach(function (k) { if (!h[k]) h[k] = {}; }); return h; }
+  function numOr(v) { if (!has(v)) return null; var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function tbd(r) { return r.tb == null ? 1e9 : Math.abs(r.tb - TIEBREAK.a); }
+  function quizRank() {
+    var h = H0(), rows = HOUSE_IDS.map(function (id) { var e = h.quiz[id] || {}; return { id: id, s: numOr(e.s), tb: numOr(e.tb) }; });
+    if (rows.some(function (r) { return r.s == null; })) return null;
+    rows.sort(function (a, b) { return (b.s - a.s) || (tbd(a) - tbd(b)); });
+    return rows.map(function (r) { return r.id; });
+  }
+  function dramaTotal(id) { var h = H0(), e = h.drama[id] || {}, c = numOr(e.c), l = numOr(e.l); if (c == null || l == null) return null; return c + l + (h.drama.vote === id ? 5 : 0); }
+  function dramaRank() {
+    var rows = HOUSE_IDS.map(function (id) { return { id: id, t: dramaTotal(id) }; });
+    if (rows.some(function (r) { return r.t == null; })) return null;
+    var qr = quizRank() || HOUSE_IDS;
+    rows.sort(function (a, b) { return (b.t - a.t) || (qr.indexOf(b.id) - qr.indexOf(a.id)); });
+    return rows.map(function (r) { return r.id; });
+  }
+  function totals(ranks) {
+    var t = {}, st = H0().stars;
+    HOUSE_IDS.forEach(function (id) { t[id] = (st[id] || 0) * 2; });
+    ranks.forEach(function (r) { if (r) r.forEach(function (id, i) { t[id] += PTS[i]; }); });
+    return t;
+  }
+  function orderBy(t, tie) { tie = tie || HOUSE_IDS; return HOUSE_IDS.slice().sort(function (a, b) { return (t[b] - t[a]) || (tie.indexOf(a) - tie.indexOf(b)); }); }
+  function liveSeeds() { var q = quizRank(), d = dramaRank(); if (!q || !d) return null; return orderBy(totals([q, d]), d); }
+  function gymState() {
+    var g = H0().gym, s = g.seeds || liveSeeds(); if (!s) return null;
+    var sf1 = [s[0], s[3]], sf2 = [s[1], s[2]];
+    var w1 = sf1.indexOf(g.sf1) >= 0 ? g.sf1 : null, w2 = sf2.indexOf(g.sf2) >= 0 ? g.sf2 : null;
+    var fin = w1 && w2 ? [w1, w2] : null, thd = w1 && w2 ? [other(sf1, w1), other(sf2, w2)] : null;
+    var wf = fin && fin.indexOf(g.final) >= 0 ? g.final : null, wt = thd && thd.indexOf(g.third) >= 0 ? g.third : null;
+    return { sf1: sf1, sf2: sf2, fin: fin, thd: thd, w: { sf1: w1, sf2: w2, final: wf, third: wt }, rank: wf && wt ? [wf, other(fin, wf), wt, other(thd, wt)] : null };
+  }
+  function names(arr) { return arr.map(function (id) { return HOUSES[id].name.replace(" House", ""); }).join(", "); }
+  function nm(id) { return HOUSES[id].name.replace(" House", ""); }
+
+  function renderStaff() {
+    if (!S.staff) {
+      page.innerHTML = '<div class="wrap"><section class="board"><h1>Staff room</h1><p>Teachers only. Students caught in here get detention.</p>' +
+        '<div class="chalkbox"><label class="lab" for="code" style="color:var(--chalk)">Staff password</label><div class="row"><input class="field" id="code" data-code="staff" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;color:var(--ink)"><button type="button" class="btn" data-act="unlock" data-code="staff">Enter</button></div><p id="codeMsg" class="yel small" style="margin-top:6px" hidden>Wrong password. Back to class.</p></div></section></div>';
+      return;
+    }
+    var T = [["run", "Run of show"], ["score", "Scoreboard"], ["roll", "Roll call"], ["key", "Answer key"], ["awards", "Awards"]];
+    page.innerHTML = '<div class="wrap wide"><div class="stabs">' + T.map(function (t) { return '<button type="button" class="pchip' + (S.stab === t[0] ? " on" : "") + '" data-act="stab" data-t="' + t[0] + '">' + t[1] + "</button>"; }).join("") + '</div><div id="sbody" style="display:flex;flex-direction:column;gap:16px"></div></div>';
+    ({ run: staffRun, score: staffScore, roll: staffRoll, key: staffKey, awards: staffAwards })[S.stab]($("#sbody"));
+  }
+
+  /* run of show */
+  function activeBlock() { var st = H0().started, a = -1; BLOCKS.forEach(function (b, i) { if (st[b.id]) a = i; }); return a; }
+  function durMin(b) { return (blockDate(b.end) - blockDate(b.start)) / 60000; }
+  function runStatus() {
+    var a = activeBlock(); if (a < 0) return "Nothing started yet. Tap Start on Homeroom when the first guest walks in.";
+    var b = BLOCKS[a], t0 = H0().started[b.id], late = Math.round((t0 - blockDate(b.start)) / 60000), left = durMin(b) * 60 - (Date.now() - t0) / 1000;
+    var lateTxt = Math.abs(late) > 90 ? "" : late > 1 ? ", " + late + " min behind the plan" : late < -1 ? ", " + (-late) + " min ahead of the plan" : ", on time";
+    return "<b>" + b.name + "</b> started at " + fmtClock(new Date(t0)) + lateTxt + ". " + (left > 0 ? mmss(left) + " left." : "Over by " + mmss(-left) + ". Move on.") +
+      (BLOCKS[a + 1] ? " Next: " + BLOCKS[a + 1].name + "." : "");
+  }
+  function staffRun(el) {
+    var h = H0(), a = activeBlock();
+    el.innerHTML = '<section class="board"><h1>Run of show</h1><p id="runstat">' + runStatus() + "</p>" +
+      '<div class="chalkbox small">Red: sofa 1. Blue: sofa 2. Green: the nook. Yellow: the pool table. Cafeteria and flip cup: the kitchen island. Stage and tripod: in front of the sofas. Class photo: the rooftop.</div></section>' +
+      '<section class="card"><h2>The chain</h2><ol class="tight"><li><b>Homeroom</b> forms the houses and gets the yearbook wall studied. The wall is 12 marks of the quiz.</li><li><b>The quiz</b> ranking sets who picks a skit first, who deals the curveballs, and which wrong answers each house must say on stage.</li><li><b>Quiz plus drama</b> seeds flip cup. The best skit gets a head start and the weakest flips wrong-handed.</li><li><b>All three, plus gold stars,</b> decide the trophies and who gets detention.</li></ol></section>' +
+      '<div class="flow">' + BLOCKS.map(function (b, i) {
+        var st = h.started[b.id], ck = h.checks[b.id] || {};
+        return '<section class="card blk' + (i === a ? " now" : "") + '"><div class="hd"><div><span class="tm">' + fmtTime(b.start) + " to " + fmtTime(b.end) + "</span><h2>" + b.name + '</h2><p class="muted small">' + b.where + ". Lead: " + b.lead + ".</p></div>" +
+          '<div class="row">' + (b.code ? '<span class="small">Say the word</span> <span class="code">' + b.code + "</span>" : "") +
+          (st ? '<button type="button" class="btn ghost sm" data-act="unstart" data-id="' + b.id + '">Started ' + fmtClock(new Date(st)) + ". Undo</button>" : '<button type="button" class="btn sm" data-act="start" data-id="' + b.id + '">Start</button>') + "</div></div>" +
+          (b.setup.length ? "<h3>Do</h3>" + b.setup.map(function (s, j) { return '<label><input type="checkbox" id="ck-' + b.id + "-" + j + '" data-ch="check" data-b="' + b.id + '" data-j="' + j + '"' + (ck[j] ? " checked" : "") + "><span>" + s + "</span></label>"; }).join("") : "") +
+          (b.say.length ? "<h3>Say</h3><ul class=\"tight\">" + b.say.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>" : "") +
+          (b.makes.length ? '<h3>Comes out of it</h3><div class="row">' + b.makes.map(function (x) { return '<span class="chip">' + x + "</span>"; }).join("") + "</div>" : "") +
+          "</section>" + (b.feeds ? '<p class="feeds"><b>Feeds ' + BLOCKS[i + 1].name + ":</b> " + b.feeds + "</p>" : (i < BLOCKS.length - 1 ? '<p class="feeds"></p>' : ""));
+      }).join("") + "</div>" +
+      '<section class="card"><h2>Trying it out?</h2><p>Each phone keeps its own sign-in, quiz paper and scores. Nothing you do on this phone shows up on anyone else\'s.</p><p style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="fullreset">Reset this phone to brand new</button></p></section>' +
+      '<section class="card"><details><summary>Playlist requests from the attendance sheet</summary><ul class="tight">' + PLAYLIST.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></details></section>";
+    timers.push(setInterval(function () { var e = $("#runstat"); if (e) e.innerHTML = runStatus(); }, 1000));
+  }
+
+  /* scoreboard */
+  function standingsHTML() {
+    var q = quizRank(), d = dramaRank(), gs = gymState(), g = gs && gs.rank, t = totals([q, d, g]), o = orderBy(t, g || d || q);
+    var st = H0().stars, pq = {}, pd = {}, pg = {};
+    if (q) q.forEach(function (id, i) { pq[id] = PTS[i]; }); if (d) d.forEach(function (id, i) { pd[id] = PTS[i]; }); if (g) g.forEach(function (id, i) { pg[id] = PTS[i]; });
+    var next = [];
+    if (!q) next.push("Type in the four quiz scores to get the skit pick order.");
+    else next.push("<b>Skit pick order:</b> " + names(q) + ". " + nm(q[0]) + " hands one curveball to each rival. <b>On stage:</b> " + names(q.slice().reverse()) + ".");
+    if (q && !d) next.push("Mark all four skits to seed flip cup.");
+    if (d && gs) next.push("<b>Flip cup:</b> semi 1 is " + nm(gs.sf1[0]) + " v " + nm(gs.sf1[1]) + ", semi 2 is " + nm(gs.sf2[0]) + " v " + nm(gs.sf2[1]) + ". " + nm(d[0]) + " starts with one cup already flipped. " + nm(d[3]) + "'s first player flips wrong-handed.");
+    if (g) next.push("<b>Trophies:</b> Valedictorians " + nm(o[0]) + ", Mathletes " + nm(q[0]) + ", Drama " + nm(d[0]) + ", Gym class heroes " + nm(g[0]) + ". <b>Detention:</b> " + nm(o[3]) + ".");
+    return '<ul class="plain stand">' + o.map(function (id, i) {
+      return "<li><span>" + ord(i) + "</span><span>" + hchip(id) + ' <span class="muted small">quiz ' + (pq[id] || 0) + ", drama " + (pd[id] || 0) + ", gym " + (pg[id] || 0) + ", stars " + (st[id] || 0) + '</span></span><span class="pts">' + t[id] + "</span></li>";
+    }).join("") + '</ul><h3>What this decides</h3><ul class="tight">' + next.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+  }
+  function quizResHTML() { var q = quizRank(); return q ? q.map(function (id, i) { return ord(i) + " " + nm(id) + " (" + PTS[i] + ")"; }).join(", ") : "Waiting for all four scores."; }
+  function dramaResHTML() { var d = dramaRank(); return d ? d.map(function (id, i) { return ord(i) + " " + nm(id) + " (" + dramaTotal(id) + " marks, " + PTS[i] + " points)"; }).join(", ") : "Waiting for both judges on all four skits."; }
+  function gymHTML() {
+    var gs = gymState(); if (!gs) return '<p class="muted">The bracket appears once the quiz and all four skits are marked.</p>';
+    function match(key, label, pair) {
+      if (!pair) return '<div class="match"><span style="min-width:104px">' + label + '</span><span class="muted">Waiting for the semi-finals</span></div>';
+      return '<div class="match"><span style="min-width:104px">' + label + "</span>" + pair.map(function (id) { return '<button type="button" class="pick h-' + id + (gs.w[key] === id ? " win" : "") + '" data-act="gympick" data-k="' + key + '" data-h="' + id + '">' + nm(id) + (gs.w[key] === id ? " won" : "") + "</button>"; }).join('<span class="muted">v</span>') + "</div>";
+    }
+    return '<p class="muted small">Tap the winner of each match.</p>' + match("sf1", "Semi-final 1", gs.sf1) + match("sf2", "Semi-final 2", gs.sf2) + match("third", "Third place", gs.thd) + match("final", "Final", gs.fin) +
+      (gs.rank ? "<p style=\"margin-top:6px\">" + gs.rank.map(function (id, i) { return ord(i) + " " + nm(id) + " (" + PTS[i] + ")"; }).join(", ") + "</p>" : "") +
+      '<p style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="gymreset">Reset the bracket</button></p>';
+  }
+  function sbRefresh() {
+    var a = $("#sb-quiz"), b = $("#sb-drama"), c = $("#sb-gym"), d = $("#sb-stand"), e = $("#sb-stars");
+    if (a) a.innerHTML = quizResHTML(); if (b) b.innerHTML = dramaResHTML(); if (c) c.innerHTML = gymHTML(); if (d) d.innerHTML = standingsHTML();
+    if (e) e.innerHTML = starsHTML();
+  }
+  function starsHTML() {
+    var st = H0().stars;
+    return HOUSE_IDS.map(function (id) { return '<div class="match">' + hchip(id) + '<button type="button" class="btn ghost sm" data-act="star" data-h="' + id + '" data-d="-1" aria-label="Take a star from ' + nm(id) + '">−</button><b style="min-width:28px;text-align:center">' + (st[id] || 0) + '</b><button type="button" class="btn sm" data-act="star" data-h="' + id + '" data-d="1" aria-label="Give a star to ' + nm(id) + '">+</button></div>'; }).join("");
+  }
+  function staffScore(el) {
+    var h = H0();
+    el.innerHTML = '<p class="muted small">Scores are saved on this phone only. Keep the scoreboard on one phone all night.</p><div class="cols"><div style="display:flex;flex-direction:column;gap:16px">' +
+      '<section class="card"><h2>1. Pop quiz</h2><table class="t"><thead><tr><th>House</th><th>Score of ' + QTOTAL + "</th><th>Tie-break guess</th></tr></thead><tbody>" + HOUSE_IDS.map(function (id) {
+        var e = h.quiz[id] || {};
+        return "<tr><td>" + hchip(id) + '</td><td><input class="num" id="qs-' + id + '" aria-label="' + nm(id) + ' quiz score" data-in="hq" data-h="' + id + '" data-f="s" inputmode="numeric" value="' + esc(has(e.s) ? e.s : "") + '"></td><td><input class="num" id="qt-' + id + '" aria-label="' + nm(id) + ' tie-break guess" data-in="hq" data-h="' + id + '" data-f="tb" inputmode="numeric" value="' + esc(has(e.tb) ? e.tb : "") + '"></td></tr>';
+      }).join("") + '</tbody></table><p class="small" id="sb-quiz" style="margin-top:8px"></p><p class="muted small">Equal scores go to the guess closest to ' + TIEBREAK.a + " feet.</p></section>" +
+      '<section class="card"><h2>2. Drama class</h2><table class="t"><thead><tr><th>House</th><th>Chari Sir, of 10</th><th>Lunch Lady, of 10</th><th>Class vote</th></tr></thead><tbody>' + HOUSE_IDS.map(function (id) {
+        var e = h.drama[id] || {};
+        return "<tr><td>" + hchip(id) + '</td><td><input class="num" id="dc-' + id + '" aria-label="' + nm(id) + ' mark from Chari Sir" data-in="hd" data-h="' + id + '" data-f="c" inputmode="numeric" value="' + esc(has(e.c) ? e.c : "") + '"></td><td><input class="num" id="dl-' + id + '" aria-label="' + nm(id) + ' mark from the Lunch Lady" data-in="hd" data-h="' + id + '" data-f="l" inputmode="numeric" value="' + esc(has(e.l) ? e.l : "") + '"></td><td><input type="radio" name="vote" id="dv-' + id + '" aria-label="' + nm(id) + ' won the class vote" data-ch="vote" value="' + id + '"' + (h.drama.vote === id ? " checked" : "") + ' style="width:22px;height:22px"></td></tr>';
+      }).join("") + '</tbody></table><p class="small" id="sb-drama" style="margin-top:8px"></p><p class="muted small">The class vote adds 5 marks. A tie goes to the house that did worse in the quiz.</p></section>' +
+      '<section class="card"><h2>3. Flip cup</h2><div id="sb-gym"></div></section></div>' +
+      '<div style="display:flex;flex-direction:column;gap:16px"><section class="card"><h2>Standings</h2><div id="sb-stand"></div></section>' +
+      '<section class="card"><h2>Gold stars</h2><p class="muted small">Two marks each. Homework done, a good tip-off, style. Take one away for getting caught.</p><div id="sb-stars"></div></section>' +
+      '<section class="card"><details><summary>Start again</summary><p style="margin-top:8px"><button type="button" class="btn red sm" data-act="hostreset">Clear scores, roll call and timers on this phone</button></p></details></section></div></div>';
+    sbRefresh();
+  }
+
+  /* roll call */
+  function hostHouse(g) { return H0().move[g.id] || g.house; }
+  function staffRoll(el) {
+    var h = H0(), count = {}, total = 0;
+    HOUSE_IDS.forEach(function (id) { count[id] = 0; });
+    GUESTS.forEach(function (g) { if (h.present[g.id]) { count[hostHouse(g)]++; total++; } });
+    var mx = HOUSE_IDS.slice().sort(function (a, b) { return count[b] - count[a]; }), big = mx[0], small = mx[3];
+    var tip = total === 0 ? "Tick each student as they answer “present, sir”." : count[big] - count[small] >= 2 ? nm(big) + " has " + (count[big] - count[small]) + " more than " + nm(small) + ". Once everyone is ticked, move a student from " + nm(big) + " to " + nm(small) + " and have them tap Switch house on their own phone." : "The houses are even.";
+    el.innerHTML = '<section class="board"><h1>Roll call</h1><p>' + total + " of " + GUESTS.length + " present. " + HOUSE_IDS.map(function (id) { return nm(id) + " " + count[id]; }).join(", ") + '.</p><div class="chalkbox">' + tip + "</div></section>" +
+      '<div class="cols">' + HOUSE_IDS.map(function (id) {
+        return '<section class="card"><h2>' + hchip(id) + " " + HOUSES[id].nick + '</h2><p class="muted small">' + HOUSES[id].base + '</p><ul class="plain rc">' + GUESTS.filter(function (g) { return hostHouse(g) === id; }).map(function (g) {
+          return '<li><input type="checkbox" id="pr-' + g.id + '" data-ch="present" data-id="' + g.id + '"' + (h.present[g.id] ? " checked" : "") + '><label for="pr-' + g.id + '">' + esc(g.n) + ' <span class="muted small">' + JOBS[g.job].t + '</span></label><select aria-label="House for ' + esc(g.n) + '" data-ch="move" data-id="' + g.id + '">' + HOUSE_IDS.map(function (x) { return '<option value="' + x + '"' + (x === id ? " selected" : "") + ">" + nm(x) + "</option>"; }).join("") + "</select></li>";
+        }).join("") + "</ul></section>";
+      }).join("") + "</div>" +
+      '<p class="muted small">Moves you make here change this list only. Each student switches house on their own phone, under House.</p>';
+  }
+
+  /* answer key */
+  function staffKey(el) {
+    el.innerHTML = '<section class="board"><h1>Answer key</h1><p>' + QTOTAL + " marks. Unlock word: " + word(WORDS.quiz) + ". Tie-break: " + TIEBREAK.a + " feet.</p></section>" +
+      '<div class="cols">' + QUIZ.map(function (p, i) {
+        return '<section class="card"><h2>' + (i + 1) + ". " + p.name + '</h2><ul class="plain rev">' + p.qs.map(function (q) {
+          return "<li>" + QN[q.id].n + ". " + (q.img ? photoTag(q.img, "height:64px;vertical-align:middle;border:1px solid var(--ink);border-radius:4px") + " " : esc(q.t) + "<br>") + "<b>" + esc(ansText(q)) + "</b>" + (q.why ? ' <span class="muted small">' + esc(q.why) + "</span>" : "") + "</li>";
+        }).join("") + "</ul></section>";
+      }).join("") + "</div>";
+  }
+
+  /* awards */
+  function staffAwards(el) {
+    var h = H0(), q = quizRank(), d = dramaRank(), gs = gymState(), g = gs && gs.rank, o = g ? orderBy(totals([q, d, g]), g) : null;
+    var auto = { quiz: q && q[0], drama: d && d[0], gym: g && g[0], overall: o && o[0], last: o && o[3] };
+    el.innerHTML = '<section class="board"><h1>Awards</h1><p>House trophies fill in from the Scoreboard. Type the individual winners as you spot them.</p></section>' +
+      '<section class="card"><table class="t"><thead><tr><th>Award</th><th>Goes to</th></tr></thead><tbody>' + AWARDS.map(function (a) {
+        var cell = a.auto ? (auto[a.auto] ? hchip(auto[a.auto]) : '<span class="muted">Decided on the Scoreboard</span>') : '<input class="field" style="font-size:18px;padding:6px 10px" id="aw-' + a.id + '" aria-label="' + a.name + ' winner" data-in="award" data-id="' + a.id + '" value="' + esc(h.awards[a.id] || "") + '" placeholder="Name">';
+        return "<tr><td>" + a.name + '<br><span class="muted small">' + a.how + "</span></td><td>" + cell + "</td></tr>";
+      }).join("") + "</tbody></table></section>" +
+      '<section class="card"><h2>Detention</h2><p>The last house stands, recites “I will not do shots in class” three times, then crosses out the “not”.</p></section>' +
+      '<section class="card"><details><summary>Every “voted most likely to” from the attendance sheet</summary><ul class="tight">' + SUPERLATIVES.map(function (s) { return "<li>" + esc(s[0]) + ": " + esc(s[1]) + "</li>"; }).join("") + "</ul></details></section>";
+  }
+
+  /* ---------- actions ---------- */
+  var actions = {
+    pick: function (el) {
+      var id = el.getAttribute("data-id"), g = guestById(id);
+      if (id === "new") {
+        openDlg('<h2>New student</h2><p>Ask the Lunch Lady which house has a spare seat, then pick it here.</p><div><label class="lab" for="nm">Your first name</label><input class="field" id="nm" maxlength="24" autocomplete="given-name"></div>' +
+          '<div class="row">' + HOUSE_IDS.map(function (h) { return '<button type="button" class="btn sm h-' + h + '" data-act="join" data-id="new" data-house="' + h + '">' + HOUSES[h].name + "</button>"; }).join("") + '</div><button type="button" class="btn ghost sm" data-act="close">Cancel</button>');
+      } else if (g.guest) {
+        openDlg("<h2>" + esc(g.n) + '</h2><div><label class="lab" for="nm">Your first name</label><input class="field" id="nm" maxlength="24" autocomplete="given-name"></div>' +
+          '<div class="row"><button type="button" class="btn" data-act="join" data-id="' + id + '">Sort me</button><button type="button" class="btn ghost" data-act="close">Not me</button></div>');
+      } else {
+        openDlg("<h2>You are " + esc(g.n) + '?</h2><p class="muted">Signing in as someone else is cheating. Cheating is allowed.</p>' +
+          '<div class="row"><button type="button" class="btn" data-act="join" data-id="' + id + '">Yes, sort me</button><button type="button" class="btn ghost" data-act="close">Not me</button></div>');
+      }
+    },
+    join: function (el) {
+      var nmEl = $("#nm", dlg), name = nmEl ? nmEl.value.trim() : "";
+      if (nmEl && !name) { nmEl.placeholder = "Type your name first"; nmEl.focus(); return; }
+      S.me = el.getAttribute("data-id"); S.myName = name; S.house = el.getAttribute("data-house") || null; save();
+      reveal();
+    },
+    enter: function () { closeDlg(); go("today"); },
+    close: function () { closeDlg(); },
+    who: function () {
+      var m = me(); if (!m) return;
+      openDlg("<h2>" + esc(m.n) + "</h2><p>" + HOUSES[m.house].name + ", " + HOUSES[m.house].nick + ".</p>" +
+        '<div class="row"><button type="button" class="btn" data-act="close">Carry on</button><button type="button" class="btn ghost" data-act="signout">This is not me. Sign out</button></div>');
+    },
+    signout: function () {
+      openDlg('<h2>Sign out?</h2><p>This phone forgets who you are. A quiz paper started on this phone stays on it.</p><div class="row"><button type="button" class="btn red" data-act="signout2">Sign out</button><button type="button" class="btn ghost" data-act="close">Stay</button></div>');
+    },
+    signout2: function () { S.me = null; S.myName = ""; S.house = null; S.mission = false; save(); closeDlg(); go("today"); },
+    "switch": function (el) { var h = el.getAttribute("data-house"), g = guestById(S.me); S.house = g && g.house === h ? null : h; save(); render(); },
+    unlock: function (el) {
+      var k = el.getAttribute("data-code"), inp = $("#code"), v = (inp ? inp.value : "").trim().toUpperCase();
+      if (v === word(WORDS[k])) { if (k === "staff") S.staff = true; else S.unlock[k] = true; save(); render(); }
+      else { var msg = $("#codeMsg"); if (msg) msg.hidden = false; if (inp) { inp.value = ""; inp.focus(); } }
+    },
+    startquiz: function () { S.quiz = { start: Date.now(), ans: {}, cut: {}, tb: "", period: 0, done: null }; save(); render(); },
+    period: function (el) { S.quiz.period = +el.getAttribute("data-i"); save(); render(); },
+    opt: function (el) {
+      var q = el.getAttribute("data-q"), i = +el.getAttribute("data-i");
+      S.quiz.ans[q] = i; save();
+      $$(".opt", el.parentNode).forEach(function (b) { b.classList.toggle("sel", b === el); });
+      var c = $("#qcount"); if (c) c.textContent = answered() + " of " + QTOTAL + " answered";
+    },
+    bribe: function (el) {
+      var q = el.getAttribute("data-q"), left = bribesLeft();
+      openDlg("<h2>Bribe the Lunch Lady</h2><p>Your Teacher's Pet goes to the kitchen island and pays her a shot or a dare. Then she crosses out two wrong answers.</p><p class=\"muted\">" + left + (left === 1 ? " bribe" : " bribes") + " left on this paper.</p>" +
+        '<div class="row"><button type="button" class="btn" data-act="bribe2" data-q="' + q + '">She has been paid</button><button type="button" class="btn ghost" data-act="close">Not yet</button></div>');
+    },
+    bribe2: function (el) {
+      var id = el.getAttribute("data-q"), q = QALL.filter(function (x) { return x.id === id; })[0];
+      var wrong = q.o.map(function (_, i) { return i; }).filter(function (i) { return i !== q.a; });
+      wrong.splice(Math.floor(Math.random() * wrong.length), 1);
+      S.quiz.cut = S.quiz.cut || {}; S.quiz.cut[id] = wrong;
+      if (wrong.indexOf(+S.quiz.ans[id]) >= 0 && has(S.quiz.ans[id])) delete S.quiz.ans[id];
+      save(); closeDlg(); render(true);
+    },
+    handin: function () {
+      var n = answered();
+      openDlg("<h2>Hand in the paper?</h2><p>" + n + " of " + QTOTAL + " answered" + (n < QTOTAL ? ". Blank answers score nothing" : "") + ". You cannot change anything after this.</p>" +
+        '<div class="row"><button type="button" class="btn red" data-act="handin2">Hand it in</button><button type="button" class="btn ghost" data-act="close">Keep working</button></div>');
+    },
+    handin2: function () { S.quiz.done = Date.now(); save(); closeDlg(); render(); },
+    brief: function (el) { var id = el.getAttribute("data-id"); S.drama.brief = S.drama.brief === id ? null : id; save(); render(true); },
+    rehstart: function () { S.drama.t0 = Date.now(); save(); render(true); },
+    rehreset: function () { S.drama.t0 = null; save(); render(true); },
+    stab: function (el) { S.stab = el.getAttribute("data-t"); save(); render(); },
+    start: function (el) { H0().started[el.getAttribute("data-id")] = Date.now(); save(); render(true); },
+    unstart: function (el) { delete H0().started[el.getAttribute("data-id")]; save(); render(true); },
+    star: function (el) { var st = H0().stars, id = el.getAttribute("data-h"); st[id] = (st[id] || 0) + (+el.getAttribute("data-d")); save(); sbRefresh(); },
+    gympick: function (el) { var g = H0().gym; if (!g.seeds) g.seeds = liveSeeds(); g[el.getAttribute("data-k")] = el.getAttribute("data-h"); save(); sbRefresh(); },
+    gymreset: function () { S.host.gym = {}; save(); sbRefresh(); },
+    hostreset: function () {
+      openDlg('<h2>Clear the staff data?</h2><p>Scores, stars, roll call, ticks and timers on this phone are wiped. Student phones are not touched.</p><div class="row"><button type="button" class="btn red" data-act="hostreset2">Clear it</button><button type="button" class="btn ghost" data-act="close">Keep it</button></div>');
+    },
+    hostreset2: function () { S.host = {}; save(); closeDlg(); render(); },
+    fullreset: function () {
+      openDlg('<h2>Reset this phone?</h2><p>It forgets the sign-in, the quiz paper, the unlock words, the staff password and every score saved on it. Other phones are not touched.</p><div class="row"><button type="button" class="btn red" data-act="fullreset2">Reset this phone</button><button type="button" class="btn ghost" data-act="close">Keep it</button></div>');
+    },
+    fullreset2: function () { try { localStorage.removeItem(KEY); } catch (e) {} load(); closeDlg(); go("today"); }
+  };
+  var inputs = {
+    ans: function (t) { S.quiz.ans[t.getAttribute("data-q")] = t.value; save(); var c = $("#qcount"); if (c) c.textContent = answered() + " of " + QTOTAL + " answered"; },
+    tb: function (t) { S.quiz.tb = t.value; save(); },
+    hq: function (t) { var h = H0(), id = t.getAttribute("data-h"); h.quiz[id] = h.quiz[id] || {}; h.quiz[id][t.getAttribute("data-f")] = t.value; save(); sbRefresh(); },
+    hd: function (t) { var h = H0(), id = t.getAttribute("data-h"); h.drama[id] = h.drama[id] || {}; h.drama[id][t.getAttribute("data-f")] = t.value; save(); sbRefresh(); },
+    award: function (t) { H0().awards[t.getAttribute("data-id")] = t.value; save(); }
+  };
+  var changes = {
+    mission: function (t) { S.mission = t.checked; save(); render(true); },
+    check: function (t) { var h = H0(), b = t.getAttribute("data-b"); h.checks[b] = h.checks[b] || {}; h.checks[b][t.getAttribute("data-j")] = t.checked; save(); },
+    vote: function (t) { H0().drama.vote = t.value; save(); sbRefresh(); },
+    present: function (t) { H0().present[t.getAttribute("data-id")] = t.checked; save(); render(true); },
+    move: function (t) { var g = guestById(t.getAttribute("data-id")), h = H0(); if (t.value === g.house) delete h.move[g.id]; else h.move[g.id] = t.value; save(); render(true); }
+  };
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t === dlg) { closeDlg(); return; }
+    var a = t.closest && t.closest("#tabs a, #staffLink");
+    if (a) { e.preventDefault(); go(a.getAttribute("href").slice(1)); return; }
+    var el = t.closest && t.closest("[data-act]");
+    if (el && !el.disabled) { var f = actions[el.getAttribute("data-act")]; if (f) f(el); }
+  });
+  document.addEventListener("input", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-in"); if (k && inputs[k]) inputs[k](e.target); });
+  document.addEventListener("change", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-ch"); if (k && changes[k]) changes[k](e.target); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !dlg.hidden) closeDlg();
+    if (e.key === "Enter" && e.target.id === "code") { var b = $('[data-act="unlock"]'); if (b) b.click(); }
+    if (e.key === "Enter" && e.target.id === "nm") { var j = $('[data-act="join"]', dlg); if (j && !j.getAttribute("data-house")) j.click(); }
+  });
+  whoBtn.setAttribute("data-act", "who");
+  window.addEventListener("hashchange", function () { var v = fromHash(); if (v && v !== cur) { cur = v; render(); } });
+
+  load();
+  cur = fromHash() || "today";
+  render();
 })();
+
 </script>
 </body>
 </html>
