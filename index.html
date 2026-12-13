@@ -514,6 +514,15 @@ const QUIZ = [
     { id: "v4", type: "mc", faces: true, t: "Who was voted most likely to not be in class?", o: ["Pooja", "Sagar", "Varun", "Laxmi T."], a: 0 }
   ]}
 ];
+/* how Chari Sir reads each name off the register */
+const ROLL = { Anjuli: "Angelina Jolie", Yashas: "Yes-Yes", Pavan: "Pavement", Mussarat: "Mozzarella", Anuja: "A New Jar", Priya: "Prius",
+  Sagar: "Sugar", Pooja: "Pooh-JAY", Srikant: "Sir Can't", Jaimin: "Jasmine", Manaswini: "Man-a-Swimming", Neha: "Nee-HAW", Aseem: "Awesome",
+  Varun: "Vroom", Swati: "Sweaty", Kavitha: "Cavity", Kevin: "Kuh-VEEN", Arun: "A-A-Ron", "Laxmi T.": "Lax-ME Tee", Shreyas: "Sure-Yes", Karthik: "Car Ticket" };
+const ROLL_RULES = ["Read every name wrong, slowly and with total confidence. Look at the register, not at them.",
+  "The only accepted answer is “Present, sir” to the wrong name. Repeat it louder until you get it.",
+  "Anyone who corrects you is “being insubordinate”. Write their name down. That is your detention shortlist.",
+  "Anyone who laughs gets asked: “Is something funny, Mozzarella?” Use whichever name fits.",
+  "Get one right, once, near the end. Look suspicious of it and move on."];
 /* every school photo we have: name, file */
 const FACES = [["Yashas","photos/k01.jpg"],["Pooja","photos/k02.jpg"],["Sagar","photos/k03.jpg"],["Anuja","photos/k04.jpg"],["Anjuli","photos/k05.jpg"],["Aseem","photos/k06.jpg"],["Kavitha","photos/k07.jpg"],["Neha","photos/k08.jpg"],["Kevin","photos/k09.jpg"],["Srikant","photos/k10.jpg"],["Laxmi T.","photos/k11.jpg"],["Varun","photos/k12.jpg"],["Pavan","photos/k13.jpg"],["Swati","photos/k14.jpg"],["Shreyas","photos/k15.jpg"],["Chari Sir","photos/k16.jpg"],["Karthik","photos/k17.jpg"],["Manaswini","photos/k18.jpg"],["Lunch Lady","photos/k19.jpg"]];
 const TIEBREAK = { t: "Tie-break, closest wins. How tall is the Statue of Liberty from the ground to the tip of the torch, in feet?", a: 305 };
@@ -699,7 +708,7 @@ const PLAYLIST = [
   function nameBtn(g) { var i = faceOf(g.n) ? 0 : dCount++; return '<button type="button" class="name' + (g.guest ? " g" : "") + '" data-act="pick" data-id="' + g.id + '">' + faceCard(g, i) + "</button>"; }
   function nameBtnTxt(g) { return '<button type="button" class="name txt" data-act="pick" data-id="' + g.id + '"><span>' + esc(g.n) + "</span></button>"; }
   /* Lost and Found: names stay off the school photos until the bell */
-  function lostPhase() { var n = Date.now(); return n < blockDate(PARTY.lostStart).getTime() ? "pre" : n < blockDate(PARTY.lostEnd).getTime() ? "live" : "post"; }
+  function lostPhase() { var f = S && S.host && S.host.lostForce; if (f) return f; var n = Date.now(); return n < blockDate(PARTY.lostStart).getTime() ? "pre" : n < blockDate(PARTY.lostEnd).getTime() ? "live" : "post"; }
   function revealed() { return lostPhase() !== "live"; }
   var lastPhase = lostPhase();
   setInterval(function () { var p = lostPhase(); if (p !== lastPhase) { lastPhase = p; if (!dlg.hidden && $("[data-act=lostset]", dlg)) closeDlg(); if (dlg.hidden) render(true); } }, 10000);
@@ -726,7 +735,7 @@ const PLAYLIST = [
     }
     var filled = Object.keys(L).filter(function (k) { return guestById(L[k]); }).length;
     page.innerHTML = '<div class="wrap">' +
-      '<section class="board"><p class="yel">First test of the day</p><h1>Lost and Found</h1>' +
+      (S.host && S.host.lostForce ? '<p class="muted small">Staff preview is on. Turn it off under Staff, Yearbook.</p>' : "") + '<section class="board"><p class="yel">First test of the day</p><h1>Lost and Found</h1>' +
       (rev ? "<p>The bell has gone and the sheets are marked.</p><div class=\"chalkbox\"><span class=\"yel\">Your sheet: " + lostScore() + " / " + total + ".</span> Think that is the top score? Show this screen to Chari Sir. The best sheet wins a gold star for its house.</div>"
         : "<p>These school photos lost their name tags. Find each owner in the room and tap the photo to write their name on it.</p><div class=\"chalkbox\"><span class=\"yel\">Sheets are marked at " + fmtTime(PARTY.lostEnd) + ".</span> The best sheet wins a gold star for its house. Filled in: " + filled + " / " + total + ".</div>") + "</section>" +
       (rev ? "" : '<section class="note"><h2>The rules</h2><ul class="tight"><li>A guess only counts if the owner says yes to your face. No name tags until Assembly.</li><li>While you are there, ask: “What did you want to be when you grew up?” You will need the answers later.</li><li>Your own photo is a free mark.</li></ul></section>') +
@@ -1126,9 +1135,10 @@ const PLAYLIST = [
     var mx = HOUSE_IDS.slice().sort(function (a, b) { return count[b] - count[a]; }), big = mx[0], small = mx[3];
     var tip = total === 0 ? "Tick each student as they answer “present, sir”." : count[big] - count[small] >= 2 ? nm(big) + " has " + (count[big] - count[small]) + " more than " + nm(small) + ". Once everyone is ticked, move a student from " + nm(big) + " to " + nm(small) + " and have them tap Switch house on their own phone." : "The houses are even.";
     el.innerHTML = '<section class="board"><h1>Roll call</h1><p>' + total + " of " + GUESTS.length + " present. " + HOUSE_IDS.map(function (id) { return nm(id) + " " + count[id]; }).join(", ") + '.</p><div class="chalkbox">' + tip + "</div></section>" +
+      '<section class="note"><h2>How Chari Sir reads the register</h2><ol class="tight">' + ROLL_RULES.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ol></section>" +
       '<div class="cols">' + HOUSE_IDS.map(function (id) {
         return '<section class="card"><h2>' + hchip(id) + " " + HOUSES[id].nick + '</h2><p class="muted small">' + HOUSES[id].base + '</p><ul class="plain rc">' + GUESTS.filter(function (g) { return hostHouse(g) === id; }).map(function (g) {
-          return '<li><input type="checkbox" id="pr-' + g.id + '" data-ch="present" data-id="' + g.id + '"' + (h.present[g.id] ? " checked" : "") + '><label for="pr-' + g.id + '">' + esc(g.n) + ' <span class="muted small">' + JOBS[g.job].t + '</span></label><select aria-label="House for ' + esc(g.n) + '" data-ch="move" data-id="' + g.id + '">' + HOUSE_IDS.map(function (x) { return '<option value="' + x + '"' + (x === id ? " selected" : "") + ">" + nm(x) + "</option>"; }).join("") + "</select></li>";
+          return '<li><input type="checkbox" id="pr-' + g.id + '" data-ch="present" data-id="' + g.id + '"' + (h.present[g.id] ? " checked" : "") + '><label for="pr-' + g.id + '">' + esc(g.n) + (ROLL[g.n] ? ' <b style="color:var(--red)">“' + esc(ROLL[g.n]) + '”</b>' : "") + ' <span class="muted small">' + JOBS[g.job].t + '</span></label><select aria-label="House for ' + esc(g.n) + '" data-ch="move" data-id="' + g.id + '">' + HOUSE_IDS.map(function (x) { return '<option value="' + x + '"' + (x === id ? " selected" : "") + ">" + nm(x) + "</option>"; }).join("") + "</select></li>";
         }).join("") + "</ul></section>";
       }).join("") + "</div>" +
       '<p class="muted small">Moves you make here change this list only. Each student switches house on their own phone, under House.</p>';
@@ -1195,7 +1205,9 @@ const PLAYLIST = [
     el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of 2026</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
       qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") +
       GUESTS.filter(function (g) { return !g.guest && !faceOf(g.n); }).sort(byName).map(function (g, i) { return "<figure>" + doodle(i) + "<figcaption>" + esc(g.n) + "</figcaption></figure>"; }).join("") + "</div></section>" +
-      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Only the staff see this tab. The names stay hidden until Lost and Found is marked at 5:10, then show by themselves. The button overrides that.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>";
+      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Only the staff see this tab. The names stay hidden until Lost and Found is marked at 5:10, then show by themselves. The button overrides that.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>" +
+      '<section class="card"><h2>Preview Lost and Found</h2><p class="muted small">See the guest pages as they will look at each stage. This changes this device only. Set it back to By the clock before the party.</p><div class="row" style="margin-top:8px">' +
+      [["", "By the clock"], ["pre", "Before 4:15"], ["live", "During the game"], ["post", "After 5:10"]].map(function (x) { return '<button type="button" class="btn sm' + ((h.lostForce || "") === x[0] ? "" : " ghost") + '" data-act="lostforce" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '</div><p style="margin-top:10px"><a class="btn sm ghost" href="#lost">Open the Faces tab</a></p></section>';
   }
 
   /* ---------- actions ---------- */
@@ -1283,6 +1295,7 @@ const PLAYLIST = [
     bword: function () { var b = H0().board || (S.host.board = {}); b.word = !b.word; save(); render(true); },
     bhide: function () { var b = H0().board || (S.host.board = {}); b.hide = !b.hide; save(); render(true); },
     ybnames: function () { var h = H0(); h.ybHide = !(h.ybHide == null ? !revealed() : h.ybHide); save(); render(); },
+    lostforce: function (el) { var h = H0(), f = el.getAttribute("data-f"); if (f) h.lostForce = f; else delete h.lostForce; lastPhase = lostPhase(); save(); render(true); },
     lostpick: function (el) {
       var k = el.getAttribute("data-k"), L = S.lost || {}, used = {};
       Object.keys(L).forEach(function (x) { if (x !== k) used[L[x]] = 1; });
