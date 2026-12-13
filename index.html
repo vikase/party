@@ -670,6 +670,7 @@ const PLAYLIST = [
     if (cur === "staff") { staffLink.textContent = m ? "Back to class" : "Sign in"; staffLink.setAttribute("href", "#today"); }
     else { staffLink.textContent = "Staff"; staffLink.setAttribute("href", "#staff"); }
     if (cur === "staff") { tabs.hidden = true; renderStaff(); }
+    else if (!m && cur === "lost" && S.staff) { tabs.hidden = true; renderLost(null); }
     else if (!m) { tabs.hidden = true; renderSignIn(); }
     else {
       tabs.hidden = false;
@@ -735,7 +736,7 @@ const PLAYLIST = [
     }
     var filled = Object.keys(L).filter(function (k) { return guestById(L[k]); }).length;
     page.innerHTML = '<div class="wrap">' +
-      (S.host && S.host.lostForce ? '<p class="muted small">Staff preview is on. Turn it off under Staff, Yearbook.</p>' : "") + '<section class="board"><p class="yel">First test of the day</p><h1>Lost and Found</h1>' +
+      (S.host && S.host.lostForce ? '<p class="muted small">Staff preview is on. <a href="#staff">Back to the Staff room</a> to turn it off.</p>' : "") + '<section class="board"><p class="yel">First test of the day</p><h1>Lost and Found</h1>' +
       (rev ? "<p>The bell has gone and the sheets are marked.</p><div class=\"chalkbox\"><span class=\"yel\">Your sheet: " + lostScore() + " / " + total + ".</span> Think that is the top score? Show this screen to Chari Sir. The best sheet wins a gold star for its house.</div>"
         : "<p>These school photos lost their name tags. Find each owner in the room and tap the photo to write their name on it.</p><div class=\"chalkbox\"><span class=\"yel\">Sheets are marked at " + fmtTime(PARTY.lostEnd) + ".</span> The best sheet wins a gold star for its house. Filled in: " + filled + " / " + total + ".</div>") + "</section>" +
       (rev ? "" : '<section class="note"><h2>The rules</h2><ul class="tight"><li>A guess only counts if the owner says yes to your face. No name tags until Assembly.</li><li>While you are there, ask: “What did you want to be when you grew up?” You will need the answers later.</li><li>Your own photo is a free mark.</li></ul></section>') +
