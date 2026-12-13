@@ -182,6 +182,11 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
 .bd-stand li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(6px,1vw,14px) 0;border-top:2px dashed rgba(247,245,234,.35);font-size:clamp(26px,3.6vw,60px)}
 .bd-stand li b{font-family:var(--f-display);font-weight:400}
 .bd-stand .chip{font-size:clamp(18px,2.2vw,36px);padding:2px 16px}
+.ybg{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.4vw,24px);width:100%}
+@media (max-width:700px){.ybg{grid-template-columns:repeat(3,1fr)}}
+.ybg figure{margin:0;text-align:center}
+.ybg img{display:block;width:100%;height:min(27vh,20vw);min-height:90px;object-fit:cover;object-position:50% 25%;border:3px solid var(--chalk);border-radius:6px}
+.ybg figcaption{font-family:var(--f-display);font-size:clamp(18px,min(2.4vw,4vh),40px);margin-top:4px}
 .scene label{display:flex;gap:8px;align-items:center;margin-top:6px}
 .scene input{width:22px;height:22px}
 .rc li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:4px 0}
@@ -629,7 +634,7 @@ const PLAYLIST = [
     return src ? '<img src="' + src + '" alt="School photo of a classmate"' + (style ? ' style="' + style + '"' : "") + ">" : '<p class="muted small">The photo is loading. If it does not appear, reload the page.</p>';
   }
   window.addEventListener("yb", function () {
-    var onPhotos = (cur === "quiz" && S.quiz && !S.quiz.done && QUIZ[S.quiz.period || 0].id === "yearbook") || (cur === "staff" && S.staff && S.stab === "key");
+    var onPhotos = (cur === "quiz" && S.quiz && !S.quiz.done && QUIZ[S.quiz.period || 0].id === "yearbook") || (cur === "staff" && S.staff && (S.stab === "key" || S.stab === "yearbook"));
     if (onPhotos && dlg.hidden) render(true);
   });
 
@@ -944,11 +949,11 @@ const PLAYLIST = [
         '<div class="chalkbox"><label class="lab" for="code" style="color:var(--chalk)">Staff password</label><div class="row"><input class="field" id="code" data-code="staff" autocomplete="off" autocapitalize="characters" style="flex:1;min-width:0;color:var(--ink)"><button type="button" class="btn" data-act="unlock" data-code="staff">Enter</button></div><p id="codeMsg" class="yel small" style="margin-top:6px" hidden>Wrong password. Back to class.</p></div></section></div>';
       return;
     }
-    var T = [["run", "Run of show"], ["score", "Scoreboard"], ["roll", "Roll call"], ["key", "Answer key"], ["awards", "Awards"], ["board", "Big screen"]];
+    var T = [["run", "Run of show"], ["score", "Scoreboard"], ["roll", "Roll call"], ["key", "Answer key"], ["awards", "Awards"], ["board", "Big screen"], ["yearbook", "Yearbook"]];
     var chips = '<div class="stabs">' + T.map(function (t) { return '<button type="button" class="pchip' + (S.stab === t[0] ? " on" : "") + '" data-act="stab" data-t="' + t[0] + '">' + t[1] + "</button>"; }).join("") + "</div>", body = '<div id="sbody" style="display:flex;flex-direction:column;gap:16px"></div>';
     /* on the big screen the board comes first and the staff tabs sit underneath it */
-    page.innerHTML = S.stab === "board" ? '<div class="wrap wide full">' + body + chips + "</div>" : '<div class="wrap wide">' + chips + body + "</div>";
-    ({ run: staffRun, score: staffScore, roll: staffRoll, key: staffKey, awards: staffAwards, board: staffBoard })[S.stab]($("#sbody"));
+    page.innerHTML = (S.stab === "board" || S.stab === "yearbook") ? '<div class="wrap wide full">' + body + chips + "</div>" : '<div class="wrap wide">' + chips + body + "</div>";
+    ({ run: staffRun, score: staffScore, roll: staffRoll, key: staffKey, awards: staffAwards, board: staffBoard, yearbook: staffYear })[S.stab]($("#sbody"));
   }
 
   /* run of show */
@@ -1104,6 +1109,14 @@ const PLAYLIST = [
     timers.push(setInterval(boardTick, 500));
   }
 
+  /* yearbook wall for the TV: every school photo, names on or off */
+  function staffYear(el) {
+    var h = H0(), hide = !!h.ybHide, qs = QUIZ.filter(function (p) { return p.id === "yearbook"; })[0].qs;
+    el.innerHTML = '<section class="board bdw" style="flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(10px,2vh,24px)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="bd-t" style="font-size:clamp(34px,min(5vw,8vh),90px)">Class of Back to School</h1><p class="yel bd-k">' + (hide ? "Who is who?" : "Study the faces. It is on the test.") + '</p></div><div class="ybg">' +
+      qs.map(function (q) { var src = photoSrc(q.img); return "<figure>" + (src ? '<img src="' + src + '" alt="">' : "") + "<figcaption>" + (hide ? "?" : esc(q.o[q.a])) + "</figcaption></figure>"; }).join("") + "</div></section>" +
+      '<section class="card"><h2>Yearbook controls</h2><p class="muted small">Mirror this tab to the TV and press Ctrl+Cmd+F. Hide the names before the quiz starts, or the Yearbook round is a giveaway.</p><p style="margin-top:8px"><button type="button" class="btn sm" data-act="ybnames">' + (hide ? "Show the names" : "Hide the names") + "</button></p></section>";
+  }
+
   /* ---------- actions ---------- */
   var actions = {
     pick: function (el) {
@@ -1187,6 +1200,7 @@ const PLAYLIST = [
     bstop: function () { var b = H0().board; if (b) b.t0 = null; save(); render(true); },
     bword: function () { var b = H0().board || (S.host.board = {}); b.word = !b.word; save(); render(true); },
     bhide: function () { var b = H0().board || (S.host.board = {}); b.hide = !b.hide; save(); render(true); },
+    ybnames: function () { var h = H0(); h.ybHide = !h.ybHide; save(); render(); },
     fullreset: function () {
       openDlg('<h2>Reset this phone?</h2><p>It forgets the sign-in, the quiz paper, the unlock words, the staff password and every score saved on it. Other phones are not touched.</p><div class="row"><button type="button" class="btn red" data-act="fullreset2">Reset this phone</button><button type="button" class="btn ghost" data-act="close">Keep it</button></div>');
     },
